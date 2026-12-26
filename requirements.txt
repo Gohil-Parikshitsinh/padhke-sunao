@@ -2,6 +2,6 @@
 # Install: pip install -r requirements.txt
 pillow>=9.0
 numpy>=1.23
-gradio>=4.44,<7
+gradio[mcp]>=5.28,<7     # [mcp]: `python -m app.demo --mcp` serves the agent tools
 tqdm>=4.64
 pytest>=7.0
