@@ -93,3 +93,30 @@ def metrics_html(cache: Cache, limit: int = 24) -> str:
             vs = str(v)
         trs.append(f'<tr><td>{_e(k)}</td><td class="v">{_e(vs)}</td></tr>')
     return f'<div class="ps-wrap"><table class="ps-metrics">{"".join(trs)}</table></div>'
+
+
+SLICE_COLS = (("coverage", "Coverage"), ("silent_error_rate", "Silent error rate"),
+              ("abstention_recall", "Unreadable caught"), ("n_silent_errors", "Silent errors"))
+
+
+def slices_html(cache: Cache, key: str = "by_degradation", order=("clean", "mild", "destructive")) -> str:
+    """Pivot table for TL-2's per-slice metrics (rows = slices, columns = headline metrics)."""
+    sl = cache.metrics.get(key)
+    if not isinstance(sl, dict) or not sl:
+        return ""
+    rows = [k for k in order if k in sl] + [k for k in sl if k not in order]
+    cols = [(c, label) for c, label in SLICE_COLS if any(isinstance(sl[r], dict) and c in sl[r] for r in rows)]
+    if not cols:
+        return ""
+
+    def cell(v):
+        if isinstance(v, float):  # rates are floats in [0, 1]; counts are ints
+            return f"{v * 100:.1f}%"
+        return _e(v)
+
+    head = "".join(f"<td><b>{_e(label)}</b></td>" for _, label in cols)
+    body = "".join(
+        f"<tr><td>{_e(r)}</td>" + "".join(f'<td class="v">{cell(sl[r].get(c, ""))}</td>' for c, _ in cols) + "</tr>"
+        for r in rows if isinstance(sl[r], dict)
+    )
+    return f'<div class="ps-wrap"><table class="ps-metrics"><tr><td></td>{head}</tr>{body}</table></div>'

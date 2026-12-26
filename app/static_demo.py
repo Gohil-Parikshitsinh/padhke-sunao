@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Optional
 
 from app.cache import LANG_NAMES, Cache, load_cache
-from app.render import CSS, fields_html, metrics_html, sample_banner, summary_html
+from app.render import CSS, fields_html, metrics_html, sample_banner, slices_html, summary_html
 
 PAGE_CSS = CSS + """
 body{margin:0;background:#fafafa}
@@ -63,7 +63,7 @@ def render_page(cache: Cache, only: Optional[list[str]] = None, embed_audio: boo
         f"<body><div class='page ps-wrap'><h1>Padhke Sunao</h1>"
         f"<p>Photograph an official paper; Patram 1.5 reads it; we say what it is, who sent it, the amount, "
         f"the last date and what to do. Anything doubtful is marked UNCLEAR and never guessed.</p>"
-        f"{sample_banner(cache)}<h2>Evaluation</h2>{metrics_html(cache)}<h2>Documents</h2><nav>{nav}</nav>"
+        f"{sample_banner(cache)}<h2>Evaluation</h2>{slices_html(cache)}{metrics_html(cache)}<h2>Documents</h2><nav>{nav}</nav>"
         f"{''.join(blocks)}</div></body></html>"
     )
 
