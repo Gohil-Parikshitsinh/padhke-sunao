@@ -235,6 +235,10 @@ t0 = time.time()
 r = subprocess.run([sys.executable, "-m", "evaluation.score", "--results", os.path.join(OUT_DIR, "results.jsonl"),
                     "--gt", GT_PATH, "--out", OUT_DIR], capture_output=True, text=True)
 print(r.stdout[-3000:], r.stderr[-3000:])
+# question answering eval (TL-2): qa_metrics.json + qa_report.md; failure here never stops the run
+r = subprocess.run([sys.executable, "-m", "evaluation.qa_eval", "--results", os.path.join(OUT_DIR, "results.jsonl"),
+                    "--gt", GT_PATH, "--out", OUT_DIR], capture_output=True, text=True)
+print(r.stdout[-1500:], r.stderr[-1500:])
 TIMINGS["score_s"] = time.time() - t0
 from IPython.display import Markdown, display
 if os.path.exists(os.path.join(OUT_DIR, "report.md")):
