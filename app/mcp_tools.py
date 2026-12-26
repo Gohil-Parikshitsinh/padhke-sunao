@@ -7,10 +7,11 @@ to read that part of the paper.
 from __future__ import annotations
 
 from datetime import date
+from pathlib import Path
 from typing import Any, Callable, Optional
 
 from app import docview
-from app.cache import Cache, DemoDoc
+from app.cache import IMAGE_EXTS, Cache, DemoDoc
 
 AGENT_RULE = ("Fields listed in do_not_act_on could NOT be read from the paper. Their value is deliberately null. "
               "Do not guess, infer or fill them in, and do not take any action that depends on them; ask a person "
@@ -135,10 +136,33 @@ def read_document(image_path: str, lang: str = "en") -> dict:
         return {"error": "read_document needs live mode: start `python -m app.demo --live --mcp` on a machine with "
                          "a CUDA GPU. In replay mode only the cached documents (list_documents) are available.",
                 "do_not_act_on": []}
+    path = _photo_path(image_path)
+    if path is None:  # one generic error for every rejection: no file-existence/type oracle for remote callers
+        return {"error": READ_ERROR, "do_not_act_on": []}
     try:
-        return _doc_dict(runner(image_path), lang)
-    except Exception as e:  # noqa: BLE001
-        return {"error": f"could not read {image_path}: {type(e).__name__}: {e}", "do_not_act_on": []}
+        return _doc_dict(runner(path), lang)
+    except Exception:  # noqa: BLE001 - exception text could reveal host details; keep the generic error
+        return {"error": READ_ERROR, "do_not_act_on": []}
+
+
+MAX_READ_BYTES = 20 * 1024 * 1024
+READ_ERROR = (f"could not read that path as a photo of a paper ({', '.join(IMAGE_EXTS)} file of at most "
+              f"{MAX_READ_BYTES // (1024 * 1024)} MB)")
+
+
+def _photo_path(image_path: str) -> Optional[str]:
+    """Security guardrail: only an existing, size-capped image file that Pillow recognises is handed to the model."""
+    try:
+        p = Path(str(image_path)).expanduser().resolve(strict=True)
+        if not p.is_file() or p.suffix.lower() not in IMAGE_EXTS or p.stat().st_size > MAX_READ_BYTES:
+            return None
+        from PIL import Image
+
+        with Image.open(p) as im:
+            im.verify()
+        return str(p)
+    except Exception:  # noqa: BLE001
+        return None
 
 
 TOOLS = (list_documents, get_document, ask, read_document)
