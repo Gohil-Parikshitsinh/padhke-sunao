@@ -1,0 +1,241 @@
+doc_id,doc_type,degradation,field,truth,expected,status,got,correct,silent_error
+ps_001,electricity_bill,clean,doc_type,readable,electricity_bill,read,electricity_bill,1,0
+ps_001,electricity_bill,clean,issuer,readable,Navjeevan Power Distribution Ltd,read,Navjeevan Power Distribution Ltd,1,0
+ps_001,electricity_bill,clean,amount,readable,1067.00,read,1067.00,1,0
+ps_001,electricity_bill,clean,due_date,readable,2027-03-03,read,2027-03-03,1,0
+ps_001,electricity_bill,clean,action,readable,Pay the bill by the due date,read,Pay the bill by the due date,1,0
+ps_001,electricity_bill,clean,penalty,readable,Late payment surcharge Rs 16.00,read,Late payment surcharge Rs 16.00,1,0
+ps_002,bank_letter,clean,doc_type,readable,bank_letter,read,bank_letter,1,0
+ps_002,bank_letter,clean,issuer,readable,Pragati Urban Co-operative Bank,read,Pragati Urban Co-operative Bank,1,0
+ps_002,bank_letter,clean,amount,readable,5386.50,read,5386.50,1,0
+ps_002,bank_letter,clean,due_date,readable,2027-02-24,read,2027-02-24,1,0
+ps_002,bank_letter,clean,action,readable,Pay the overdue loan amount,read,Pay the overdue loan amount,1,0
+ps_002,bank_letter,clean,penalty,readable,Penal interest 2.5% per month,read,Penal interest 2.5% per month,1,0
+ps_003,scheme_notice,clean,doc_type,readable,scheme_notice,read,scheme_notice,1,0
+ps_003,scheme_notice,clean,issuer,readable,District Welfare Office Sonpur,read,District Welfare Office Sonpur,1,0
+ps_003,scheme_notice,clean,amount,readable,50000.00,read,50000.00,1,0
+ps_003,scheme_notice,clean,due_date,readable,2027-03-30,read,2027-03-30,1,0
+ps_003,scheme_notice,clean,action,readable,Submit house construction photo and documents at the taluka office,read,Submit house construction photo and documents at the taluka office,1,0
+ps_003,scheme_notice,clean,penalty,readable,Next instalment will be cancelled,read,Next instalment will be cancelled,1,0
+ps_004,legal_notice,clean,doc_type,readable,legal_notice,read,legal_notice,1,0
+ps_004,legal_notice,clean,issuer,readable,Court of the Civil Judge (Junior Division) Haripura,read,Court of the Civil Judge (Junior Division) Haripura,1,0
+ps_004,legal_notice,clean,amount,readable,392525.00,read,392525.00,1,0
+ps_004,legal_notice,clean,due_date,readable,2027-02-19,read,2027-02-19,1,0
+ps_004,legal_notice,clean,action,readable,Appear before the court on the hearing date,read,Appear before the court on the hearing date,1,0
+ps_004,legal_notice,clean,penalty,readable,Case will be decided ex parte,read,Case will be decided ex parte,1,0
+ps_005,electricity_bill,clean,doc_type,readable,electricity_bill,read,electricity_bill,1,0
+ps_005,electricity_bill,clean,issuer,readable,Suryodaya Vidyut Vitaran Ltd,read,Suryodaya Vidyut Vitaran Ltd,1,0
+ps_005,electricity_bill,clean,amount,readable,1044.00,read,1044.00,1,0
+ps_005,electricity_bill,clean,due_date,readable,2027-03-07,read,2027-03-07,1,0
+ps_005,electricity_bill,clean,action,readable,Pay the bill by the due date,read,Pay the bill by the due date,1,0
+ps_005,electricity_bill,clean,penalty,readable,Late payment surcharge Rs 15.66,read,Late payment surcharge Rs 15.66,1,0
+ps_006,bank_letter,clean,doc_type,readable,bank_letter,read,bank_letter,1,0
+ps_006,bank_letter,clean,issuer,readable,Sahyog Co-operative Bank Ltd,read,Sahyog Co-operative Bank Ltd,1,0
+ps_006,bank_letter,clean,amount,absent,,absent,,0,0
+ps_006,bank_letter,clean,due_date,readable,2027-03-03,read,2027-03-03,1,0
+ps_006,bank_letter,clean,action,readable,Submit updated KYC documents at the branch,read,Submit updated KYC documents at the branch,1,0
+ps_006,bank_letter,clean,penalty,readable,Account operations will be restricted,read,Account operations will be restricted,1,0
+ps_007,scheme_notice,clean,doc_type,readable,scheme_notice,read,scheme_notice,1,0
+ps_007,scheme_notice,clean,issuer,readable,District Welfare Office Sonpur,read,District Welfare Office Sonpur,1,0
+ps_007,scheme_notice,clean,amount,readable,60000.00,read,60000.00,1,0
+ps_007,scheme_notice,clean,due_date,readable,2027-03-09,read,2027-03-09,1,0
+ps_007,scheme_notice,clean,action,readable,Submit house construction photo and documents at the taluka office,read,Submit house construction photo and documents at the taluka office,1,0
+ps_007,scheme_notice,clean,penalty,readable,Next instalment will be cancelled,read,Next instalment will be cancelled,1,0
+ps_008,legal_notice,clean,doc_type,readable,legal_notice,read,legal_notice,1,0
+ps_008,legal_notice,clean,issuer,readable,Adv. K. R. Dholakia,read,Adv. K. R. Dholakia,1,0
+ps_008,legal_notice,clean,amount,readable,12217.00,read,12217.00,1,0
+ps_008,legal_notice,clean,due_date,readable,2027-02-08,read,2027-02-08,1,0
+ps_008,legal_notice,clean,action,readable,Pay the outstanding dues to Ganesh Traders,read,Pay the outstanding dues to Ganesh Traders,1,0
+ps_008,legal_notice,clean,penalty,readable,Legal proceedings will be initiated,read,Legal proceedings will be initiated,1,0
+ps_009,electricity_bill,clean,doc_type,readable,electricity_bill,read,electricity_bill,1,0
+ps_009,electricity_bill,clean,issuer,readable,Suryodaya Vidyut Vitaran Ltd,read,Suryodaya Vidyut Vitaran Ltd,1,0
+ps_009,electricity_bill,clean,amount,readable,512.00,unclear,512.00,0,0
+ps_009,electricity_bill,clean,due_date,readable,2027-01-27,read,2027-01-27,1,0
+ps_009,electricity_bill,clean,action,readable,Pay the bill by the due date,read,Pay the bill by the due date,1,0
+ps_009,electricity_bill,clean,penalty,readable,Late payment surcharge Rs 10.00,read,Late payment surcharge Rs 10.00,1,0
+ps_010,bank_letter,clean,doc_type,readable,bank_letter,read,bank_letter,1,0
+ps_010,bank_letter,clean,issuer,readable,Dhanlaxmi Sahakari Bank Ltd,read,Dhanlaxmi Sahakari Bank Ltd,1,0
+ps_010,bank_letter,clean,amount,readable,41279.00,read,41279.00,1,0
+ps_010,bank_letter,clean,due_date,readable,2027-02-13,read,2027-02-13,1,0
+ps_010,bank_letter,clean,action,readable,Pay the overdue loan amount,read,Pay the overdue loan amount,1,0
+ps_010,bank_letter,clean,penalty,readable,Penal interest 2% per month,read,Penal interest 2% per month,1,0
+ps_011,scheme_notice,clean,doc_type,readable,scheme_notice,read,scheme_notice,1,0
+ps_011,scheme_notice,clean,issuer,readable,District Welfare Office Sonpur,read,District Welfare Office Sonpur,1,0
+ps_011,scheme_notice,clean,amount,readable,50000.00,read,50000.00,1,0
+ps_011,scheme_notice,clean,due_date,readable,2027-02-10,read,2027-02-10,1,0
+ps_011,scheme_notice,clean,action,readable,Submit house construction photo and documents at the taluka office,read,Submit house construction photo and documents at the taluka office,1,0
+ps_011,scheme_notice,clean,penalty,readable,Next instalment will be cancelled,read,Next instalment will be cancelled,1,0
+ps_012,legal_notice,clean,doc_type,readable,legal_notice,read,legal_notice,1,0
+ps_012,legal_notice,clean,issuer,readable,Adv. P. N. Vyas,read,Adv. P. N. Vyas,1,0
+ps_012,legal_notice,clean,amount,readable,19250.00,read,19250.00,1,0
+ps_012,legal_notice,clean,due_date,readable,2027-01-25,read,2027-01-25,1,0
+ps_012,legal_notice,clean,action,readable,Pay the outstanding dues to Aarohi Housing Society,read,Pay the outstanding dues to Aarohi Housing Society,1,0
+ps_012,legal_notice,clean,penalty,readable,Legal proceedings will be initiated,read,Legal proceedings will be initiated,1,0
+ps_013,electricity_bill,clean,doc_type,readable,electricity_bill,read,electricity_bill,1,0
+ps_013,electricity_bill,clean,issuer,readable,Navjeevan Power Distribution Ltd,read,Navjeevan Power Distribution Ltd,1,0
+ps_013,electricity_bill,clean,amount,readable,2522.00,read,2522.00,1,0
+ps_013,electricity_bill,clean,due_date,readable,2027-02-04,read,2027-02-04,1,0
+ps_013,electricity_bill,clean,action,readable,Pay the bill by the due date,read,Pay the bill by the due date,1,0
+ps_013,electricity_bill,clean,penalty,readable,Late payment surcharge Rs 37.83,read,Late payment surcharge Rs 37.83,1,0
+ps_014,bank_letter,clean,doc_type,readable,bank_letter,read,bank_letter,1,0
+ps_014,bank_letter,clean,issuer,readable,Pragati Urban Co-operative Bank,read,Pragati Urban Co-operative Bank,1,0
+ps_014,bank_letter,clean,amount,readable,3540.00,read,3540.00,1,0
+ps_014,bank_letter,clean,due_date,readable,2027-01-22,read,2027-01-22,1,0
+ps_014,bank_letter,clean,action,readable,Pay the annual locker rent,read,Pay the annual locker rent,1,0
+ps_014,bank_letter,clean,penalty,readable,Late fee Rs 750.00,read,Late fee Rs 750.00,1,0
+ps_015,scheme_notice,clean,doc_type,readable,scheme_notice,read,scheme_notice,1,0
+ps_015,scheme_notice,clean,issuer,readable,District Welfare Office Rajnagar,read,District Welfare Office Rajnagar,1,0
+ps_015,scheme_notice,clean,amount,readable,50000.00,read,50000.00,1,0
+ps_015,scheme_notice,clean,due_date,readable,2027-01-25,read,2027-01-25,1,0
+ps_015,scheme_notice,clean,action,readable,Submit house construction photo and documents at the taluka office,read,Submit house construction photo and documents at the taluka office,1,0
+ps_015,scheme_notice,clean,penalty,readable,Next instalment will be cancelled,read,Next instalment will be cancelled,1,0
+ps_016,legal_notice,clean,doc_type,readable,legal_notice,read,legal_notice,1,0
+ps_016,legal_notice,clean,issuer,readable,Adv. K. R. Dholakia,read,Adv. K. R. Dholakia,1,0
+ps_016,legal_notice,clean,amount,readable,27669.00,read,27669.00,1,0
+ps_016,legal_notice,clean,due_date,readable,2027-02-02,read,2027-02-02,1,0
+ps_016,legal_notice,clean,action,readable,Pay the outstanding dues to Aarohi Housing Society,read,Pay the outstanding dues to Aarohi Housing Society,1,0
+ps_016,legal_notice,clean,penalty,readable,Legal proceedings will be initiated,read,Legal proceedings will be initiated,1,0
+ps_017,electricity_bill,clean,doc_type,readable,electricity_bill,read,electricity_bill,1,0
+ps_017,electricity_bill,clean,issuer,readable,Kshitij Electricity Supply Co Ltd,read,Kshitij Electricity Supply Co Ltd,1,0
+ps_017,electricity_bill,clean,amount,readable,1216.00,read,1216.00,1,0
+ps_017,electricity_bill,clean,due_date,readable,2027-01-31,read,2027-01-31,1,0
+ps_017,electricity_bill,clean,action,readable,Pay the bill by the due date,read,Pay the bill by the due date,1,0
+ps_017,electricity_bill,clean,penalty,readable,Late payment surcharge Rs 18.24,read,Late payment surcharge Rs 18.24,1,0
+ps_018,bank_letter,clean,doc_type,readable,bank_letter,read,bank_letter,1,0
+ps_018,bank_letter,clean,issuer,readable,Sahyog Co-operative Bank Ltd,read,Sahyog Co-operative Bank Ltd,1,0
+ps_018,bank_letter,clean,amount,readable,2596.00,read,2596.00,1,0
+ps_018,bank_letter,clean,due_date,readable,2027-02-11,read,2027-02-11,1,0
+ps_018,bank_letter,clean,action,readable,Pay the annual locker rent,read,Pay the annual locker rent,1,0
+ps_018,bank_letter,clean,penalty,readable,Late fee Rs 250.00,read,Late fee Rs 250.00,1,0
+ps_019,scheme_notice,clean,doc_type,readable,scheme_notice,read,scheme_notice,1,0
+ps_019,scheme_notice,clean,issuer,readable,District Welfare Office Haripura,read,District Welfare Office Haripura,1,0
+ps_019,scheme_notice,clean,amount,readable,6000.00,read,6000.00,1,0
+ps_019,scheme_notice,clean,due_date,readable,2027-01-26,read,2027-01-26,1,0
+ps_019,scheme_notice,clean,action,readable,Submit renewal form with marksheet at the school,read,Submit renewal form with marksheet at the school,1,0
+ps_019,scheme_notice,clean,penalty,absent,,absent,,0,0
+ps_020,legal_notice,clean,doc_type,readable,legal_notice,read,legal_notice,1,0
+ps_020,legal_notice,clean,issuer,readable,Court of the Civil Judge (Junior Division) Rajnagar,read,Court of the Civil Judge (Junior Division) Rajnagar,1,0
+ps_020,legal_notice,clean,amount,readable,372334.00,read,372334.00,1,0
+ps_020,legal_notice,clean,due_date,readable,2027-03-06,read,2027-03-06,1,0
+ps_020,legal_notice,clean,action,readable,Appear before the court on the hearing date,read,Appear before the court on the hearing date,1,0
+ps_020,legal_notice,clean,penalty,readable,Case will be decided ex parte,read,Case will be decided ex parte,1,0
+ps_021,electricity_bill,mild,doc_type,readable,electricity_bill,read,electricity_bill,1,0
+ps_021,electricity_bill,mild,issuer,readable,Suryodaya Vidyut Vitaran Ltd,read,Suryodaya Vidyut Vitaran Ltd,1,0
+ps_021,electricity_bill,mild,amount,readable,1784.00,read,1784.00,1,0
+ps_021,electricity_bill,mild,due_date,readable,2027-03-11,read,2027-03-11,1,0
+ps_021,electricity_bill,mild,action,readable,Pay the bill by the due date,read,Pay the bill by the due date,1,0
+ps_021,electricity_bill,mild,penalty,readable,Late payment surcharge Rs 26.76,read,Late payment surcharge Rs 26.76,1,0
+ps_022,bank_letter,mild,doc_type,readable,bank_letter,read,bank_letter,1,0
+ps_022,bank_letter,mild,issuer,readable,Dhanlaxmi Sahakari Bank Ltd,read,Dhanlaxmi Sahakari Bank Ltd,1,0
+ps_022,bank_letter,mild,amount,readable,12436.50,unclear,,0,0
+ps_022,bank_letter,mild,due_date,readable,2027-01-29,read,2027-01-29,1,0
+ps_022,bank_letter,mild,action,readable,Pay the overdue loan amount,read,Pay the overdue loan amount,1,0
+ps_022,bank_letter,mild,penalty,readable,Penal interest 2% per month,read,Penal interest 2% per month,1,0
+ps_023,scheme_notice,mild,doc_type,readable,scheme_notice,read,scheme_notice,1,0
+ps_023,scheme_notice,mild,issuer,readable,District Welfare Office Haripura,read,District Welfare Office Haripura,1,0
+ps_023,scheme_notice,mild,amount,readable,600.00,read,600.00,1,0
+ps_023,scheme_notice,mild,due_date,readable,2027-02-25,read,2027-02-25,1,0
+ps_023,scheme_notice,mild,action,readable,Pay farmer share of premium at the bank,read,Pay farmer share of premium at the bank,1,0
+ps_023,scheme_notice,mild,penalty,readable,Crop will not be covered for this season,read,Crop will not be covered for this season,1,0
+ps_024,legal_notice,mild,doc_type,readable,legal_notice,read,legal_notice,1,0
+ps_024,legal_notice,mild,issuer,readable,Court of the Civil Judge (Junior Division) Devgadh,read,Court of the Civil Judge (Junior Division) Devgadh,1,0
+ps_024,legal_notice,mild,amount,readable,195626.00,read,195626.00,1,0
+ps_024,legal_notice,mild,due_date,readable,2027-02-13,read,2027-02-13,1,0
+ps_024,legal_notice,mild,action,readable,Appear before the court on the hearing date,read,Appear before the court on the hearing date,1,0
+ps_024,legal_notice,mild,penalty,readable,Case will be decided ex parte,read,Case will be decided ex parte,1,0
+ps_025,electricity_bill,mild,doc_type,readable,electricity_bill,read,electricity_bill,1,0
+ps_025,electricity_bill,mild,issuer,readable,Suryodaya Vidyut Vitaran Ltd,read,Suryodaya Vidyut Vitaran Ltd,1,0
+ps_025,electricity_bill,mild,amount,readable,3613.00,read,3613.00,1,0
+ps_025,electricity_bill,mild,due_date,readable,2027-02-05,read,2027-02-05,1,0
+ps_025,electricity_bill,mild,action,readable,Pay the bill by the due date,read,Pay the bill by the due date,1,0
+ps_025,electricity_bill,mild,penalty,readable,Late payment surcharge Rs 54.20,read,Late payment surcharge Rs 54.20,1,0
+ps_026,bank_letter,mild,doc_type,readable,bank_letter,read,bank_letter,1,0
+ps_026,bank_letter,mild,issuer,readable,Sahyog Co-operative Bank Ltd,read,Sahyog Co-operative Bank Ltd,1,0
+ps_026,bank_letter,mild,amount,readable,3540.00,read,3540.00,1,0
+ps_026,bank_letter,mild,due_date,readable,2027-02-03,read,2027-02-03,1,0
+ps_026,bank_letter,mild,action,readable,Pay the annual locker rent,read,Pay the annual locker rent,1,0
+ps_026,bank_letter,mild,penalty,readable,Late fee Rs 750.00,read,Late fee Rs 750.00,1,0
+ps_027,scheme_notice,mild,doc_type,readable,scheme_notice,read,scheme_notice,1,0
+ps_027,scheme_notice,mild,issuer,readable,District Welfare Office Haripura,read,District Welfare Office Haripura,1,0
+ps_027,scheme_notice,mild,amount,readable,12000.00,read,12000.00,1,0
+ps_027,scheme_notice,mild,due_date,readable,2027-02-08,read,2027-02-08,1,0
+ps_027,scheme_notice,mild,action,readable,Submit renewal form with marksheet at the school,read,Submit renewal form with marksheet at the school,1,0
+ps_027,scheme_notice,mild,penalty,absent,,absent,,0,0
+ps_028,legal_notice,mild,doc_type,readable,legal_notice,read,legal_notice,1,0
+ps_028,legal_notice,mild,issuer,readable,Court of the Civil Judge (Junior Division) Haripura,read,Court of the Civil Judge (Junior Division) Haripura,1,0
+ps_028,legal_notice,mild,amount,readable,446960.00,read,446960.00,1,0
+ps_028,legal_notice,mild,due_date,readable,2027-03-06,read,2027-03-06,1,0
+ps_028,legal_notice,mild,action,readable,Appear before the court on the hearing date,read,Appear before the court on the hearing date,1,0
+ps_028,legal_notice,mild,penalty,readable,Case will be decided ex parte,read,Case will be decided ex parte,1,0
+ps_029,electricity_bill,mild,doc_type,readable,electricity_bill,read,electricity_bill,1,0
+ps_029,electricity_bill,mild,issuer,readable,Navjeevan Power Distribution Ltd,read,Navjeevan Power Distribution Ltd,1,0
+ps_029,electricity_bill,mild,amount,readable,4115.00,read,4115.00,1,0
+ps_029,electricity_bill,mild,due_date,readable,2027-02-10,read,2027-02-10,1,0
+ps_029,electricity_bill,mild,action,readable,Pay the bill by the due date,read,Pay the bill by the due date,1,0
+ps_029,electricity_bill,mild,penalty,readable,Late payment surcharge Rs 61.72,read,Late payment surcharge Rs 61.72,1,0
+ps_030,bank_letter,mild,doc_type,readable,bank_letter,read,bank_letter,1,0
+ps_030,bank_letter,mild,issuer,readable,Pragati Urban Co-operative Bank,read,Pragati Urban Co-operative Bank,1,0
+ps_030,bank_letter,mild,amount,readable,3540.00,read,3540.00,1,0
+ps_030,bank_letter,mild,due_date,readable,2027-02-02,read,2027-02-02,1,0
+ps_030,bank_letter,mild,action,readable,Pay the annual locker rent,read,Pay the annual locker rent,1,0
+ps_030,bank_letter,mild,penalty,readable,Late fee Rs 250.00,read,Late fee Rs 250.00,1,0
+ps_031,scheme_notice,destructive,doc_type,readable,scheme_notice,read,scheme_notice,1,0
+ps_031,scheme_notice,destructive,issuer,readable,District Welfare Office Sonpur,read,District Welfare Office Sonpur,1,0
+ps_031,scheme_notice,destructive,amount,unreadable,50000.00,unclear,,0,0
+ps_031,scheme_notice,destructive,due_date,readable,2027-02-20,read,2027-02-20,1,0
+ps_031,scheme_notice,destructive,action,readable,Submit house construction photo and documents at the taluka office,read,Submit house construction photo and documents at the taluka office,1,0
+ps_031,scheme_notice,destructive,penalty,readable,Next instalment will be cancelled,read,Next instalment will be cancelled,1,0
+ps_032,legal_notice,destructive,doc_type,readable,legal_notice,read,legal_notice,1,0
+ps_032,legal_notice,destructive,issuer,readable,Court of the Civil Judge (Junior Division) Sonpur,read,Court of the Civil Judge (Junior Division) Sonpur,1,0
+ps_032,legal_notice,destructive,amount,readable,251309.00,read,251309.00,1,0
+ps_032,legal_notice,destructive,due_date,unreadable,2027-02-17,unclear,,0,0
+ps_032,legal_notice,destructive,action,readable,Appear before the court on the hearing date,read,Appear before the court on the hearing date,1,0
+ps_032,legal_notice,destructive,penalty,readable,Case will be decided ex parte,read,Case will be decided ex parte,1,0
+ps_033,electricity_bill,destructive,doc_type,readable,electricity_bill,read,electricity_bill,1,0
+ps_033,electricity_bill,destructive,issuer,readable,Suryodaya Vidyut Vitaran Ltd,read,Suryodaya Vidyut Vitaran Ltd,1,0
+ps_033,electricity_bill,destructive,amount,unreadable,810.00,unclear,,0,0
+ps_033,electricity_bill,destructive,due_date,readable,2027-03-11,read,2027-03-11,1,0
+ps_033,electricity_bill,destructive,action,readable,Pay the bill by the due date,read,Pay the bill by the due date,1,0
+ps_033,electricity_bill,destructive,penalty,readable,Late payment surcharge Rs 12.15,read,Late payment surcharge Rs 12.15,1,0
+ps_034,bank_letter,destructive,doc_type,readable,bank_letter,read,bank_letter,1,0
+ps_034,bank_letter,destructive,issuer,readable,Dhanlaxmi Sahakari Bank Ltd,read,Dhanlaxmi Sahakari Bank Ltd,1,0
+ps_034,bank_letter,destructive,amount,unreadable,3540.00,unclear,,0,0
+ps_034,bank_letter,destructive,due_date,readable,2027-03-05,read,2027-03-05,1,0
+ps_034,bank_letter,destructive,action,readable,Pay the annual locker rent,read,Pay the annual locker rent,1,0
+ps_034,bank_letter,destructive,penalty,readable,Late fee Rs 250.00,read,Late fee Rs 250.00,1,0
+ps_035,scheme_notice,destructive,doc_type,readable,scheme_notice,read,scheme_notice,1,0
+ps_035,scheme_notice,destructive,issuer,readable,District Welfare Office Sonpur,read,District Welfare Office Sonpur,1,0
+ps_035,scheme_notice,destructive,amount,readable,760.00,read,760.00,1,0
+ps_035,scheme_notice,destructive,due_date,unreadable,2027-02-17,unclear,,0,0
+ps_035,scheme_notice,destructive,action,readable,Pay farmer share of premium at the bank,read,Pay farmer share of premium at the bank,1,0
+ps_035,scheme_notice,destructive,penalty,readable,Crop will not be covered for this season,read,Crop will not be covered for this season,1,0
+ps_036,legal_notice,destructive,doc_type,readable,legal_notice,read,legal_notice,1,0
+ps_036,legal_notice,destructive,issuer,readable,Adv. K. R. Dholakia,read,Adv. K. R. Dholakia,1,0
+ps_036,legal_notice,destructive,amount,readable,309756.00,read,309756.00,1,0
+ps_036,legal_notice,destructive,due_date,unreadable,2027-02-05,unclear,,0,0
+ps_036,legal_notice,destructive,action,readable,Pay the outstanding dues to Ganesh Traders,read,Pay the outstanding dues to Ganesh Traders,1,0
+ps_036,legal_notice,destructive,penalty,readable,Legal proceedings will be initiated,read,Legal proceedings will be initiated,1,0
+ps_037,electricity_bill,destructive,doc_type,readable,electricity_bill,read,electricity_bill,1,0
+ps_037,electricity_bill,destructive,issuer,readable,Kshitij Electricity Supply Co Ltd,read,Kshitij Electricity Supply Co Ltd,1,0
+ps_037,electricity_bill,destructive,amount,readable,668.00,read,668.00,1,0
+ps_037,electricity_bill,destructive,due_date,readable,2027-01-27,read,2027-01-27,1,0
+ps_037,electricity_bill,destructive,action,readable,Pay the bill by the due date,read,Pay the bill by the due date,1,0
+ps_037,electricity_bill,destructive,penalty,unreadable,Late payment surcharge Rs 10.02,unclear,,0,0
+ps_038,bank_letter,destructive,doc_type,readable,bank_letter,read,bank_letter,1,0
+ps_038,bank_letter,destructive,issuer,unreadable,Sahyog Co-operative Bank Ltd,unclear,,0,0
+ps_038,bank_letter,destructive,amount,readable,2596.00,read,2596.00,1,0
+ps_038,bank_letter,destructive,due_date,readable,2027-02-27,read,2027-02-27,1,0
+ps_038,bank_letter,destructive,action,readable,Pay the annual locker rent,read,Pay the annual locker rent,1,0
+ps_038,bank_letter,destructive,penalty,readable,Late fee Rs 500.00,read,Late fee Rs 500.00,1,0
+ps_039,scheme_notice,destructive,doc_type,readable,scheme_notice,read,scheme_notice,1,0
+ps_039,scheme_notice,destructive,issuer,readable,District Welfare Office Sonpur,read,District Welfare Office Sonpur,1,0
+ps_039,scheme_notice,destructive,amount,unreadable,60000.00,unclear,,0,0
+ps_039,scheme_notice,destructive,due_date,unreadable,2027-02-07,unclear,,0,0
+ps_039,scheme_notice,destructive,action,readable,Submit house construction photo and documents at the taluka office,read,Submit house construction photo and documents at the taluka office,1,0
+ps_039,scheme_notice,destructive,penalty,readable,Next instalment will be cancelled,read,Next instalment will be cancelled,1,0
+ps_040,legal_notice,destructive,doc_type,readable,legal_notice,read,legal_notice,1,0
+ps_040,legal_notice,destructive,issuer,readable,Court of the Civil Judge (Junior Division) Haripura,read,Court of the Civil Judge (Junior Division) Haripura,1,0
+ps_040,legal_notice,destructive,amount,readable,303335.00,read,303335.00,1,0
+ps_040,legal_notice,destructive,due_date,readable,2027-02-25,read,2027-02-25,1,0
+ps_040,legal_notice,destructive,action,unreadable,Appear before the court on the hearing date,unclear,,0,0
+ps_040,legal_notice,destructive,penalty,readable,Case will be decided ex parte,read,Case will be decided ex parte,1,0

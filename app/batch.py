@@ -158,7 +158,8 @@ def abstain_result(doc_id: str, reason: str) -> DocResult:
     )
 
 
-def finalize(gts: list[GroundTruth], out_dir: str | os.PathLike, repo_root: str | os.PathLike = ".") -> dict:
+def finalize(gts: list[GroundTruth], out_dir: str | os.PathLike, repo_root: str | os.PathLike = ".",
+             copy_images: bool = True) -> dict:
     """Make the results dir complete and self-contained before scoring/zipping.
 
     - docs still missing (pipeline kept failing) get an all-UNCLEAR record, so the scorer sees all
@@ -185,13 +186,14 @@ def finalize(gts: list[GroundTruth], out_dir: str | os.PathLike, repo_root: str 
     (out / SUMMARIES).write_text(json.dumps(summaries, indent=2, ensure_ascii=False), encoding="utf-8")
 
     img_dir = out / "images"
-    img_dir.mkdir(exist_ok=True)
+    if copy_images:
+        img_dir.mkdir(exist_ok=True)
     root = Path(repo_root)
     with open(out / GT_COPY, "w", encoding="utf-8") as f:
         for g in gts:
             src = root / g.image_path
             rel = g.image_path
-            if src.exists():
+            if copy_images and src.exists():
                 dst = img_dir / f"{g.doc_id}{src.suffix.lower() or '.jpg'}"
                 if src.resolve() != dst.resolve():
                     shutil.copyfile(src, dst)
@@ -201,7 +203,7 @@ def finalize(gts: list[GroundTruth], out_dir: str | os.PathLike, repo_root: str 
                 "values": g.values,
                 "unreadable": g.unreadable,
                 "degradation": g.degradation,
-                "image_path": rel,  # relative to the RESULTS dir in this copy
+                "image_path": rel,  # relative to the RESULTS dir if copied, else to the repo root
             }
             f.write(json.dumps(d, ensure_ascii=False) + "\n")
     return {"filled_with_abstain": filled, "n_summaries": len(summaries)}

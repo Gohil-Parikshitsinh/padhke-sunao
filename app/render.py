@@ -1,9 +1,9 @@
-"""HTML rendering shared by the Gradio demo and the static export. Large text, simple layout (video-friendly)."""
+"""Shared HTML bits for the demo and static export: SAMPLE banner and evaluation tables (phone screens: app/screens.py)."""
 from __future__ import annotations
 
 import html
 
-from app.cache import LANG_NAMES, Cache, DemoDoc
+from app.cache import Cache
 
 CSS = """
 .ps-wrap{font-family:system-ui,-apple-system,'Segoe UI','Noto Sans','Noto Sans Gujarati','Noto Sans Devanagari',sans-serif;font-size:20px;line-height:1.45;color:#1b1b1b}
@@ -36,36 +36,6 @@ def sample_banner(cache: Cache) -> str:
         '<div class="ps-banner">SAMPLE DATA - built with a mock model, not Patram. '
         "Replace with the real Kaggle results (data/kaggle_results).</div>"
     )
-
-
-def fields_html(doc: DemoDoc) -> str:
-    parts = ['<div class="ps-wrap">']
-    for row in doc.field_rows():
-        st = row["status"]
-        badge = "READ" if st == "read" else "UNCLEAR"
-        if st == "read":
-            value = f'<div class="ps-value">{_e(row["value"])}</div>'
-            reason = ""
-        else:
-            value = '<div class="ps-value">Could not be read - get it checked</div>'
-            reason = f'<div class="ps-reason">Reason: {_e(row["reason"] or "low confidence")}</div>'
-        parts.append(
-            f'<div class="ps-field {st}"><span class="ps-badge {st}">{badge}</span>'
-            f'<div><div class="ps-label">{_e(row["label"])}</div>{value}{reason}</div></div>'
-        )
-    if doc.degradation:
-        parts.append(f'<div class="ps-meta">Test image degradation: {_e(doc.degradation)}</div>')
-    if doc.result.latency_s is not None:
-        parts.append(f'<div class="ps-meta">Model time: {doc.result.latency_s:.1f}s</div>')
-    parts.append("</div>")
-    return "".join(parts)
-
-
-def summary_html(doc: DemoDoc, lang: str) -> str:
-    text = doc.summaries.get(lang)
-    if not text:
-        return f'<div class="ps-wrap ps-meta">No {LANG_NAMES.get(lang, lang)} summary in this cache.</div>'
-    return f'<div class="ps-wrap"><div class="ps-summary" lang="{_e(lang)}">{_e(text)}</div></div>'
 
 
 def _flatten(d: dict, prefix: str = "") -> list[tuple[str, object]]:
