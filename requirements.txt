@@ -1,0 +1,7 @@
+# CPU-only: demo app (replay cached results), static export, data generation, evaluation, tests.
+# Install: pip install -r requirements.txt
+pillow>=9.0
+numpy>=1.23
+gradio>=4.44,<7
+tqdm>=4.64
+pytest>=7.0
