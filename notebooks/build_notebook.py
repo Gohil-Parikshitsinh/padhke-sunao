@@ -21,6 +21,7 @@ STEPS = {
     "install": "# STEP a: install dependencies",
     "clone": "# STEP b: clone the repository",
     "load": "# STEP c: load Patram 1.5 once",
+    "smoke": "# STEP c2: smoke test on ONE clean document",
     "batch": "# STEP d: run every test document (resume-safe)",
     "score": "# STEP e: score with the evaluation harness",
     "free": "# STEP e2: free GPU memory before TTS",
@@ -55,6 +56,7 @@ This notebook does the **only** real-model run for the submission. It reads all 
 * If the session died, results live in `/kaggle/working/padhke_results/`. If that folder is gone (new session),
   upload a previous partial `padhke_results.zip` as a dataset and set `RESUME_ZIP` to its path.
 * Out of GPU memory: keep `LOAD_IN_4BIT = True` (default).
+* **Smoke test failed (step c2):** follow the printed instructions (usually `LOAD_IN_4BIT = False`), then Run all again.
 * TTS failing does **not** break anything: clips are skipped and the text summaries are still in the zip.
 
 ## After it finishes
@@ -66,7 +68,11 @@ CONFIG = '''# CONFIG - the only cell you may need to edit
 REPO_URL = "%s"
 BRANCH = "main"
 MODEL_ID = None          # None = HFBackend default (TL-1). Override with a Hugging Face model id if needed.
-LOAD_IN_4BIT = True      # False = load in half precision (needs more GPU memory)
+# LOAD_IN_4BIT: True (default) = 4-bit NF4 via bitsandbytes, about 6 GB GPU memory, fits one T4.
+#               False = fp16 on T4 / bf16 on newer GPUs, about 16 GB (spread over both T4s), slower to load.
+#               Switch to False if the smoke test (step c2) fails, then re-run from step c.
+LOAD_IN_4BIT = True
+SMOKE_TEST = True        # step c2: try ONE clean document first and stop if the output is broken. False on re-runs.
 LANGS = ("gu", "hi")
 TODAY = None             # None = today's date. Set "YYYY-MM-DD" to re-run with the same date rules as an earlier run.
 REF_VOICE_DIR = None     # e.g. "/kaggle/input/padhke-voices" containing ref_gu.wav / ref_hi.wav (see instructions)
@@ -132,6 +138,49 @@ backend = HFBackend(**_kw)
 client = PatramClient(backend)
 TIMINGS["model_load_s"] = time.time() - t0
 print(f"Patram loaded in {TIMINGS['model_load_s']:.0f}s (4-bit={LOAD_IN_4BIT})")
+'''
+
+SMOKE = STEPS["smoke"] + '''
+from padhke_sunao.pipeline import run_document
+from padhke_sunao.schema import FIELD_NAMES
+if SMOKE_TEST:
+    _g = batch.pick_smoke_doc(GTS)
+    t0 = time.time()
+    _po = run_document(os.path.join(REPO_DIR, _g.image_path), client, langs=LANGS, today=TODAY_DATE, doc_id=_g.doc_id)
+    TIMINGS["smoke_doc_s"] = time.time() - t0
+    print("smoke document:", _g.doc_id, _g.image_path)
+    print("-" * 30, "raw model output (first 1500 chars)", "-" * 30)
+    print((_po.result.raw_model_output or "<EMPTY>")[:1500])
+    print("-" * 30, "parsed fields", "-" * 30)
+    for _n in FIELD_NAMES:
+        _f = _po.result.get(_n)
+        print(f"{_n:>10}: {_f.status.value:<8} {_f.value!r:<40} {_f.reason or ''}")
+    print("-" * 30, "Gujarati summary", "-" * 30)
+    print(_po.summaries.get("gu", "<none>"))
+    _left = len(GTS) - len(batch.done_ids(OUT_DIR))
+    print(f"\\nsmoke doc took {TIMINGS['smoke_doc_s']:.1f}s -> estimate for {_left} remaining docs: "
+          f"{TIMINGS['smoke_doc_s'] * _left / 60:.1f} min (first call includes warm-up, so this is an upper bound)")
+    _problems = batch.smoke_check(_po.result)
+    if _problems:
+        print("\\n" + "!" * 72)
+        print("!!  SMOKE TEST FAILED - the notebook stops here so no GPU time is wasted on 40 bad documents")
+        print("!" * 72)
+        for _p in _problems:
+            print("  - " + _p)
+        print(f"""
+WHAT TO CHANGE:
+  1. In the CONFIG cell set  LOAD_IN_4BIT = {not LOAD_IN_4BIT}  and re-run from step c (Run -> Run all is fine).
+     4-bit quantization can garble a vision model's output; half precision is the safe fallback.
+  2. If it still fails: the processor call for Patram is UNVERIFIED (see the HFBackend notes in
+     padhke_sunao/patram_client.py). HFBackend tries the chat-template call first and falls back to
+     "template text + processor(images=...)". Send the raw output above to TL-1 so they can fix
+     HFBackend._build_inputs or pin PATRAM_REVISION.
+  3. If the output is empty with an error about access/401: accept the model conditions on Hugging Face and
+     check the HF_TOKEN secret.""")
+        raise RuntimeError("SMOKE TEST FAILED: " + "; ".join(_problems))
+    print("\\nSMOKE TEST PASSED")
+else:
+    print("smoke test skipped (SMOKE_TEST = False)")
 '''
 
 BATCH = STEPS["batch"] + '''
@@ -262,6 +311,9 @@ def build() -> dict:
         _md("## a) Install dependencies"), _code(install_cell()),
         _md("## b) Clone the repository and load the test set"), _code(CLONE), _code(DATA),
         _md("## c) Load Patram 1.5 (once)"), _code(LOAD),
+        _md("## c2) Smoke test: one clean document\nStops the notebook with clear instructions if the model output is "
+            "broken, so the GPU budget is not spent on 40 bad documents. Set `SMOKE_TEST = False` to skip on re-runs."),
+        _code(SMOKE),
         _md("## d) Read all test documents\nEach finished document is saved immediately. Re-running skips finished ones."),
         _code(BATCH), _code(FINALIZE),
         _md("## e) Score"), _code(SCORE),

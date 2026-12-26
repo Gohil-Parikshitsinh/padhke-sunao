@@ -315,3 +315,32 @@ def make_zip(out_dir: str | os.PathLike, zip_path: str | os.PathLike) -> list[st
                 z.write(p, arc)
                 names.append(arc)
     return names
+
+
+# --------------------------------------------------------------------------- smoke test
+def pick_smoke_doc(gts: list[GroundTruth]) -> GroundTruth:
+    """First clean electricity bill (falls back to the first clean doc, then the first doc)."""
+    clean = [g for g in gts if not g.degradation and not g.unreadable]
+    for g in clean:
+        if g.values.get("doc_type") == DocType.ELECTRICITY_BILL.value:
+            return g
+    return (clean or gts)[0]
+
+
+def smoke_check(result: DocResult) -> list[str]:
+    """Problems that mean the real model call is broken (empty list = looks fine). Run on ONE clean document."""
+    raw = (result.raw_model_output or "").strip()
+    problems = []
+    if not raw:
+        problems.append("raw model output is empty (or the model call raised)")
+    elif "{" not in raw:
+        problems.append("raw model output does not look like JSON (no '{')")
+    fields = [result.get(n) for n in FIELD_NAMES]
+    reasons = " ".join((f.reason or "") for f in fields)
+    if "unparseable model output" in reasons:
+        problems.append("the parser could not read the model output (unparseable)")
+    if "model call failed" in reasons:
+        problems.append("the model call itself failed: " + next(f.reason for f in fields if f.reason and "model call failed" in f.reason))
+    if all(f.status is FieldStatus.UNCLEAR for f in fields):
+        problems.append("every field is UNCLEAR on a CLEAN document")
+    return problems
