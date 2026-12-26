@@ -1,0 +1,18 @@
+{
+  "sample": true,
+  "model": "MockBackend (no Patram) + real pipeline",
+  "today": "2026-12-28",
+  "demo_subset": [
+    "sample_elec_01",
+    "sample_bank_01",
+    "sample_scheme_01",
+    "sample_legal_01",
+    "sample_elec_blur",
+    "sample_bank_crop"
+  ],
+  "batch": {
+    "ran": 6,
+    "skipped": 0,
+    "errors": {}
+  }
+}
