@@ -12,6 +12,28 @@ from padhke_sunao.schema import FIELD_NAMES, DocResult, DocType, ExtractedField,
 
 UNPARSEABLE_REASON = "unparseable model output"
 
+# ---------------------------------------------------------------- stored raw output (extract + verification)
+# With verification on, DocResult.raw_model_output holds a small JSON envelope so ONE results file carries both the
+# extraction text and the verification answers (for offline ablations). The marker key comes first, so plain model
+# output is never mistaken for an envelope. Every parser entry point unwraps it, so readers see the extraction text.
+RAW_ENVELOPE_KEY = "padhke_raw"
+
+
+def pack_raw(extract_raw: Optional[str], verify_info: dict) -> str:
+    return json.dumps({RAW_ENVELOPE_KEY: 1, "extract": extract_raw, "verify": verify_info}, ensure_ascii=False)
+
+
+def unpack_raw(raw: Optional[str]) -> tuple[Optional[str], Optional[dict]]:
+    """(extraction text, verification info or None). Plain model output -> (raw, None)."""
+    if isinstance(raw, str) and raw.lstrip().startswith('{"' + RAW_ENVELOPE_KEY + '"'):
+        try:
+            d = json.loads(raw)
+            if isinstance(d, dict) and RAW_ENVELOPE_KEY in d:
+                return d.get("extract"), d.get("verify") or {}
+        except ValueError:
+            pass
+    return raw, None
+
 # ---------------------------------------------------------------- JSON extraction
 
 _FENCE_RE = re.compile(r"```(?:json|JSON)?\s*(.*?)```", re.S)
@@ -62,6 +84,7 @@ def _loads_lenient(s: str) -> Any:
 
 
 def _extract_json(raw: str) -> Optional[dict]:
+    raw = unpack_raw(raw)[0]
     if not raw or not raw.strip():
         return None
     candidates = [m.group(1) for m in _FENCE_RE.finditer(raw)] + [raw]

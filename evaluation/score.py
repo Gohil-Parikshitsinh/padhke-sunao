@@ -4,7 +4,7 @@
 
 results.jsonl: one DocResult.to_dict() per line. Writes metrics.json, report.md,
 per_field.csv and slots.csv (one row per document x field). If results carry
-raw_model_output, metrics.json also gets "baseline" and "no_rules" ablations
+raw_model_output, metrics.json also gets "baseline", "no_rules" and "no_verify" ablations
 (see evaluation/ablation.py).
 
 Every (document, field) pair is a SLOT. By ground truth a slot is
@@ -234,7 +234,8 @@ def score(results: dict[str, DocResult], gts: list[GroundTruth], ablations: bool
     if ablations:
         from .ablation import MODES, ablate_all
         descs = {"baseline": "speak every value the model wrote, ignoring its own 'unclear' and our rules",
-                 "no_rules": "model's own read/unclear labels, without padhke_sunao safety rules"}
+                 "no_rules": "model's own read/unclear labels, without padhke_sunao safety rules",
+                 "no_verify": "full pipeline without the verify-before-speaking second reading"}
         for mode in MODES:
             try:
                 abl, n_ok = ablate_all(results, mode)
@@ -346,13 +347,14 @@ def write_report(res: dict, out_dir, title="Padhke Sunao evaluation") -> None:
           "equality); issuer/action/penalty use token F1 >= 0.6 after lower-casing, removing punctuation and "
           "stop-words, plus every number in the expected text must appear in the prediction.", "",
           ]
-    if any(k in res for k in ("baseline", "no_rules")):
+    if any(k in res for k in ("baseline", "no_rules", "no_verify")):
         md += ["## Ablation: what each safety layer buys", "",
                "Rebuilt offline from the same raw model outputs (no extra model calls). *baseline* speaks every "
-               "value the model wrote; *no_rules* keeps the model's own unclear labels; *full pipeline* adds our "
-               "deterministic safety rules.", "",
+               "value the model wrote; *no_rules* keeps the model's own unclear labels; *no_verify* adds our "
+               "deterministic safety rules; *full pipeline* also re-reads amount and due date and abstains when "
+               "the two readings disagree.", "",
                "| Variant | Silent err (of READ) | # silent | Accuracy | Coverage | Abst. recall |", "|---|---|---|---|---|---|"]
-        for name in ("baseline", "no_rules"):
+        for name in ("baseline", "no_rules", "no_verify"):
             if name in res:
                 m = res[name]["overall"]
                 md.append(f"| {name} | {_fmt(m['silent_error_rate'])} | {m['n_silent_errors']} | "

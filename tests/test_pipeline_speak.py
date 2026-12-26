@@ -5,6 +5,7 @@ from datetime import date
 
 import pytest
 
+from padhke_sunao.parser import unpack_raw
 from padhke_sunao.patram_client import MockBackend, PatramClient
 from padhke_sunao.pipeline import PipelineOutput, run_document
 from padhke_sunao.schema import FIELD_NAMES, DocResult, DocType, ExtractedField, FieldStatus
@@ -153,12 +154,12 @@ def test_pipeline_end_to_end_messy_output():
     assert isinstance(out, PipelineOutput)
     assert out.result.doc_id == "bill"
     assert out.result.get("amount").value == "1240.00"
-    assert out.result.raw_model_output == raw
+    assert unpack_raw(out.result.raw_model_output)[0] == raw  # verification envelope keeps the extraction text
     assert out.result.latency_s is not None and out.result.latency_s >= 0
     assert set(out.summaries) == {"gu", "hi"}
     assert "1,240" in out.summaries["gu"] and "5 જાન્યુઆરી 2027" in out.summaries["gu"]
     assert "Pay the bill" not in out.summaries["hi"]
-    assert len(backend.calls) == 1 and "JSON" in backend.calls[0][1]
+    assert len(backend.calls) == 3 and "JSON" in backend.calls[0][1]  # extract + verify amount + verify due date
 
 
 def test_pipeline_applies_rules_and_doc_id_override():
