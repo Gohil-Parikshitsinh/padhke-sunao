@@ -7,12 +7,10 @@ import pytest
 
 from app import batch
 from app.cache import load_cache
-import _tl1_stubs
 from app.render import metrics_html, sample_banner
 from padhke_sunao.patram_client import MockBackend, PatramClient
 from padhke_sunao.schema import DocResult, ExtractedField, FieldStatus, GroundTruth
 
-_tl1_stubs.install()  # TEMPORARY until TL-1's urgency/qa are on main
 REPO = Path(__file__).resolve().parent.parent
 SAMPLE = REPO / "data" / "kaggle_results_sample"
 

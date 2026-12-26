@@ -10,12 +10,10 @@ from pathlib import Path
 
 import pytest
 
-import _tl1_stubs
 from app import docview, screens
 from app.cache import load_cache
 from padhke_sunao.schema import FieldStatus
 
-_tl1_stubs.install()  # TEMPORARY until TL-1's urgency/qa are on main (no-op once they are)
 
 REPO = Path(__file__).resolve().parent.parent
 SAMPLE = REPO / "data" / "kaggle_results_sample"
