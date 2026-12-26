@@ -51,7 +51,9 @@ This notebook does the **only** real-model run for the submission. It reads all 
    (`SOOKTAM_REF_TEXT`), name them `ref_gu.wav` / `ref_hi.wav`, upload as a Kaggle dataset and set `REF_VOICE_DIR`.
    If no voice is available the run still completes; only the audio clips are skipped. Never use a third party's voice.
 5. Check `REPO_URL` in the config cell below.
-6. **Run -> Run all.** Expect roughly 30-60 minutes; the timing summary at the end tells you exactly.
+6. **Run -> Run all.** Expect roughly 35-75 minutes: each document is 1 extraction call plus up to 2 short
+   "verify before speaking" calls (amount and due date are re-read; the smoke test in step c2 prints a measured
+   estimate). The timing summary at the end tells you exactly.
 
 ## If something stops
 * The run is **resume-safe**: every finished document is written to `results.jsonl` immediately.
@@ -153,8 +155,15 @@ if SMOKE_TEST:
     _po = run_document(os.path.join(REPO_DIR, _g.image_path), client, langs=LANGS, today=TODAY_DATE, doc_id=_g.doc_id)
     TIMINGS["smoke_doc_s"] = time.time() - t0
     print("smoke document:", _g.doc_id, _g.image_path)
+    from padhke_sunao.parser import unpack_raw
+    _extract_raw, _verify = unpack_raw(_po.result.raw_model_output)
     print("-" * 30, "raw model output (first 1500 chars)", "-" * 30)
-    print((_po.result.raw_model_output or "<EMPTY>")[:1500])
+    print((_extract_raw or "<EMPTY>")[:1500])
+    if _verify:
+        print("-" * 30, "verify before speaking (second reading)", "-" * 30)
+        for _n, _v in _verify.items():
+            print(f"{_n:>10}: first={_v.get('first_value')!r} second={_v.get('second_value')!r} "
+                  f"-> {_v.get('outcome')} | answer: {str(_v.get('answer'))[:80]!r}")
     print("-" * 30, "parsed fields", "-" * 30)
     for _n in FIELD_NAMES:
         _f = _po.result.get(_n)
@@ -162,7 +171,9 @@ if SMOKE_TEST:
     print("-" * 30, "Gujarati summary", "-" * 30)
     print(_po.summaries.get("gu", "<none>"))
     _left = len(GTS) - len(batch.done_ids(OUT_DIR))
-    print(f"\\nsmoke doc took {TIMINGS['smoke_doc_s']:.1f}s -> estimate for {_left} remaining docs: "
+    _calls = 1 + len(_verify or {})
+    print(f"\\nsmoke doc took {TIMINGS['smoke_doc_s']:.1f}s for {_calls} model calls (1 extraction + "
+          f"{_calls - 1} verification; each document makes up to 3) -> estimate for {_left} remaining docs: "
           f"{TIMINGS['smoke_doc_s'] * _left / 60:.1f} min (first call includes warm-up, so this is an upper bound)")
     _problems = batch.smoke_check(_po.result)
     if _problems:
