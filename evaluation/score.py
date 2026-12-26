@@ -3,7 +3,9 @@
     python -m evaluation.score --results results.jsonl --gt data/testset/ground_truth.jsonl --out eval_out/
 
 results.jsonl: one DocResult.to_dict() per line. Writes metrics.json, report.md,
-per_field.csv and slots.csv (one row per document x field).
+per_field.csv and slots.csv (one row per document x field). If results carry
+raw_model_output, metrics.json also gets "baseline" and "no_rules" ablations
+(see evaluation/ablation.py).
 
 Every (document, field) pair is a SLOT. By ground truth a slot is
   readable   : value exists and was not destroyed
@@ -227,7 +229,29 @@ def load_gt(path) -> list[GroundTruth]:
         return [GroundTruth(**json.loads(line)) for line in f if line.strip()]
 
 
-def score(results: dict[str, DocResult], gts: list[GroundTruth]) -> dict:
+def score(results: dict[str, DocResult], gts: list[GroundTruth], ablations: bool = True) -> dict:
+    out = _score_core(results, gts)
+    if ablations:
+        from .ablation import MODES, ablate_all
+        descs = {"baseline": "speak every value the model wrote, ignoring its own 'unclear' and our rules",
+                 "no_rules": "model's own read/unclear labels, without padhke_sunao safety rules"}
+        for mode in MODES:
+            try:
+                abl, n_ok = ablate_all(results, mode)
+            except Exception as e:  # never let an ablation break the main report
+                out.setdefault("ablation_errors", {})[mode] = f"{type(e).__name__}: {e}"
+                continue
+            if n_ok == 0:  # no parseable raw_model_output (e.g. simulated runs)
+                continue
+            core = _score_core(abl, gts)
+            out[mode] = {"description": descs[mode], "parsed_docs": n_ok,
+                         "silent_error_rate": core["overall"]["silent_error_rate"],
+                         "overall": core["overall"], "by_degradation": core["by_degradation"],
+                         "silent_errors": core["silent_errors"]}
+    return out
+
+
+def _score_core(results: dict[str, DocResult], gts: list[GroundTruth]) -> dict:
     slots = build_slots(results, gts)
     lat = {d: r.latency_s for d, r in results.items() if r.latency_s is not None}
     gt_ids = {g.doc_id for g in gts}
@@ -241,7 +265,8 @@ def score(results: dict[str, DocResult], gts: list[GroundTruth]) -> dict:
         groups = defaultdict(list)
         for s in slots:
             groups[getattr(s, attr)].append(s)
-        for k in sorted(groups):
+        order = {"clean": 0, "mild": 1, "destructive": 2}
+        for k in sorted(groups, key=lambda x: (order.get(x, 9), x)):
             ids = {s.doc_id for s in groups[k]}
             out[key][k] = compute_metrics(groups[k], lat_for(ids) if attr != "field" else None)
     out["missing_docs"] = sorted(gt_ids - set(results))
@@ -320,7 +345,21 @@ def write_report(res: dict, out_dir, title="Padhke Sunao evaluation") -> None:
           "a prediction of 'unreadable'. Amounts and dates are compared after normalisation (exact numeric/date "
           "equality); issuer/action/penalty use token F1 >= 0.6 after lower-casing, removing punctuation and "
           "stop-words, plus every number in the expected text must appear in the prediction.", "",
-          f"## Silent errors ({len(res['silent_errors'])})", ""]
+          ]
+    if any(k in res for k in ("baseline", "no_rules")):
+        md += ["## Ablation: what each safety layer buys", "",
+               "Rebuilt offline from the same raw model outputs (no extra model calls). *baseline* speaks every "
+               "value the model wrote; *no_rules* keeps the model's own unclear labels; *full pipeline* adds our "
+               "deterministic safety rules.", "",
+               "| Variant | Silent err (of READ) | # silent | Accuracy | Coverage | Abst. recall |", "|---|---|---|---|---|---|"]
+        for name in ("baseline", "no_rules"):
+            if name in res:
+                m = res[name]["overall"]
+                md.append(f"| {name} | {_fmt(m['silent_error_rate'])} | {m['n_silent_errors']} | "
+                          f"{_fmt(m['field_accuracy'])} | {_fmt(m['coverage'])} | {_fmt(m['abstention_recall'])} |")
+        md += [f"| **full pipeline** | **{_fmt(o['silent_error_rate'])}** | {o['n_silent_errors']} | "
+               f"{_fmt(o['field_accuracy'])} | {_fmt(o['coverage'])} | {_fmt(o['abstention_recall'])} |", ""]
+    md += [f"## Silent errors ({len(res['silent_errors'])})", ""]
     if res["silent_errors"]:
         md += ["| doc_id | field | truth | expected | got |", "|---|---|---|---|---|"]
         for e in res["silent_errors"]:
@@ -339,8 +378,9 @@ def main(argv=None):
     ap.add_argument("--gt", default="data/testset/ground_truth.jsonl")
     ap.add_argument("--out", required=True)
     ap.add_argument("--title", default="Padhke Sunao evaluation")
+    ap.add_argument("--no-ablations", action="store_true", help="skip baseline/no_rules re-scoring of raw outputs")
     a = ap.parse_args(argv)
-    res = score(load_results(a.results), load_gt(a.gt))
+    res = score(load_results(a.results), load_gt(a.gt), ablations=not a.no_ablations)
     write_report(res, a.out, a.title)
     o = res["overall"]
     print(f"silent_error_rate={_fmt(o['silent_error_rate'])} silent={o['n_silent_errors']} "
