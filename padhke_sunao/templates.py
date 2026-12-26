@@ -16,6 +16,7 @@ from typing import Optional
 
 from padhke_sunao.rules import DATE_PASSED_REASON
 from padhke_sunao.schema import DocResult, DocType, FieldStatus
+from padhke_sunao.urgency import assess_urgency, urgency_sentence
 
 LANGS = ("gu", "hi", "en")
 
@@ -219,7 +220,8 @@ def _safe(fn, f, lang: str) -> Optional[str]:
         return None
 
 
-def render_summary(result: DocResult, lang: str) -> str:
+def render_summary(result: DocResult, lang: str, *, today: Optional[date] = None) -> str:
+    """Spoken summary. With `today`, an URGENT document starts with one urgency sentence (padhke_sunao.urgency)."""
     if lang not in T:
         raise ValueError(f"unsupported language {lang!r}; expected one of {LANGS}")
     t = T[lang]
@@ -229,6 +231,10 @@ def render_summary(result: DocResult, lang: str) -> str:
     doc_type = dt.value
     sentences: list[str] = []
     unclear: list[str] = []
+    if today is not None:
+        opener = urgency_sentence(assess_urgency(result, today), lang)
+        if opener:
+            sentences.append(opener)
 
     issuer = result.get("issuer")
     if issuer.status is FieldStatus.READ and issuer.value:
