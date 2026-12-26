@@ -162,6 +162,8 @@ def test_tts_never_raises_on_bad_input(tmp_path):
 
 def test_tts_missing_reference_clip_returns_none(tmp_path, monkeypatch):
     monkeypatch.setitem(tts.SOOKTAM_REF_AUDIO, "gu", str(tmp_path / "nope.wav"))
+    monkeypatch.setenv("PADHKE_REF_CACHE", str(tmp_path / "empty_cache"))  # no cached open clip either
+    monkeypatch.delenv("PADHKE_REF_DOWNLOAD", raising=False)
     assert tts.synthesize("નમસ્તે", "gu", str(tmp_path / "a.wav")) is None
 
 

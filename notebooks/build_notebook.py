@@ -25,6 +25,7 @@ STEPS = {
     "batch": "# STEP d: run every test document (resume-safe)",
     "score": "# STEP e: score with the evaluation harness",
     "free": "# STEP e2: free GPU memory before TTS",
+    "refvoice": "# STEP f0: reference voices (open, consented speech data)",
     "tts": "# STEP f: speak the demo subset (Gujarati + Hindi)",
     "zip": "# STEP g: zip everything for download",
     "timing": "# STEP h: timing summary",
@@ -43,10 +44,12 @@ This notebook does the **only** real-model run for the submission. It reads all 
    https://huggingface.co/bharatgenai/Patram1.5-7B and https://huggingface.co/bharatgenai/sooktam2 and accept the
    conditions. Create a *read* token (Settings -> Access Tokens) and add it in Kaggle as a secret named **`HF_TOKEN`**
    (Add-ons -> Secrets -> Add, then tick it for this notebook).
-4. **Voice (optional, for audio):** Sooktam-2 clones a reference voice. Record yourself (3-10 s, clean, mono WAV)
-   reading the sentences in `padhke_sunao/tts.py` (`SOOKTAM_REF_TEXT`), name the files `ref_gu.wav` / `ref_hi.wav`,
-   upload them as a Kaggle dataset and set `REF_VOICE_DIR` below. Without them the run still completes; only the audio
-   clips are skipped. Never use a third party's voice.
+4. **Voice:** Sooktam-2 clones a reference voice. By default step f0 downloads one pinned, sha256-checked clip per
+   language from openly licensed, consented speech data (Hindi: Sooktam-2's own sample prompt; Gujarati: Google's
+   CC BY-SA 4.0 OpenSLR SLR78 corpus; credits in the README and in `voice_credits.json` in the zip). Optional: to use
+   your own voice instead, record 3-10 s clean mono WAVs reading the sentences in `padhke_sunao/tts.py`
+   (`SOOKTAM_REF_TEXT`), name them `ref_gu.wav` / `ref_hi.wav`, upload as a Kaggle dataset and set `REF_VOICE_DIR`.
+   If no voice is available the run still completes; only the audio clips are skipped. Never use a third party's voice.
 5. Check `REPO_URL` in the config cell below.
 6. **Run -> Run all.** Expect roughly 30-60 minutes; the timing summary at the end tells you exactly.
 
@@ -76,6 +79,7 @@ SMOKE_TEST = True        # step c2: try ONE clean document first and stop if the
 LANGS = ("gu", "hi")
 TODAY = None             # None = today's date. Set "YYYY-MM-DD" to re-run with the same date rules as an earlier run.
 REF_VOICE_DIR = None     # e.g. "/kaggle/input/padhke-voices" containing ref_gu.wav / ref_hi.wav (see instructions)
+AUTO_REF_VOICE = True    # step f0: download the pinned open-licence reference clips when no own clip is given
 DEMO_DOC_IDS = None      # None = auto: one clean doc per type + two destroyed docs. Or a list of doc_ids.
 RUN_TTS = True
 RESUME_ZIP = None        # path to an earlier padhke_results.zip (uploaded as a Kaggle dataset) to resume from
@@ -227,6 +231,38 @@ torch.cuda.empty_cache()
 print("GPU memory allocated after cleanup: %.2f GB" % (torch.cuda.memory_allocated() / 1e9))
 '''
 
+REFVOICE = STEPS["refvoice"] + '''
+# Sooktam-2 clones the voice of a short reference clip. Your own clip in REF_VOICE_DIR wins; otherwise we fetch ONE
+# pinned clip per language (sha256-checked, ~15 MB total, resampled to 24 kHz) from openly licensed speech data
+# whose speakers consented to speech synthesis use. Credits: README "Voice credits" + voice_credits.json in the zip.
+REF_VOICES = {}
+_allow_dl = AUTO_REF_VOICE and "PYTEST_CURRENT_TEST" not in os.environ  # never download inside the test suite
+if _allow_dl:
+    os.environ["PADHKE_REF_DOWNLOAD"] = "1"
+os.environ.setdefault("PADHKE_REF_CACHE", os.path.join(WORK, "ref_voices"))
+if RUN_TTS:
+    from padhke_sunao import refvoice
+    _credits = {}
+    for _lang in LANGS:
+        _user = os.path.join(REF_VOICE_DIR, f"ref_{_lang}.wav") if REF_VOICE_DIR else None
+        if _user and os.path.exists(_user):
+            REF_VOICES[_lang] = "own clip: " + _user
+            print(_lang, "-> own clip", _user)
+            continue
+        _got = refvoice.ensure_reference(_lang, allow_download=_allow_dl)
+        REF_VOICES[_lang] = _got[0] if _got else None
+        if _got:
+            print(_lang, "->", _got[0], "| transcript:", _got[1])
+            _meta = os.path.splitext(_got[0])[0] + ".json"
+            if os.path.exists(_meta):
+                _credits[_lang] = json.load(open(_meta, encoding="utf-8"))
+        else:
+            print(_lang, "-> NO reference voice; audio for this language will be skipped")
+    if _credits:
+        with open(os.path.join(OUT_DIR, "voice_credits.json"), "w", encoding="utf-8") as _f:
+            json.dump(_credits, _f, ensure_ascii=False, indent=1)
+'''
+
 TTS = STEPS["tts"] + '''
 t0 = time.time()
 from padhke_sunao.schema import DocResult
@@ -257,6 +293,7 @@ ZIP = STEPS["zip"] + '''
 batch.write_run_info(OUT_DIR, {
     "sample": False, "repo_url": REPO_URL, "commit": COMMIT, "model_id": MODEL_ID or "HFBackend default",
     "load_in_4bit": LOAD_IN_4BIT, "langs": list(LANGS), "today": str(TODAY_DATE), "demo_subset": demo_ids,
+    "ref_voices": REF_VOICES,
     "gpu": [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())],
     "timings_s": {k: round(v, 1) for k, v in TIMINGS.items()},
     "finished_at": time.strftime("%Y-%m-%d %H:%M:%S"),
@@ -318,6 +355,9 @@ def build() -> dict:
         _code(BATCH), _code(FINALIZE),
         _md("## e) Score"), _code(SCORE),
         _md("## Free the GPU for speech synthesis"), _code(FREE),
+        _md("## f0) Reference voices\nSooktam-2 needs a short reference clip + transcript per language. Uses your "
+            "own clips if `REF_VOICE_DIR` is set, else pinned clips from open, consented speech data."),
+        _code(REFVOICE),
         _md("## f) Speak the demo subset with Sooktam-2"), _code(TTS),
         _md("## g) Package results"), _code(ZIP),
         _md("## h) Timing summary"), _code(TIMING),

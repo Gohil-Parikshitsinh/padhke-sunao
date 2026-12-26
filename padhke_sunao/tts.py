@@ -9,11 +9,17 @@ Sources (checked 2026-12-26):
     It is a voice-cloning (F5-style) model: it NEEDS a short (3-10 s) clean reference clip AND its exact
     transcript. Setup on the card: Python 3.10, clone the repo and run `sh setup-cls.sh` (installs its deps).
     Supports 12 languages incl. Hindi and Gujarati. License: BharatGen non-commercial.
-  UNVERIFIED: the cls_language string for Gujarati ("gujarati" assumed) and English ("english" assumed); what
-  setup-cls.sh installs. Verify on Kaggle.
+  Checked in the repo code (src/f5_tts/infer/cls_tokenizer_v2.py): cls_language only changes behaviour for
+  urdu/punjabi (transliteration), so "gujarati"/"english" are safe; text with characters outside Indic scripts +
+  basic Latin raises inside Sooktam (our templates only emit those). Loading needs the repo's `f5_tts` package
+  and its deps (setup-cls.sh: indic-unified-parser, indic-numtowords, ...), which must be installed on Kaggle.
 
-Reference voices: put a WAV per language at the paths below (or set the env vars). Use a voice you have the
-right to use (e.g. a team member reading the transcript below). Never a real third party's voice.
+Reference voice resolution (first that exists wins):
+  1. a user clip: SOOKTAM_REF_AUDIO[lang] (env PADHKE_REF_AUDIO_<LANG>) with transcript SOOKTAM_REF_TEXT[lang];
+  2. the pinned open-licence clip from padhke_sunao.refvoice (Sooktam-2's own sample prompt for Hindi, Google's
+     CC BY-SA 4.0 OpenSLR SLR78 corpus for Gujarati; see README "Voice credits"). Only a cached copy is used
+     unless env PADHKE_REF_DOWNLOAD=1 (set by the Kaggle notebook), so tests/offline runs never hit the network.
+Never use a recording of a real third party who did not consent to voice synthesis.
 """
 from __future__ import annotations
 
@@ -27,7 +33,7 @@ log = logging.getLogger(__name__)
 
 SOOKTAM_MODEL_ID = "bharatgenai/sooktam2"
 SOOKTAM_TOKENIZER = "cls"
-SOOKTAM_LANGUAGE = {"hi": "hindi", "gu": "gujarati", "en": "english"}  # gu/en strings UNVERIFIED
+SOOKTAM_LANGUAGE = {"hi": "hindi", "gu": "gujarati", "en": "english"}
 
 _ASSET_DIR = Path(__file__).resolve().parent / "assets" / "voices"
 # Reference clip (3-10 s, clean, mono WAV) per language. Override with PADHKE_REF_AUDIO_<LANG>.
@@ -35,7 +41,7 @@ SOOKTAM_REF_AUDIO = {
     lang: os.environ.get(f"PADHKE_REF_AUDIO_{lang.upper()}", str(_ASSET_DIR / f"ref_{lang}.wav"))
     for lang in ("gu", "hi", "en")
 }
-# The EXACT words spoken in each reference clip. Record the clip by reading this text (or override via env).
+# The EXACT words spoken in each USER reference clip (or override via env). Only used with a user clip.
 SOOKTAM_REF_TEXT = {
     "gu": os.environ.get("PADHKE_REF_TEXT_GU", "નમસ્તે, હું તમને આ કાગળમાં શું લખ્યું છે તે વાંચીને સંભળાવીશ."),
     "hi": os.environ.get("PADHKE_REF_TEXT_HI", "नमस्ते, इस कागज़ में लिखी बात ध्यान से सुनिए।"),
@@ -96,6 +102,20 @@ def _write_wav(wav, sr: int, out_path: str) -> None:
         w.writeframes(pcm.tobytes())
 
 
+def resolve_reference(lang: str) -> tuple[str, str]:
+    """(clip path, transcript): user clip if configured, else the pinned open-licence clip. Raises if none."""
+    user = SOOKTAM_REF_AUDIO.get(lang)
+    if user and Path(user).is_file():
+        return user, SOOKTAM_REF_TEXT[lang]
+    from padhke_sunao import refvoice
+
+    got = refvoice.ensure_reference(lang, allow_download=os.environ.get("PADHKE_REF_DOWNLOAD") == "1")
+    if got is None:
+        raise FileNotFoundError(f"no reference voice for {lang!r}: no user clip at {user} and no cached open clip "
+                                "(set PADHKE_REF_DOWNLOAD=1 to download it; see padhke_sunao/refvoice.py)")
+    return got
+
+
 def synthesize(text: str, lang: str, out_path: str) -> str | None:
     """Write speech for `text` to `out_path` (WAV). Returns out_path, or None on ANY failure (logged)."""
     try:
@@ -103,13 +123,11 @@ def synthesize(text: str, lang: str, out_path: str) -> str | None:
             raise ValueError("empty text")
         if lang not in SOOKTAM_LANGUAGE:
             raise ValueError(f"unsupported language {lang!r}")
-        ref_audio = SOOKTAM_REF_AUDIO[lang]
-        if not Path(ref_audio).is_file():
-            raise FileNotFoundError(f"reference voice clip missing: {ref_audio} (see tts.py docstring)")
+        ref_audio, ref_text = resolve_reference(lang)
         model = _load_model()
         Path(out_path).parent.mkdir(parents=True, exist_ok=True)
         result = model.infer(
-            ref_file=ref_audio, ref_text=SOOKTAM_REF_TEXT[lang], gen_text=text.strip(),
+            ref_file=ref_audio, ref_text=ref_text, gen_text=text.strip(),
             tokenizer=SOOKTAM_TOKENIZER, cls_language=SOOKTAM_LANGUAGE[lang], file_wave=out_path,
         )
         out = Path(out_path)
