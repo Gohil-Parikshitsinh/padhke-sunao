@@ -33,8 +33,12 @@ Live mode on a machine with a CUDA GPU: `pip install -r requirements-gpu.txt` th
 1. Go to kaggle.com -> **Create -> New Notebook -> File -> Import Notebook**, and upload
    `notebooks/kaggle_batch_run.ipynb` from this repo.
 2. Right panel -> **Settings**: **Accelerator = GPU T4 x2**, **Internet = On**.
-   (If the model needs a Hugging Face token: Add-ons -> Secrets -> add `HF_TOKEN`.)
-3. In the first code cell check `REPO_URL` (default: this repository). Leave the rest as is.
+   Patram 1.5 is gated: on huggingface.co accept the conditions for `bharatgenai/Patram1.5-7B` and
+   `bharatgenai/sooktam2`, create a read token, and add it in Kaggle under Add-ons -> Secrets as **`HF_TOKEN`**.
+   For audio, Sooktam-2 needs a 3-10 s reference recording per language of your own voice reading the sentence in
+   `padhke_sunao/tts.py` (`ref_gu.wav`, `ref_hi.wav`); upload them as a Kaggle dataset and set `REF_VOICE_DIR`.
+   Without them everything else still runs; audio is skipped.
+3. In the first code cell check `REPO_URL` (default: this repository) and `REF_VOICE_DIR`. Leave the rest as is.
 4. **Run -> Run all.** The notebook installs dependencies, clones the repo, generates the 40-document test set
    (`python -m datagen.generate --out data/testset --seed 7`), loads Patram once (4-bit), reads every document with a
    progress bar, scores with `evaluation.score`, frees the GPU, speaks a 6-document demo subset with Sooktam-2, and

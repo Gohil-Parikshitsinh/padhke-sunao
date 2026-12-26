@@ -22,12 +22,15 @@ wrong value is worse than no answer. So in Padhke Sunao, saying "I could not rea
 ```
 1. The user takes a photo. **Patram 1.5** reads it and returns six fields: what the paper is, who sent it, the amount,
    the last date, what to do, and the penalty for missing it.
-2. Every field goes through **checks** before we trust it: is the value in the right format, does it follow simple
-   rules (for example, a due date cannot be before the bill date), and does the model itself mark it as hard to read.
+2. Patram marks each field read / unclear / absent itself; we then run **checks** that can only make us more
+   careful: the amount and date must normalise cleanly (an ambiguous "1,2,40" or two candidate dates fails), values
+   must be plausible (no zero or Rs 10-crore bills, no dates years away), and each document type must have its key
+   fields (a bill without an amount is never "complete"). Unparseable output or a model crash makes every field UNCLEAR.
 3. A field that passes is **READ**. A field that fails is **UNCLEAR** with a reason. There is no third option where
    a doubtful value is spoken anyway.
 4. A short summary is written from templates (not free generation, so nothing new can be invented) and spoken by
-   **Sooktam-2**. An unclear field becomes a sentence like "the amount could not be read; please get it checked".
+   **Sooktam-2**. An unclear field becomes a sentence like "the amount could not be read; please get it checked". The text is native Gujarati/Hindi;
+   free-text fields that are not in our phrase list (some sender names, unusual actions) stay in English.
 
 ## 3. Why abstention is the product
 Most document AI is judged on accuracy: how often the answer is right. For our users the number that matters is the
@@ -43,8 +46,8 @@ Most document AI is judged on accuracy: how often the answer is right. For our u
 
 ## 5. Evaluation method
 * **Test set:** {{N_DOCS}} synthetic documents ({{N_FIELDS}} scored fields) made by our generator (`datagen/`, seed 7):
-  20 clean, 10 with mild damage (slight blur, skew, low light) and 10 with destructive damage (heavy blur, a field cut
-  off, a stain over the amount). For destroyed fields the ground truth says "unreadable", so the right answer is
+  20 clean, 10 with mild damage and 10 with destructive damage (for example heavy blur or a field cut off or
+  covered). For destroyed fields the ground truth says "unreadable", so the right answer is
   UNCLEAR. All names, amounts and organisations are fictional. **No real documents or personal data are used.**
 * **Metrics (per field):** *coverage* = share of fields spoken as READ; *accuracy when read*; *silent error rate* =
   wrong READ values / all READ values; *unreadable caught* = share of destroyed fields we marked UNCLEAR.
@@ -65,7 +68,8 @@ Most document AI is judged on accuracy: how often the answer is right. For our u
 ## 7. Limitations
 * The test set is synthetic and small ({{N_DOCS}} documents). Real phone photos of crumpled paper are harder; we plan a
   consented field test with volunteers.
-* Four document types only; other papers are classified as unknown and the app says it cannot help.
+* Four document types only; other papers are classified as unknown and the app only says "please ask someone to read
+  this". Some free-text fields (sender, action) are spoken in English when they are not in our phrase list.
 * Abstention costs coverage: on damaged photos the user often hears "get it checked", which is safe but less useful.
   The app asks for a clearer photo first.
 * The model runs on a GPU today. A phone version needs a smaller or distilled model, or a low-cost server.
