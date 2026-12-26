@@ -180,7 +180,6 @@ def test_notebook_runs_end_to_end_on_stubs(tmp_path, monkeypatch, capsys):
     import zipfile
 
     work = _setup_clone(tmp_path)
-    clone = work / "padhke-sunao"
     fail_once = {"doc03"}
     _install_stubs(monkeypatch, fail_once)
     monkeypatch.chdir(tmp_path)
