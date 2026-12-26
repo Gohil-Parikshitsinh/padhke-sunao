@@ -23,6 +23,7 @@ from app.render import CSS as OLD_CSS
 from app.render import metrics_html, sample_banner, slices_html
 
 TITLE = "Padhke Sunao - read it, say it, never guess"
+MAX_UPLOAD = "20mb"
 LANG_CHOICES = [("ગુજરાતી", "gu"), ("हिन्दी", "hi"), ("English", "en")]
 APP_CSS = screens.CSS + OLD_CSS + """
 .ps-col{max-width:440px;margin:0 auto}
@@ -259,6 +260,8 @@ def main(argv=None):
             launch_kw["mcp_server"] = True
             print(f"[demo] MCP server: http://127.0.0.1:{args.port}/gradio_api/mcp/  (tools: "
                   + ", ".join(f.__name__ for f in mcp_tools.TOOLS) + ")")
+    if "max_file_size" in params:  # gradio's default is unlimited: cap uploads (a phone photo is a few MB)
+        launch_kw["max_file_size"] = MAX_UPLOAD
     ui.launch(**launch_kw)
 
 
