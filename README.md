@@ -43,7 +43,8 @@ Live mode on a machine with a CUDA GPU: `pip install -r requirements-gpu.txt` th
 3. In the first code cell check `REPO_URL` (default: this repository) and `REF_VOICE_DIR`. Leave the rest as is.
 4. **Run -> Run all.** The notebook installs dependencies, clones the repo, generates the 40-document test set
    (`python -m datagen.generate --out data/testset --seed 7`), loads Patram once (4-bit), reads every document with a
-   progress bar, scores with `evaluation.score`, frees the GPU, speaks a 6-document demo subset with Sooktam-2, and
+   progress bar, scores with `evaluation.score`, frees the GPU, builds a separate venv for Sooktam-2 (`requirements-tts.txt`:
+   it pins transformers 4.41.2, Patram needs 4.57.6) and speaks a 6-document demo subset there, and
    writes `/kaggle/working/padhke_results.zip`. The last cell prints a timing summary.
 5. If the session stops, just **Run all** again: finished documents are skipped (results are saved after every document).
 6. Download `padhke_results.zip` from the **Output** panel and unzip it into the repo:
