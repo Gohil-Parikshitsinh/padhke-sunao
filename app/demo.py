@@ -4,6 +4,9 @@ Replay mode (default, no GPU): shows cached Kaggle results.
     python -m app.demo --results data/kaggle_results
     python -m app.demo --results data/kaggle_results_sample     # SAMPLE cache shipped in the repo
 
+Agent access (MCP server, streamable HTTP at http://127.0.0.1:7860/gradio_api/mcp/):
+    python -m app.demo --results data/kaggle_results --mcp
+
 Live mode (needs a CUDA GPU + requirements-gpu.txt): also lets you upload a photo and runs Patram on it.
     python -m app.demo --results data/kaggle_results --live
 """
@@ -14,7 +17,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from app import docview, screens
+from app import docview, mcp_tools, screens
 from app.cache import Cache, DemoDoc, load_cache
 from app.render import CSS as OLD_CSS
 from app.render import metrics_html, sample_banner, slices_html
@@ -195,6 +198,9 @@ def build_ui(cache: Cache, live_runner=None, today=None, n_quick: int = 4):
 
                 btn.click(on_live, [inp, live_lang], [live_result, live_show], api_name=False)
 
+        # Agent tools: exposed over the API, and as MCP tools when launched with mcp_server=True.
+        for fn in mcp_tools.TOOLS:
+            gr.api(fn, api_name=fn.__name__)
     return ui
 
 
@@ -202,6 +208,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--results", default="data/kaggle_results", help="unzipped padhke_results.zip folder")
     ap.add_argument("--live", action="store_true", help="enable the live tab (needs a CUDA GPU)")
+    ap.add_argument("--mcp", action="store_true", help="also serve the agent tools as an MCP server")
     ap.add_argument("--today", default=None, help="YYYY-MM-DD for urgency if run_info.json has no date")
     ap.add_argument("--model-id", default=None, help="override Patram model id for --live")
     ap.add_argument("--no-4bit", action="store_true", help="load Patram in bf16/fp16 instead of 4-bit (--live)")
@@ -231,6 +238,7 @@ def main(argv=None):
         except Exception as e:  # noqa: BLE001
             print(f"[demo] --live disabled: {e}. Replay mode only.", file=sys.stderr)
 
+    mcp_tools.configure(cache, today, live_runner)
     ui = build_ui(cache, live_runner, today)
     repo = Path(__file__).resolve().parent.parent
     launch_kw = {"server_port": args.port, "share": args.share,
@@ -240,6 +248,13 @@ def main(argv=None):
     params = inspect.signature(gr.Blocks.launch).parameters
     if "css" in params:
         launch_kw["css"] = APP_CSS
+    if args.mcp:
+        if "mcp_server" not in params:
+            print("[demo] this gradio has no MCP support: pip install 'gradio[mcp]>=5.28'", file=sys.stderr)
+        else:
+            launch_kw["mcp_server"] = True
+            print(f"[demo] MCP server: http://127.0.0.1:{args.port}/gradio_api/mcp/  (tools: "
+                  + ", ".join(f.__name__ for f in mcp_tools.TOOLS) + ")")
     ui.launch(**launch_kw)
 
 

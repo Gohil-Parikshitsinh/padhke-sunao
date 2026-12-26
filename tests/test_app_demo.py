@@ -55,8 +55,8 @@ def test_demo_main_falls_back_to_sample(monkeypatch, tmp_path):
 
     monkeypatch.setattr(demo, "build_ui",
                         lambda cache, live=None, today=None: (launched.update(n=len(cache.docs), today=today), FakeUI())[1])
-    demo.main(["--results", str(tmp_path / "nope")])
-    assert launched["n"] == 40 and launched["server_port"] == 7860
+    demo.main(["--results", str(tmp_path / "nope"), "--mcp"])
+    assert launched["n"] == 40 and launched["server_port"] == 7860 and launched["mcp_server"] is True
     assert str(launched["today"]) == "2027-01-24"  # from the cache's run_info.json, not the wall clock
 
 
