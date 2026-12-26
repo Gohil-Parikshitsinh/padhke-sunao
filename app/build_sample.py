@@ -1,11 +1,15 @@
 """Build the SAMPLE results cache shipped in data/kaggle_results_sample/ so the demo runs before the real
-Kaggle results exist. Everything here is synthetic and produced WITHOUT Patram:
+Kaggle results exist. It is produced WITHOUT Patram:
 
-- 6 simple synthetic document images drawn with PIL (fictional names, no real people/accounts);
-- "model outputs" come from MockBackend with canned JSON;
+- the 40 synthetic test documents of data/testset/ (TL-2 generator, seed 7; images are NOT copied, the cache
+  points at data/testset/images/);
+- a scripted stand-in "model" (SampleBackend) answers from the ground truth "as printed", says "unclear" on every
+  deliberately destroyed field, abstains on one mildly damaged amount, and gives a DIFFERENT second reading for
+  one amount, so the demo shows every state: read, read twice, unclear, failed verification;
 - those outputs go through the REAL pipeline (padhke_sunao.pipeline.run_document: parser, safety rules,
-  Gujarati/Hindi templates), with a fixed "today" so the cache is reproducible;
-- audio clips are short placeholder tones (not speech), only to exercise the audio player.
+  verify-before-speaking, Gujarati/Hindi templates) with a fixed "today", so the cache is reproducible;
+- metrics come from the real scorer (evaluation.score) on these outputs;
+- audio clips are short placeholder TONES (not speech), only to exercise the audio player.
 
     python -m app.build_sample --out data/kaggle_results_sample
 """
@@ -20,105 +24,63 @@ import struct
 import wave
 from pathlib import Path
 
-from padhke_sunao.patram_client import MockBackend, PatramClient
-from padhke_sunao.schema import FIELD_NAMES, DocResult, FieldStatus, GroundTruth
+from padhke_sunao.patram_client import PatramClient
+from padhke_sunao.schema import FIELD_NAMES, DocResult
 
 from app import batch
 
-SAMPLE_TODAY = datetime.date(2026, 12, 28)
-
-SAMPLE_DOCS = [
-    {
-        "doc_id": "sample_elec_01", "degradation": None, "unreadable": [],
-        "values": {"doc_type": "electricity_bill", "issuer": "Sample Vij Company Ltd (fictional)",
-                   "amount": "1240.00", "due_date": "2027-01-15", "action": "Pay the bill at the office or online",
-                   "penalty": "Late fee of Rs 50"},
-        "lines": ["SAMPLE VIJ COMPANY LTD (FICTIONAL)", "ELECTRICITY BILL", "Consumer: Ramesh Sample",
-                  "Amount payable: Rs 1240.00", "Due date: 15-01-2027", "Late fee after due date: Rs 50"],
-    },
-    {
-        "doc_id": "sample_bank_01", "degradation": None, "unreadable": [],
-        "values": {"doc_type": "bank_letter", "issuer": "Sample Gramin Bank (fictional)", "amount": "3500.00",
-                   "due_date": "2027-01-10", "action": "Pay the pending loan instalment at the branch",
-                   "penalty": None},
-        "lines": ["SAMPLE GRAMIN BANK (FICTIONAL)", "Notice: Loan instalment pending", "Dear Savita Sample,",
-                  "Pending instalment: Rs 3500.00", "Please pay by 10-01-2027 at your branch."],
-    },
-    {
-        "doc_id": "sample_scheme_01", "degradation": None, "unreadable": [],
-        "values": {"doc_type": "scheme_notice", "issuer": "Sample District Office (fictional)", "amount": None,
-                   "due_date": "2027-01-31", "action": "Submit the form with a ration card copy",
-                   "penalty": None},
-        "lines": ["SAMPLE DISTRICT OFFICE (FICTIONAL)", "Farmer Support Scheme - Notice",
-                  "Submit the application form with a ration card copy", "Last date: 31-01-2027"],
-    },
-    {
-        "doc_id": "sample_legal_01", "degradation": None, "unreadable": [],
-        "values": {"doc_type": "legal_notice", "issuer": "Sample Municipal Office (fictional)", "amount": "800.00",
-                   "due_date": "2027-02-05", "action": "Pay pending property tax or reply in writing",
-                   "penalty": "Further legal action"},
-        "lines": ["SAMPLE MUNICIPAL OFFICE (FICTIONAL)", "LEGAL NOTICE", "Pending property tax: Rs 800.00",
-                  "Pay or reply in writing by 05-02-2027", "Otherwise further legal action may follow."],
-    },
-    {
-        "doc_id": "sample_elec_blur", "degradation": "blur:6", "unreadable": ["amount", "due_date"],
-        "values": {"doc_type": "electricity_bill", "issuer": "Sample Vij Company Ltd (fictional)",
-                   "amount": "2315.00", "due_date": "2027-01-20", "action": "Pay the bill", "penalty": "Late fee of Rs 50"},
-        "lines": ["SAMPLE VIJ COMPANY LTD (FICTIONAL)", "ELECTRICITY BILL", "Consumer: Mohan Sample",
-                  "Amount payable: Rs 2315.00", "Due date: 20-01-2027", "Late fee after due date: Rs 50"],
-        "blur": 6,
-    },
-    {
-        "doc_id": "sample_bank_crop", "degradation": "crop:amount", "unreadable": ["amount"],
-        "values": {"doc_type": "bank_letter", "issuer": "Sample Gramin Bank (fictional)", "amount": "9000.00",
-                   "due_date": "2027-01-25", "action": "Visit the branch with KYC documents", "penalty": None},
-        "lines": ["SAMPLE GRAMIN BANK (FICTIONAL)", "Notice: Please update KYC", "Dear Kanta Sample,",
-                  "Visit the branch with KYC documents by 25-01-2027", "Amount due: Rs 9000.00"],
-        "crop_last": True,
-    },
-]
-
-# What the mock "model" returns, in TL-1's prompt format ({"field": {"value", "status", "reason"}}),
-# copied "as printed" (the pipeline's parser normalizes amounts/dates). Destroyed fields come back "unclear".
-UNCLEAR_REASONS = {"sample_elec_blur": "digits are blurred", "sample_bank_crop": "cut off at the page edge"}
-AS_PRINTED = {"amount": lambda v: f"Rs. {v}", "due_date": lambda v: "-".join(reversed(v.split("-")))}
+REPO = Path(__file__).resolve().parent.parent
+GT_PATH = REPO / "data" / "testset" / "ground_truth.jsonl"
+SAMPLE_TODAY = datetime.date(2027, 1, 24)   # puts a few test documents 1-3 days before their last date
+MILD_ABSTAIN = {"ps_022": ("amount", "page is tilted; digits not certain")}
+VERIFY_DISAGREE = {"ps_009": "amount"}      # second reading of the amount differs -> UNCLEAR (failed verification)
+TONE_EXTRA = ("ps_009",)                    # always give these placeholder audio (used in screenshots/video)
 
 
-def mock_output(doc: dict) -> str:
-    out = {}
-    for name in FIELD_NAMES:
-        v = doc["values"].get(name)
-        if name in doc["unreadable"]:
-            out[name] = {"value": None, "status": "unclear", "reason": UNCLEAR_REASONS.get(doc["doc_id"], "unclear")}
-        elif v is None:
-            out[name] = {"value": None, "status": "absent", "reason": "not in this document"}
-        else:
-            out[name] = {"value": AS_PRINTED.get(name, str)(v), "status": "read", "reason": None}
-    return json.dumps(out, ensure_ascii=False)
+def _reason(degradation: str, field: str) -> str:
+    for part in (degradation or "").split("+"):
+        kind, _, target = part.partition(":")
+        if target == field or not target:
+            return {"smudge": "smudged", "tear": "torn away", "localblur": "blurred"}.get(kind, "not legible")
+    return "not legible"
 
 
-def draw_image(doc: dict, path: Path) -> None:
-    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+def _as_printed(field: str, v: str) -> str:
+    if field == "amount":
+        return f"Rs. {v}"
+    if field == "due_date":
+        return "-".join(reversed(v.split("-")))
+    return v
 
-    W, H = 900, 1200
-    img = Image.new("RGB", (W, H), "white")
-    d = ImageDraw.Draw(img)
-    try:
-        big = ImageFont.truetype("DejaVuSans-Bold.ttf", 38)
-        font = ImageFont.truetype("DejaVuSans.ttf", 30)
-    except OSError:
-        big = font = ImageFont.load_default()
-    d.rectangle([20, 20, W - 20, H - 20], outline="black", width=3)
-    d.text((50, 50), "SAMPLE - SYNTHETIC DOCUMENT", fill=(200, 0, 0), font=font)
-    y = 130
-    for i, line in enumerate(doc["lines"]):
-        d.text((50, y), line, fill="black", font=big if i < 2 else font)
-        y += 90 if i < 2 else 70
-    if doc.get("blur"):
-        img = img.filter(ImageFilter.GaussianBlur(doc["blur"]))
-    if doc.get("crop_last"):
-        img = img.crop((0, 0, W, y - 75))
-    img.save(path, "JPEG", quality=85)
+
+class SampleBackend:
+    """Scripted stand-in for Patram: answers extraction and verification prompts from the ground truth."""
+
+    def __init__(self, gts, root: Path):
+        self.by_path = {str(root / g.image_path): g for g in gts}
+
+    def generate(self, image_path: str, prompt: str) -> str:
+        from padhke_sunao.verify import VERIFY_PROMPTS
+
+        g = self.by_path[image_path]
+        for field, vp in VERIFY_PROMPTS.items():
+            if prompt == vp:
+                v = g.values.get(field)
+                if VERIFY_DISAGREE.get(g.doc_id) == field:
+                    v = f"{float(v) * 10:.2f}" if field == "amount" else v  # a misplaced decimal point
+                return _as_printed(field, v) if v else "UNCLEAR"
+        out = {}
+        for name in FIELD_NAMES:
+            v = g.values.get(name)
+            if name in g.unreadable:
+                out[name] = {"value": None, "status": "unclear", "reason": _reason(g.degradation, name)}
+            elif MILD_ABSTAIN.get(g.doc_id, (None,))[0] == name:
+                out[name] = {"value": None, "status": "unclear", "reason": MILD_ABSTAIN[g.doc_id][1]}
+            elif v is None:
+                out[name] = {"value": None, "status": "absent", "reason": "not in this document"}
+            else:
+                out[name] = {"value": _as_printed(name, v), "status": "read", "reason": None}
+        return json.dumps(out, ensure_ascii=False)
 
 
 def _tone_wav(path: Path, freq: float, seconds: float = 1.0, rate: int = 16000) -> str:
@@ -135,65 +97,42 @@ def _tone_wav(path: Path, freq: float, seconds: float = 1.0, rate: int = 16000) 
 
 
 def build(out_dir: str) -> dict:
+    from padhke_sunao.pipeline import run_document
+
     out = Path(out_dir)
     if out.exists():
         shutil.rmtree(out)
-    src = out / "_src"
-    src.mkdir(parents=True)
-    gts, responses = [], {}
-    for doc in SAMPLE_DOCS:
-        p = src / f"{doc['doc_id']}.jpg"
-        draw_image(doc, p)
-        gts.append(GroundTruth(doc["doc_id"], doc["values"], doc["unreadable"], doc["degradation"],
-                               image_path=str(p.relative_to(out))))
-        responses[str(out / gts[-1].image_path)] = mock_output(doc)
-
-    from padhke_sunao.pipeline import run_document
-
-    client = PatramClient(MockBackend(responses))
-    stats = batch.run_batch(gts, client, out, run_fn=run_document, repo_root=out, today=SAMPLE_TODAY)
-    batch.finalize(gts, out, repo_root=out)
-    shutil.rmtree(src)
+    gts = batch.load_ground_truth(GT_PATH)
+    client = PatramClient(SampleBackend(gts, REPO))
+    stats = batch.run_batch(gts, client, out, run_fn=run_document, repo_root=REPO, langs=("gu", "hi", "en"),
+                            today=SAMPLE_TODAY)
+    batch.finalize(gts, out, repo_root=REPO, copy_images=False)
 
     results = {d["doc_id"]: DocResult.from_dict(d) for d in batch.read_jsonl(out / batch.RESULTS)}
     demo = batch.pick_demo_subset(gts, results)
     freqs = {"gu": 440.0, "hi": 660.0}
-    batch.synthesize_demo(demo[-2:], out, lambda text, lang, p: _tone_wav(Path(p), freqs[lang]))
+    batch.synthesize_demo(list(dict.fromkeys(demo + list(TONE_EXTRA))), out,
+                          lambda text, lang, p: _tone_wav(Path(p), freqs[lang]))
 
-    # Simple sample metrics (the real ones come from `python -m evaluation.score` on Kaggle).
-    n_fields = n_read = n_unclear = n_wrong = 0
-    for g in gts:
-        r = results[g.doc_id]
-        for n in FIELD_NAMES:
-            if g.values.get(n) is None:
-                continue
-            n_fields += 1
-            f = r.get(n)
-            if f.status is FieldStatus.READ:
-                n_read += 1
-                n_wrong += f.value != g.values[n]
-            elif f.status is FieldStatus.UNCLEAR:
-                n_unclear += 1
-    metrics = {
-        "SAMPLE": True, "n_docs": len(gts), "n_fields": n_fields,
-        "coverage": round(n_read / n_fields, 3), "abstention_rate": round(n_unclear / n_fields, 3),
-        "silent_error_rate": round(n_wrong / max(n_read, 1), 3),
-    }
-    (out / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
-    (out / "report.md").write_text(
-        "# SAMPLE report\n\nThis folder is a SAMPLE built with a mock model (no Patram). "
-        "Real numbers come from notebooks/kaggle_batch_run.ipynb.\n", encoding="utf-8")
+    from evaluation.score import score, write_report
+
+    res = score(results, gts)
+    write_report(res, out, title="SAMPLE evaluation (scripted stand-in model, NOT Patram)")
+    metrics = json.loads((out / "metrics.json").read_text(encoding="utf-8"))
+    metrics["SAMPLE"] = True
+    (out / "metrics.json").write_text(json.dumps(metrics, indent=2, ensure_ascii=False), encoding="utf-8")
     (out / "README.md").write_text(
-        "# SAMPLE results cache (not real)\n\nBuilt by `python -m app.build_sample` with MockBackend and "
-        "synthetic images. Audio files are placeholder tones, not speech. Replace with the real Kaggle "
-        "results in data/kaggle_results/.\n", encoding="utf-8")
-    batch.write_run_info(out, {"sample": True, "model": "MockBackend (no Patram) + real pipeline", "today": str(SAMPLE_TODAY), "demo_subset": demo,
+        "# SAMPLE results cache (not real)\n\nBuilt by `python -m app.build_sample`: the 40 synthetic test documents "
+        "read by a scripted stand-in model (no Patram) through the real pipeline. Audio files are placeholder tones, "
+        "not speech. Replace with the real Kaggle results in data/kaggle_results/.\n", encoding="utf-8")
+    batch.write_run_info(out, {"sample": True, "model": "SampleBackend (scripted, no Patram) + real pipeline",
+                               "today": str(SAMPLE_TODAY), "demo_subset": demo,
                                "batch": {k: v for k, v in stats.items() if k != "seconds"}})
-    return metrics
+    return metrics.get("overall", metrics)
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", default="data/kaggle_results_sample")
     args = ap.parse_args(argv)
     print(build(args.out))

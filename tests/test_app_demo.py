@@ -7,29 +7,26 @@ import pytest
 
 from app import batch
 from app.cache import load_cache
-from app.render import fields_html, metrics_html, sample_banner, summary_html
+import _tl1_stubs
+from app.render import metrics_html, sample_banner
 from padhke_sunao.patram_client import MockBackend, PatramClient
 from padhke_sunao.schema import DocResult, ExtractedField, FieldStatus, GroundTruth
 
+_tl1_stubs.install()  # TEMPORARY until TL-1's urgency/qa are on main
 REPO = Path(__file__).resolve().parent.parent
 SAMPLE = REPO / "data" / "kaggle_results_sample"
 
 
 def test_sample_cache_loads_and_is_labelled_sample():
     cache = load_cache(SAMPLE)
-    assert cache.is_sample
-    assert len(cache.docs) == 6
+    assert cache.is_sample and cache.run_info["today"] == "2027-01-24"
+    assert len(cache.docs) == 40
     assert "SAMPLE" in sample_banner(cache)
     for d in cache.docs:
-        assert d.image and Path(d.image).exists()
-        assert d.summaries.get("gu") and d.summaries.get("hi")
-    blur = cache.by_id("sample_elec_blur")
-    assert blur.n_unclear == 2 and blur.audio.get("gu")
-    html = fields_html(blur)
-    assert "UNCLEAR" in html and "READ" in html and "blurred" in html
-    # an unclear field must never show a value
-    assert "2315" not in html
-    assert "ps-summary" in summary_html(blur, "gu")
+        assert d.image and Path(d.image).exists()  # images resolved from data/testset/, not copied
+        assert d.summaries.get("gu") and d.summaries.get("hi") and d.summaries.get("en")
+    d = cache.by_id("ps_009")
+    assert d.result.get("amount").status is FieldStatus.UNCLEAR and d.audio.get("gu")
     assert "silent_error_rate" in metrics_html(cache)
 
 
@@ -56,23 +53,26 @@ def test_demo_main_falls_back_to_sample(monkeypatch, tmp_path):
         def launch(self, **kw):
             launched.update(kw)
 
-    monkeypatch.setattr(demo, "build_ui", lambda cache, live=None: (launched.setdefault("n", len(cache.docs)), FakeUI())[1])
+    monkeypatch.setattr(demo, "build_ui",
+                        lambda cache, live=None, today=None: (launched.update(n=len(cache.docs), today=today), FakeUI())[1])
     demo.main(["--results", str(tmp_path / "nope")])
-    assert launched["n"] == 6 and launched["server_port"] == 7860
+    assert launched["n"] == 40 and launched["server_port"] == 7860
+    assert str(launched["today"]) == "2027-01-24"  # from the cache's run_info.json, not the wall clock
 
 
 def test_static_export_produces_self_contained_html(tmp_path):
     from app.static_demo import export
 
-    out = export(str(SAMPLE), str(tmp_path / "demo.html"))
+    out = export(str(SAMPLE), str(tmp_path / "demo.html"), only=["ps_009", "ps_001"])
     page = Path(out).read_text(encoding="utf-8")
     assert page.startswith("<!doctype html>")
-    assert page.count("data:image/jpeg;base64,") == 6
-    assert "data:audio/" in page and "<audio" in page
-    assert "SAMPLE DATA" in page and "UNCLEAR" in page
-    assert "src=\"/" not in page and "src=\"data/" not in page  # nothing external
-    only = Path(export(str(SAMPLE), str(tmp_path / "one.html"), only=["sample_bank_crop"], embed_audio=False))
-    assert only.read_text().count("data:image/jpeg;base64,") == 1
+    assert page.count('data-view="result"') == 2 and page.count('data-view="show"') == 2
+    assert "data:image/jpeg;base64," in page and "data:audio/" in page and "<audio" in page
+    assert "SAMPLE DATA" in page and "Unclear" in page and "Please check this for me" in page
+    assert 'src="/' not in page and 'src="data/' not in page  # nothing external
+    assert "512.00" not in page and "₹512" not in page and "5120" not in page  # ps_009's unclear amount
+    full = Path(export(str(SAMPLE), str(tmp_path / "all.html"), lang="hi", embed_audio=False))
+    assert full.read_text().count('data-view="result"') == 40 and "data:audio/" not in full.read_text()
 
 
 # --------------------------------------------------------------------------- batch helpers
@@ -170,4 +170,4 @@ def test_slices_table_for_tl2_metrics(tmp_path):
     html = slices_html(cache)
     assert html.index("clean") < html.index("mild") and "90.0%" in html and "Silent errors" in html
     assert "overall.coverage" in metrics_html(cache)
-    assert slices_html(load_cache(SAMPLE)) == ""
+    assert "destructive" in slices_html(load_cache(SAMPLE))
