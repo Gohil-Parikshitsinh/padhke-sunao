@@ -39,44 +39,76 @@ class Answer:
 
 
 # ------------------------------------------------------------------ intent detection
-# Latin (English / Hinglish / Gujlish) patterns use word boundaries; Indic-script patterns are substrings
-# (combining vowel signs break \b in Indic scripts). Checked in this order; first match wins.
+# Concept patterns per intent. Latin (English / Hinglish / Gujlish) uses word boundaries so substrings of other
+# words never match ("update" is not "date"); Indic-script patterns are regexes WITHOUT \b (combining vowel signs
+# break \b in Indic scripts). Checked in _ORDER; the first intent that matches wins, so specific intents come before
+# general ones (e.g. "what if I miss the date" is a penalty question, "kitne din" is urgency, not amount).
+
+# document nouns used by issuer/doc_type patterns
+_DOC_N = r"(?:paper|letter|document|notice|bill|kagaz|kagaj|kaagaz|kagad|kagal|patra|chitthi|chithi|dastavej|patrak)"
+_DOC_N_HI = r"(?:कागज़|कागज|काग़ज़|पत्र|चिट्ठी|चिठ्ठी|दस्तावेज़|दस्तावेज|नोटिस|बिल|लेटर)"
+_DOC_N_GU = r"(?:કાગળ|પત્ર|દસ્તાવેજ|નોટિસ|બિલ|કાગળિયું|લેટર)"
+_ORG = r"(?:office|offis|daftar|dafter|department|vibhag|bank|company|court|authority|board|sarkar|branch)"
+_ORG_HI = r"(?:दफ्तर|दफ़्तर|ऑफिस|ऑफ़िस|विभाग|बैंक|कंपनी|अदालत|कोर्ट|सरकार|शाखा)"
+_ORG_GU = r"(?:ઓફિસ|ઑફિસ|કચેરી|વિભાગ|બેંક|બેન્ક|કંપની|કોર્ટ|અદાલત|સરકાર|શાખા)"
+
 _LATIN = {
-    "repeat": r"repeat|again|once more|say (it )?again|phir se|fir se|phirse|firse|dobara|dubara|fari|farithi|"
-              r"farithi kaho|pharithi|fari sambhlav|fari sambhalo|summary|pura batao|badhu kaho",
-    "urgency": r"urgent|urgency|how many days|days left|kitne din|kitna time|kitna samay|ketla divas|ketla din|"
-               r"keti vaar|jaldi|jaldi hai|zaruri|jaruri|tatkal|important",
-    "penalty": r"penalty|fine|late fee|late charge|surcharge|jurmana|jurmaana|dand|dund|"
-               r"na bhar(u|e|vu|iye)? to|nahi bhar(a|e|u)? to|nahi kiya to|na karu to|what if i don'?t|"
-               r"what happens if|consequence",
-    "due_date": r"last date|due date|deadline|when|by when|till when|kab|kab tak|kab se pehle|tarikh|tareekh|"
-                r"tarik|chelli tarikh|chheli tarikh|chelli tarik|chhelli|kyare|kyare sudhi|date",
+    "repeat": r"repeat|again|once more|one more time|read (it )?(out|again)|say (it )?again|phir se|fir se|phirse|"
+              r"firse|phir sunao|fir sunao|ek (baar|bar|vaar|var) (aur|phir|fir|fari)|dobara|dubara|fari|farithi|"
+              r"pharithi|fari sambhlav|fari sambhalo|padh ?ke sunao|padhkar sunao|vanchi sambhlavo|summary|"
+              r"pura batao|badhu kaho",
+    "urgency": r"urgent|urgency|how many days|days left|how much time|how long (do|have|will)|time (left|baki|bacha)|"
+               r"act quickly|quickly|hurry|asap|kitne din|kitna time|kitna samay|kitna waqt|samay (baki|bacha)|ketla divas|"
+               r"ketla din|ketlo samay|ketlo time|keti vaar|jaldi|jaldi hai|zaruri|jaruri|tatkal|important",
+    "penalty": r"penalty|penalties|(late|any|a|the|what|how much|kitna|ketlo) fine|"
+               r"fines?( amount| kitna| kitni| ketlo| ketlu| lag\w*| for| of| charged)|late fee|late charge|surcharge|jurmana|jurmaana|dand|dund|"
+               r"what if|what happens if|if i (miss|don'?t|do not|fail|pay late|am late)|miss(ed)? the (date|deadline)|"
+               r"late (ho|hua|hue|hoga|hogi|thay|thai|thase|thashe|thayu)|der (ho|hui|hua)|"
+               r"na bhar(u|un|e|vu|iye)? to|nahi bhar(a|e|u|i)? to|nahi kiya to|na karu to|kya hoga|kya hogi|"
+               r"shu thashe|shu thase|shu thay|su thay|su thase|su thashe|consequence|consequences",
+    "due_date": r"last date|due date|deadline|when|by when|till when|by what date|which date|kab|kab tak|"
+                r"kab se pehle|kis (din|tarikh)|tarikh|tareekh|tarik|chelli tarikh|chheli tarikh|chelli tarik|"
+                r"chhelli|kyare|kyare sudhi|kya sudhi|kyan sudhi|date",
     "amount": r"amount|how much|kitna|kitni|kitne|kitne paise|kitna paisa|ketla|ketlu|ketli|ketla rupiya|rakam|"
               r"raqam|paisa|paise|rupees?|rupiya|rupaye|total|bill kitna|bill ketlu",
-    "action": r"what (should|do|must) i do|what to do|what do i do|what next|next step|action|kya karna|kya karu|"
-              r"kya karun|kya kare|su karvu|shu karvu|su karvanu|shu karvanu|su karu|shu karu|karvanu shu",
-    "issuer": r"who sent|who has sent|from whom|sender|who is it from|kisne|kisne bheja|kaun bheja|kisne bheji|"
-              r"kone moklyu|kone moklyo|kone mokli|kon moklyu|which company|kaun si company|kis ka hai",
-    "doc_type": r"what is this|what paper|what document|which document|which paper|what kind|kya hai ye|"
-                r"ye kya hai|yeh kya hai|kaisa kagaz|kaun sa kagaz|aa su che|aa shu che|aa shu chhe|aa su chhe|"
-                r"kayo kagal|kayu kagal|su kagal|type",
+    "action": r"what (should|do|must|shall|can) (i|we) do|what (do|should) i need to do|(need|have|got|supposed) to do|"
+              r"what to do|what do i do|what next|next step|steps?|action|kya karna|kya karu|kya karun|kya kare|"
+              r"karna chahiye|karvai|kadam|su karvu|shu karvu|su karvanu|shu karvanu|su karu|shu karu|"
+              r"karvanu shu|shu pagla|pagla",
+    "issuer": r"who sent|who has sent|who (has )?issued|who (wrote|is (this|it)( \w+)? from|is (this|it) from)|"
+              r"from whom|whom is (this|it) from|sender|issued by|sent by|(which|what) " + _ORG + r"|"
+              r"kisne|kisne bheja|kaun bheja|kisne bheji|kiski|kiska|kis(ka|ki)? " + _ORG + r"|kahan se|kaha se|"
+              r"kone moklyu|kone moklyo|kone mokli|kon moklyu|kono|koni|konu|kona taraf|kai " + _ORG + r"|"
+              r"kaya " + _ORG + r"|kya ?thi aavy|kyathi|which company|kaun si company",
+    "doc_type": r"what is this|what's this|what is it|what (paper|document|letter|notice)|"
+                r"(which|what) (kind|sort|type) of|which (paper|document|letter|notice)|what kind|"
+                r"(ye|yeh|yah|aa|this) " + _DOC_N + r" (kya|shu|su) (hai|che|chhe)|"
+                r"(kya|shu|su) (hai|che|chhe) (ye|yeh)|(ye|yeh) (kya|kaisa) hai|"
+                r"kaun ?sa " + _DOC_N + r"|kaun sa|kis (cheez|chiz|tarah|prakar) ka|kaisa " + _DOC_N + r"|"
+                r"(kayo|kayu|kevo|kevu|kai jatno|kaya prakar) " + _DOC_N + r"?|aa (su|shu) (che|chhe)|su kagal|type",
 }
+# Indic-script regexes (no \b)
 _INDIC = {
-    "repeat": ("ફરી", "ફરીથી", "ફરી સાંભળો", "ફરી કહો", "फिर से", "दोबारा", "फिर सुनाओ", "फिर बताओ", "दुबारा"),
-    "urgency": ("કેટલા દિવસ", "તાત્કાલિક", "જલદી", "कितने दिन", "तुरंत", "ज़रूरी", "जरूरी",
-                "जल्दी", "कितना समय"),
-    "penalty": ("દંડ", "ન ભરું તો", "ન ભરીએ તો", "ન કરું તો", "जुर्माना", "दंड", "पेनल्टी", "नहीं भरा तो",
-                "नहीं भरें तो", "नहीं किया तो", "न भरें तो"),
-    "due_date": ("તારીખ", "ક્યારે", "છેલ્લી", "કયા દિવસ", "तारीख", "तारीख़", "कब", "अंतिम", "आखिरी", "आख़िरी"),
-    "amount": ("કેટલા", "કેટલું", "કેટલી", "રકમ", "પૈસા", "રૂપિયા", "बिल कितना", "कितना", "कितने", "कितनी",
-               "रकम", "पैसे", "पैसा", "रुपये", "रुपए"),
-    "action": ("શું કરવું", "શું કરવાનું", "શું કરું", "શું કરીએ", "क्या करना", "क्या करूँ", "क्या करूं",
-               "क्या करें"),
-    "issuer": ("કોણે", "મોકલ્યું", "મોકલ્યો", "કોના તરફથી", "किसने", "भेजा", "भेजी", "किसकी तरफ़", "किसकी तरफ"),
-    "doc_type": ("આ શું છે", "કયો કાગળ", "શેનો કાગળ", "કાગળ શું", "यह क्या है", "ये क्या है", "कौन-सा कागज़",
-                 "कौन सा कागज़", "कौन सा कागज", "कौन-सा कागज", "किस बारे में"),
+    "repeat": r"ફરી|ફરીથી|એક વાર (ફરી|વધુ)|વાંચી સંભળાવો|फिर से|दोबारा|दुबारा|फिर सुनाओ|फिर बताओ|एक बार (और|फिर)|"
+              r"पढ़कर सुनाओ|पढ़ के सुनाओ|दोहराओ|दोहराइए",
+    "urgency": r"કેટલા દિવસ|કેટલો સમય|સમય બાકી|તાત્કાલિક|જલદી|જલ્દી|ઝડપથી|कितने दिन|कितना समय|कितना वक़्त|कितना वक्त|"
+               r"समय बचा|तुरंत|ज़रूरी|जरूरी|जल्दी",
+    "penalty": r"દંડ|ન ભરું તો|ન ભરીએ તો|ન કરું તો|મોડું થાય|તો શું થાય|તો શું થશે|જતી રહે તો|"
+               r"जुर्माना|दंड|पेनल्टी|नहीं भरा तो|नहीं भरें तो|नहीं किया तो|न भरें तो|न भरूँ तो|न भरूं तो|"
+               r"देर हो|तो क्या होगा|निकल गई तो",
+    "due_date": r"તારીખ|ક્યારે|છેલ્લી|કયા દિવસ|ક્યાં સુધી|तारीख|तारीख़|कब|अंतिम|आखिरी|आख़िरी|ड्यू डेट|डेट|किस दिन",
+    "amount": r"કેટલા|કેટલું|કેટલી|રકમ|પૈસા|રૂપિયા|ચૂકવ|बिल कितना|कितना|कितने|कितनी|रकम|पैसे|पैसा|रुपये|रुपए|भुगतान",
+    "action": r"શું કરવું|શું કરવાનું|શું કરું|શું કરીએ|પગલું|પગલાં|क्या करना|क्या करूँ|क्या करूं|क्या करें|"
+              r"करना चाहिए|कार्रवाई|कार्यवाही|कदम",
+    "issuer": r"કોણે|મોકલ્યું|મોકલ્યો|મોકલી|કોના તરફથી|કોનો|કોની|કોનું|ક્યાંથી|(કઈ|કયા|કયી) " + _ORG_GU + r"|"
+              r"किसने|भेजा|भेजी|किसकी तरफ़|किसकी तरफ|किसकी है|किसका है|किस का है|कहाँ से|कहां से|"
+              r"किस " + _ORG_HI,
+    "doc_type": r"આ શું છે|કયો કાગળ|શેનો કાગળ|કાગળ શું|(કયો|કયું|કયા|કેવો|કેવું|કેવા) (પ્રકાર|" + _DOC_N_GU + r")|"
+                r"આ " + _DOC_N_GU + r" શું છે|यह क्या है|ये क्या है|(यह|ये) " + _DOC_N_HI + r" क्या है|"
+                r"कौन[- ]सा|किस तरह का|किस प्रकार का|किस चीज़ का|किस चीज का|किस बारे में",
 }
 _LATIN_RX = {k: re.compile(r"\b(?:" + v + r")\b", re.I) for k, v in _LATIN.items()}
+_INDIC_RX = {k: re.compile(v) for k, v in _INDIC.items()}
 _ORDER = ("repeat", "urgency", "penalty", "due_date", "amount", "action", "issuer", "doc_type")
 
 
@@ -86,7 +118,7 @@ def detect_intent(question: str) -> Optional[str]:
         return None
     q = " ".join(question.strip().lower().split())
     for intent in _ORDER:
-        if any(p in q for p in _INDIC[intent]) or _LATIN_RX[intent].search(q):
+        if _INDIC_RX[intent].search(q) or _LATIN_RX[intent].search(q):
             return intent
     return None
 
