@@ -1,0 +1,37 @@
+# Sooktam-2 (BharatGen TTS) runtime, installed ONLY inside the notebook's isolated venv
+#   python -m venv --system-site-packages /kaggle/tmp/ttsenv   (reuses Kaggle's preinstalled torch/torchaudio/numpy)
+# so Patram's stack (transformers==4.57.6, requirements-gpu.txt) is never touched.
+#
+# Source (checked 2026-12-26): the Sooktam-2 repo's setup-cls.sh and pyproject.toml (package "f5-tts" 1.1.9),
+# read from the public mirror huggingface.co/Renderlib-dev/sooktam2 (the official bharatgenai/sooktam2 is gated;
+# same file list and sizes). We keep the pins setup-cls.sh uses for INFERENCE and the f5_tts runtime imports
+# (hf_auto.py, api.py, infer/utils_infer.py, infer/cls_tokenizer_v2.py, model/*). Left out on purpose:
+#   torch/torchaudio/torchvision==2.6.0 (reuse Kaggle's; the notebook can pin them via TTS_PIN_TORCH=True),
+#   tensorflow/keras/tensorflow-addons/urduhack/indic-trans/datasets/fastapi/uvicorn (data-prep + server only),
+#   gradio/wandb/jiwer/hydra training extras except what api.py imports, flash-attn (optional, not used by default).
+# The f5_tts code itself is NOT on PyPI: the notebook downloads the repo's src/ (gated, needs HF_TOKEN) and puts
+# it on PYTHONPATH for the worker.
+transformers==4.41.2
+huggingface-hub==0.24.7
+indic-nlp-library==0.92
+indic-unified-parser==1.0.6
+indo-arabic-transliteration==0.1.5
+indic-numtowords==1.1.0
+click==8.0.1
+ema-pytorch==0.7.9
+torchdiffeq==0.2.5
+x_transformers>=1.31.14
+vocos
+cached_path
+hydra-core>=1.3.0
+omegaconf
+pydub
+librosa
+soundfile
+safetensors
+jieba
+pypinyin
+unidecode
+tomli
+matplotlib
+tqdm>=4.65.0

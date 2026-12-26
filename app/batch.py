@@ -344,3 +344,93 @@ def smoke_check(result: DocResult) -> list[str]:
     if all(f.status is FieldStatus.UNCLEAR for f in fields):
         problems.append("every field is UNCLEAR on a CLEAN document")
     return problems
+
+
+# --------------------------------------------------------------------------- TTS in an isolated environment
+def build_tts_jobs(doc_ids: list[str], out_dir: str | os.PathLike, langs: tuple[str, ...] = ("gu", "hi")) -> tuple[list[dict], list[str]]:
+    """Jobs for app.tts_worker: [{text, lang, out_path}] for every demo doc/lang that has summary text."""
+    out = Path(out_dir)
+    summaries = {}
+    if (out / SUMMARIES).exists():
+        summaries = json.loads((out / SUMMARIES).read_text(encoding="utf-8"))
+    else:
+        for row in read_jsonl(out / SUMMARIES_JSONL):
+            summaries[row["doc_id"]] = row.get("summaries", {})
+    (out / "audio").mkdir(parents=True, exist_ok=True)
+    jobs, skipped = [], []
+    for doc_id in doc_ids:
+        for lang in langs:
+            text = (summaries.get(doc_id) or {}).get(lang)
+            if not text:
+                skipped.append(f"{doc_id}_{lang}: no summary text")
+                continue
+            jobs.append({"text": text, "lang": lang, "out_path": str((out / "audio" / f"{doc_id}_{lang}.wav").resolve())})
+    return jobs, skipped
+
+
+def run_tts_worker(
+    python: str,
+    jobs: list[dict],
+    work_dir: str | os.PathLike,
+    cwd: str | os.PathLike,
+    env: Optional[dict] = None,
+    timeout_s: float = 2400,
+    synth_spec: Optional[str] = None,
+    log: Callable[[str], None] = print,
+) -> dict:
+    """Run app.tts_worker with another interpreter (the TTS venv), streaming its log; never raises.
+
+    Returns {"made": [wav names], "skipped": [...], "returncode": int|None, "timed_out": bool}.
+    """
+    import subprocess
+
+    work = Path(work_dir)
+    work.mkdir(parents=True, exist_ok=True)
+    jobs_path, report_path = work / "tts_jobs.json", work / "tts_report.json"
+    jobs_path.write_text(json.dumps(jobs, ensure_ascii=False, indent=1), encoding="utf-8")
+    if report_path.exists():
+        report_path.unlink()
+    cmd = [python, "-u", "-m", "app.tts_worker", "--jobs", str(jobs_path), "--report", str(report_path)]
+    if synth_spec:
+        cmd += ["--synth", synth_spec]
+    rc, timed_out = None, False
+    t0 = time.time()
+    try:
+        proc = subprocess.Popen(cmd, cwd=str(cwd), env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                text=True, bufsize=1)
+        import threading
+
+        def _pump():
+            for line in proc.stdout:
+                log(line.rstrip())
+
+        th = threading.Thread(target=_pump, daemon=True)
+        th.start()
+        try:
+            rc = proc.wait(timeout=timeout_s)
+        except subprocess.TimeoutExpired:
+            timed_out = True
+            proc.kill()
+            proc.wait()
+            log(f"TTS worker killed after {timeout_s:.0f}s timeout; keeping the clips finished so far")
+        th.join(timeout=5)
+    except Exception as e:  # noqa: BLE001 - e.g. the venv python does not exist
+        log(f"TTS worker could not run: {type(e).__name__}: {e}")
+    report = {}
+    if report_path.exists():
+        try:
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+        except ValueError:
+            report = {}
+    made, skipped = [], []
+    by_path = {j["out_path"]: j for j in report.get("jobs", [])}
+    for job in jobs:
+        name = Path(job["out_path"]).name
+        r = by_path.get(job["out_path"])
+        p = Path(job["out_path"])
+        if r and r.get("ok") and p.is_file() and p.stat().st_size > 44:
+            made.append(name)
+        else:
+            skipped.append(f"{name[:-4]}: " + ((r or {}).get("error") or ("timeout" if timed_out else "not run")))
+    return {"made": made, "skipped": skipped, "returncode": rc, "timed_out": timed_out,
+            "seconds": round(time.time() - t0, 1)}

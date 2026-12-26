@@ -3,3 +3,10 @@ __pycache__/
 .pytest_cache/
 /data/generated/
 /data/kaggle_results/*.wav
+# Generated Sooktam-2 audio stays out of git until the client decides (BharatGen Research License on outputs).
+/data/kaggle_results/**/*.wav
+/data/kaggle_results/**/*.mp3
+/data/kaggle_results*/audio/
+!/data/kaggle_results_sample/audio/
+/kaggle_working/
+padhke_results.zip

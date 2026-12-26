@@ -26,6 +26,7 @@ STEPS = {
     "score": "# STEP e: score with the evaluation harness",
     "free": "# STEP e2: free GPU memory before TTS",
     "refvoice": "# STEP f0: reference voices (open, consented speech data)",
+    "ttsenv": "# STEP f1: isolated TTS environment (venv with Sooktam-2's own stack)",
     "tts": "# STEP f: speak the demo subset (Gujarati + Hindi)",
     "zip": "# STEP g: zip everything for download",
     "timing": "# STEP h: timing summary",
@@ -63,6 +64,8 @@ This notebook does the **only** real-model run for the submission. It reads all 
 * Out of GPU memory: keep `LOAD_IN_4BIT = True` (default).
 * **Smoke test failed (step c2):** follow the printed instructions (usually `LOAD_IN_4BIT = False`), then Run all again.
 * TTS failing does **not** break anything: clips are skipped and the text summaries are still in the zip.
+* Speech runs in its **own** Python environment (step f1): Sooktam-2 needs `transformers==4.41.2` and its own
+  `f5_tts` code, Patram needs 4.57.6. The venv reuses Kaggle's torch, so nothing big is downloaded twice.
 
 ## After it finishes
 Download `padhke_results.zip` (right panel -> Output), unzip it into `data/kaggle_results/` in the repo, then run
@@ -70,6 +73,7 @@ Download `padhke_results.zip` (right panel -> Output), unzip it into `data/kaggl
 """
 
 CONFIG = '''# CONFIG - the only cell you may need to edit
+import os, sys, time, json, datetime
 REPO_URL = "%s"
 BRANCH = "main"
 MODEL_ID = None          # None = HFBackend default (TL-1). Override with a Hugging Face model id if needed.
@@ -84,9 +88,14 @@ REF_VOICE_DIR = None     # e.g. "/kaggle/input/padhke-voices" containing ref_gu.
 AUTO_REF_VOICE = True    # step f0: download the pinned open-licence reference clips when no own clip is given
 DEMO_DOC_IDS = None      # None = auto: one clean doc per type + two destroyed docs. Or a list of doc_ids.
 RUN_TTS = True
+# Speech runs in an isolated venv (step f1) because Sooktam-2 pins transformers==4.41.2 and Patram needs 4.57.6.
+TTS_VENV_DIR = "/kaggle/tmp/ttsenv" if os.path.isdir("/kaggle") else None   # None -> <work dir>/ttsenv
+TTS_PIN_TORCH = False    # True = also install torch/torchaudio 2.6.0 inside the venv (only if f1/f fail on torchaudio)
+TTS_TIMEOUT_MIN = 40     # hard limit for all speech jobs; on timeout the finished clips are kept
+TTS_PYTHON = None        # advanced: an existing interpreter with Sooktam-2's stack -> skip building the venv
+TTS_SYNTH = "padhke_sunao.tts:synthesize"   # function the worker calls (same signature as tts.synthesize)
 RESUME_ZIP = None        # path to an earlier padhke_results.zip (uploaded as a Kaggle dataset) to resume from
 
-import os, sys, time, json, datetime
 TODAY_DATE = datetime.date.fromisoformat(TODAY) if TODAY else datetime.date.today()
 WORK = "/kaggle/working" if os.path.isdir("/kaggle/working") else os.path.abspath("kaggle_working")
 REPO_DIR = os.path.join(WORK, "padhke-sunao")
@@ -274,29 +283,88 @@ if RUN_TTS:
             json.dump(_credits, _f, ensure_ascii=False, indent=1)
 '''
 
+TTSENV = STEPS["ttsenv"] + '''
+# Patram is unloaded (step e2). Build a venv that REUSES Kaggle's torch (--system-site-packages) and holds
+# Sooktam-2's own pins (requirements-tts.txt: transformers==4.41.2, Indic text parsers, ...). Patram's stack in
+# this kernel is untouched. Any failure here only means: no audio, text summaries still ship.
+import subprocess, shutil
+t0 = time.time()
+TTS_READY, TTS_PY, SOOKTAM_SRC = False, None, None
+
+def _sh(cmd, timeout=1800):
+    print("$", " ".join(cmd)[:300], flush=True)
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+    for line in p.stdout:
+        if not line.startswith(("Requirement already satisfied", "  Using cached", "  Downloading")):
+            print("   ", line.rstrip()[:300], flush=True)
+    return p.wait(timeout=timeout)
+
+if RUN_TTS:
+    try:
+        if TTS_PYTHON:
+            TTS_PY = TTS_PYTHON
+        elif "PYTEST_CURRENT_TEST" in os.environ:
+            raise RuntimeError("inside the test suite: no venv/pip/network (set TTS_PYTHON to test the worker)")
+        else:
+            _venv = TTS_VENV_DIR or os.path.join(WORK, "ttsenv")
+            if not os.path.exists(os.path.join(_venv, "bin", "python")):
+                if _sh([sys.executable, "-m", "venv", "--system-site-packages", _venv]) != 0:
+                    raise RuntimeError("venv creation failed")
+            TTS_PY = os.path.join(_venv, "bin", "python")
+            if _sh([TTS_PY, "-m", "pip", "install", "-q", "-r", os.path.join(REPO_DIR, "requirements-tts.txt")]) != 0:
+                raise RuntimeError("pip install -r requirements-tts.txt failed (see log above)")
+            if TTS_PIN_TORCH and _sh([TTS_PY, "-m", "pip", "install", "-q", "torch==2.6.0", "torchaudio==2.6.0"]) != 0:
+                raise RuntimeError("pinning torch 2.6.0 in the venv failed")
+            # Sooktam-2's f5_tts code is not on PyPI: fetch only the repo's code (not the 6.7 GB weights, which
+            # AutoModel downloads itself) and put src/ on the worker's PYTHONPATH.
+            from huggingface_hub import snapshot_download
+            _repo = snapshot_download("bharatgenai/sooktam2", token=os.environ.get("HF_TOKEN"),
+                                      allow_patterns=["src/**", "*.py", "*.toml", "*.txt", "*.json", "*.sh", "LICENSE", "NOTICE"],
+                                      local_dir=os.path.join(os.path.dirname(_venv), "sooktam2_code"))
+            SOOKTAM_SRC = os.path.join(_repo, "src")
+        _env = dict(os.environ, PYTHONPATH=os.pathsep.join(p for p in (REPO_DIR, SOOKTAM_SRC) if p))
+        _code = "import app.tts_worker; print('worker importable')"
+        if not TTS_PYTHON:  # the venv we built: check Sooktam-2's whole stack imports before spending time on it
+            _code = ("import app.tts_worker, transformers, torch, torchaudio, f5_tts.api; print('venv OK: transformers',"
+                     " transformers.__version__, '| torch', torch.__version__, '| cuda', torch.cuda.is_available())")
+        _chk = subprocess.run([TTS_PY, "-c", _code],
+                              env=_env, capture_output=True, text=True, timeout=600)
+        print(_chk.stdout.strip(), _chk.stderr.strip()[-2000:])
+        if _chk.returncode != 0:
+            raise RuntimeError("TTS venv import check failed (see above). Try TTS_PIN_TORCH = True and re-run f1.")
+        TTS_READY = True
+    except Exception as e:
+        print("!! TTS environment not available -> text-only demo. Reason:", e)
+TIMINGS["tts_env_s"] = time.time() - t0
+print("TTS ready:", TTS_READY)
+'''
+
 TTS = STEPS["tts"] + '''
 t0 = time.time()
 from padhke_sunao.schema import DocResult
 results = {d["doc_id"]: DocResult.from_dict(d) for d in batch.read_jsonl(os.path.join(OUT_DIR, "results.jsonl"))}
 demo_ids = list(DEMO_DOC_IDS) if DEMO_DOC_IDS else batch.pick_demo_subset(GTS, results)
 print("demo subset:", demo_ids)
-synth = None
-if REF_VOICE_DIR:  # tts.py reads these env vars at import time
-    for _lang in LANGS:
-        _p = os.path.join(REF_VOICE_DIR, f"ref_{_lang}.wav")
-        if os.path.exists(_p):
-            os.environ[f"PADHKE_REF_AUDIO_{_lang.upper()}"] = _p
-        else:
-            print("no reference voice for", _lang, "->", _p)
-if RUN_TTS:
-    try:
-        from padhke_sunao.tts import synthesize as synth
-    except Exception as e:
-        print("TTS unavailable, skipping audio:", e)
-tts = batch.synthesize_demo(demo_ids, OUT_DIR, synth, langs=LANGS)
+tts = {"made": [], "skipped": ["TTS off or environment not ready"]}
+if RUN_TTS and TTS_READY:
+    _jobs, _no_text = batch.build_tts_jobs(demo_ids, OUT_DIR, langs=LANGS)
+    _env = dict(os.environ, PYTHONPATH=os.pathsep.join(p for p in (REPO_DIR, SOOKTAM_SRC) if p))
+    if REF_VOICE_DIR:  # own clips (step f0) -> tts.py reads these env vars at import time in the worker
+        for _lang in LANGS:
+            _p = os.path.join(REF_VOICE_DIR, f"ref_{_lang}.wav")
+            if os.path.exists(_p):
+                _env[f"PADHKE_REF_AUDIO_{_lang.upper()}"] = _p
+    # f0 already set PADHKE_REF_CACHE / PADHKE_REF_DOWNLOAD in os.environ, so the worker finds the cached clips.
+    tts = batch.run_tts_worker(TTS_PY, _jobs, os.path.join(WORK, "tts_work"), cwd=REPO_DIR, env=_env,
+                               timeout_s=TTS_TIMEOUT_MIN * 60, synth_spec=TTS_SYNTH)
+    tts["skipped"] = _no_text + tts["skipped"]
+    shutil.copy(os.path.join(WORK, "tts_work", "tts_report.json"), OUT_DIR) if os.path.exists(
+        os.path.join(WORK, "tts_work", "tts_report.json")) else None
 print("audio made:", len(tts["made"]), "| skipped:", len(tts["skipped"]))
 for s in tts["skipped"]:
     print("  -", s)
+if not tts["made"]:
+    print("No audio: the demo app and static page will show the text summaries only.")
 TIMINGS["tts_s"] = time.time() - t0
 '''
 
@@ -369,6 +437,9 @@ def build() -> dict:
         _md("## f0) Reference voices\nSooktam-2 needs a short reference clip + transcript per language. Uses your "
             "own clips if `REF_VOICE_DIR` is set, else pinned clips from open, consented speech data."),
         _code(REFVOICE),
+        _md("## f1) Isolated speech environment\nSooktam-2 needs `transformers==4.41.2` and its own `f5_tts` code; "
+            "Patram needs 4.57.6. So speech runs in a separate venv that reuses Kaggle's torch. If anything fails "
+            "here the notebook continues with a text-only demo."), _code(TTSENV),
         _md("## f) Speak the demo subset with Sooktam-2"), _code(TTS),
         _md("## g) Package results"), _code(ZIP),
         _md("## h) Timing summary"), _code(TIMING),

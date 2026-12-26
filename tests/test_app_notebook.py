@@ -163,11 +163,33 @@ def _install_ipython(monkeypatch):
     monkeypatch.setitem(sys.modules, "IPython.display", disp)
 
 
-def _run_cells(ns: dict):
+FAKE_TTS = textwrap.dedent('''
+    from pathlib import Path
+    def synthesize(text, lang, out_path):
+        if lang == "hi":
+            import logging
+            logging.getLogger("fake_tts").error("fake Sooktam failure for hi")
+            return None  # TTS failure must be skipped cleanly
+        Path(out_path).write_bytes(b"RIFF" + b"0" * 100)
+        return out_path
+''')
+# Tests never build the venv: the worker runs with this interpreter and a fake synthesize from the clone.
+TEST_OVERRIDES = {"TTS_PYTHON": repr(sys.executable), "TTS_SYNTH": repr("fake_tts:synthesize")}
+
+
+def _run_cells(ns: dict, overrides: dict | None = None):
+    overrides = TEST_OVERRIDES if overrides is None else overrides
     for c in _nb()["cells"]:
         if c["cell_type"] != "code":
             continue
         src = "".join(c["source"])
+        if src.startswith("# CONFIG"):
+            lines = src.splitlines()
+            for k, v in overrides.items():
+                idx = [i for i, l in enumerate(lines) if l.startswith(f"{k} =")]
+                assert idx, f"config has no {k}"
+                lines[idx[0]] = f"{k} = {v}"
+            src = "\n".join(lines)
         src = "\n".join("pass" if l.lstrip().startswith("!") else l for l in src.splitlines())
         exec(compile(src, "<nb>", "exec"), ns)
 
@@ -182,6 +204,7 @@ def _setup_clone(tmp_path):
     (clone / "evaluation").mkdir(exist_ok=True)
     (clone / "evaluation" / "__init__.py").write_text("")
     (clone / "evaluation" / "score.py").write_text(FAKE_SCORE)
+    (clone / "fake_tts.py").write_text(FAKE_TTS)
     _make_gt(clone)
     subprocess.run(["git", "-C", str(clone), "-c", "user.email=t@t", "-c", "user.name=t", "add", "-A"], check=True)
     subprocess.run(["git", "-C", str(clone), "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "x"],
@@ -211,6 +234,7 @@ def test_notebook_runs_end_to_end_on_stubs(tmp_path, monkeypatch, capsys):
     z = zipfile.ZipFile(work / "padhke_results.zip")
     names = set(z.namelist())
     for must in ("results.jsonl", "summaries.json", "metrics.json", "report.md", "per_field.csv", "run_info.json",
+                 "tts_report.json",
                  "ground_truth.jsonl", "images/doc00.jpg"):
         assert must in names, must
     gu = {n for n in names if n.startswith("audio/") and n.endswith("_gu.wav")}
@@ -281,3 +305,19 @@ def test_smoke_check_and_pick():
     probs = batch.smoke_check(bad)
     assert any("unparseable" in p for p in probs) and any("every field" in p for p in probs)
     assert batch.smoke_check(DocResult("c", raw_model_output=None))
+
+
+@pytest.mark.skipif(subprocess.run(["git", "--version"], capture_output=True).returncode != 0, reason="no git")
+def test_notebook_text_only_when_tts_env_unavailable(tmp_path, monkeypatch, capsys):
+    """No TTS_PYTHON under pytest -> f1 refuses to build a venv -> text-only demo, notebook still finishes."""
+    import zipfile
+
+    work = _setup_clone(tmp_path)
+    _install_stubs(monkeypatch, set(), real_pipeline=True)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sys, "path", list(sys.path))
+    _run_cells({"__name__": "__main__"}, overrides={})
+    out = capsys.readouterr().out
+    assert "text-only demo" in out and "TTS ready: False" in out
+    names = zipfile.ZipFile(work / "padhke_results.zip").namelist()
+    assert "results.jsonl" in names and not any(n.endswith(".wav") for n in names)
