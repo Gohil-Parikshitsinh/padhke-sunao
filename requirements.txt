@@ -1,7 +1,7 @@
 # CPU-only: demo app (replay cached results), static export, data generation, evaluation, tests.
 # Install: pip install -r requirements.txt
-pillow>=9.0
+pillow>=13.0  # security floor: decoder memory-safety/DoS advisories fixed in 12.x-13.0 (OSV, 2026-12-26)
 numpy>=1.23
-gradio[mcp]>=5.28,<7     # [mcp]: `python -m app.demo --mcp` serves the agent tools
+gradio[mcp]>=6.16,<7     # [mcp]: `python -m app.demo --mcp` serves the agent tools; >=6.16: security floor (file-serving path traversal/bypass advisories fixed up to 6.16.0, OSV)
 tqdm>=4.64
 pytest>=7.0
