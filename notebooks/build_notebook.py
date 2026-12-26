@@ -322,7 +322,8 @@ if RUN_TTS:
             # Sooktam-2's f5_tts code is not on PyPI: fetch only the repo's code (not the 6.7 GB weights, which
             # AutoModel downloads itself) and put src/ on the worker's PYTHONPATH.
             from huggingface_hub import snapshot_download
-            _repo = snapshot_download("bharatgenai/sooktam2", token=os.environ.get("HF_TOKEN"),
+            SOOKTAM_REVISION = "__SOOKTAM_REVISION__"  # = padhke_sunao.tts.SOOKTAM_REVISION; the worker executes this code
+            _repo = snapshot_download("bharatgenai/sooktam2", revision=SOOKTAM_REVISION, token=os.environ.get("HF_TOKEN"),
                                       allow_patterns=["src/**", "*.py", "*.toml", "*.txt", "*.json", "*.sh", "LICENSE", "NOTICE"],
                                       local_dir=os.path.join(os.path.dirname(_venv), "sooktam2_code"))
             SOOKTAM_SRC = os.path.join(_repo, "src")
@@ -342,6 +343,11 @@ if RUN_TTS:
 TIMINGS["tts_env_s"] = time.time() - t0
 print("TTS ready:", TTS_READY)
 '''
+# Pinned Sooktam-2 commit, read from padhke_sunao/tts.py (not imported: TTS code stays out of the Patram kernel).
+import re as _re  # noqa: E402
+
+TTSENV = TTSENV.replace("__SOOKTAM_REVISION__", _re.search(
+    r'^SOOKTAM_REVISION = "([0-9a-f]{40})"', (REPO / "padhke_sunao" / "tts.py").read_text(encoding="utf-8"), _re.M).group(1))
 
 TTS = STEPS["tts"] + '''
 t0 = time.time()
