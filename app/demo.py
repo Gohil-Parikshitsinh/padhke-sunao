@@ -204,6 +204,12 @@ def build_ui(cache: Cache, live_runner=None, today=None, n_quick: int = 4):
     return ui
 
 
+def media_dirs(cache: Cache) -> list[str]:
+    """Folders Gradio may serve: only those holding the documents' images/audio, never the whole repository
+    (Gradio serves ANY file under allowed_paths to anyone who can reach the server, e.g. via --share)."""
+    return sorted({str(Path(p).resolve().parent) for d in cache.docs for p in (d.image, *d.audio.values()) if p})
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--results", default="data/kaggle_results", help="unzipped padhke_results.zip folder")
@@ -240,9 +246,7 @@ def main(argv=None):
 
     mcp_tools.configure(cache, today, live_runner)
     ui = build_ui(cache, live_runner, today)
-    repo = Path(__file__).resolve().parent.parent
-    launch_kw = {"server_port": args.port, "share": args.share,
-                 "allowed_paths": [str(cache.root.resolve()), str(repo)]}
+    launch_kw = {"server_port": args.port, "share": args.share, "allowed_paths": media_dirs(cache)}
     import gradio as gr
 
     params = inspect.signature(gr.Blocks.launch).parameters
