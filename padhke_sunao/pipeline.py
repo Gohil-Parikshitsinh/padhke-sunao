@@ -57,6 +57,6 @@ def run_document(
         if info:
             stored_raw = pack_raw(raw, info)
     result.raw_model_output = stored_raw
-    summaries = {lang: render_summary(result, lang) for lang in langs}
+    summaries = {lang: render_summary(result, lang, today=today) for lang in langs}
     result.latency_s = round(time.perf_counter() - t0, 4)
     return PipelineOutput(result, summaries)
