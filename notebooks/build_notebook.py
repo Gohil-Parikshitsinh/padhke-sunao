@@ -1,0 +1,294 @@
+"""Generate notebooks/kaggle_batch_run.ipynb (the ONE real-model run on a free Kaggle GPU).
+
+    python notebooks/build_notebook.py
+
+Do not hand-edit the .ipynb; edit this script and regenerate. The pip install cell is built from
+requirements-gpu.txt so the two never drift apart. All real logic lives in app/batch.py (unit-tested);
+the cells only wire it to Patram (HFBackend), TL-1's pipeline/TTS and TL-2's scorer.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parent
+OUT = HERE / "kaggle_batch_run.ipynb"
+DEFAULT_REPO_URL = "https://github.com/Gohil-Parikshitsinh/padhke-sunao"
+
+# Step markers: tests check that every one of these appears in the notebook.
+STEPS = {
+    "install": "# STEP a: install dependencies",
+    "clone": "# STEP b: clone the repository",
+    "load": "# STEP c: load Patram 1.5 once",
+    "batch": "# STEP d: run every test document (resume-safe)",
+    "score": "# STEP e: score with the evaluation harness",
+    "free": "# STEP e2: free GPU memory before TTS",
+    "tts": "# STEP f: speak the demo subset (Gujarati + Hindi)",
+    "zip": "# STEP g: zip everything for download",
+    "timing": "# STEP h: timing summary",
+}
+
+INTRO = """# Padhke Sunao - one-shot Patram 1.5 batch run (Kaggle)
+
+This notebook does the **only** real-model run for the submission. It reads all 40 synthetic test documents with
+**Patram 1.5**, scores the results, speaks a small demo subset with **Sooktam-2**, and packs everything into
+`/kaggle/working/padhke_results.zip`.
+
+## Before you press Run
+1. **Settings -> Accelerator -> GPU T4 x2.** (Any CUDA GPU with >= 15 GB works; 4-bit loading needs about 6 GB.)
+2. **Settings -> Internet -> On** (needed to clone the repo and download the models).
+3. **Patram 1.5 is gated on Hugging Face.** Log in to huggingface.co, open
+   https://huggingface.co/bharatgenai/Patram1.5-7B and https://huggingface.co/bharatgenai/sooktam2 and accept the
+   conditions. Create a *read* token (Settings -> Access Tokens) and add it in Kaggle as a secret named **`HF_TOKEN`**
+   (Add-ons -> Secrets -> Add, then tick it for this notebook).
+4. **Voice (optional, for audio):** Sooktam-2 clones a reference voice. Record yourself (3-10 s, clean, mono WAV)
+   reading the sentences in `padhke_sunao/tts.py` (`SOOKTAM_REF_TEXT`), name the files `ref_gu.wav` / `ref_hi.wav`,
+   upload them as a Kaggle dataset and set `REF_VOICE_DIR` below. Without them the run still completes; only the audio
+   clips are skipped. Never use a third party's voice.
+5. Check `REPO_URL` in the config cell below.
+6. **Run -> Run all.** Expect roughly 30-60 minutes; the timing summary at the end tells you exactly.
+
+## If something stops
+* The run is **resume-safe**: every finished document is written to `results.jsonl` immediately.
+  Just **Run all** again; finished documents are skipped.
+* If the session died, results live in `/kaggle/working/padhke_results/`. If that folder is gone (new session),
+  upload a previous partial `padhke_results.zip` as a dataset and set `RESUME_ZIP` to its path.
+* Out of GPU memory: keep `LOAD_IN_4BIT = True` (default).
+* TTS failing does **not** break anything: clips are skipped and the text summaries are still in the zip.
+
+## After it finishes
+Download `padhke_results.zip` (right panel -> Output), unzip it into `data/kaggle_results/` in the repo, then run
+`python -m app.demo --results data/kaggle_results` and `python docs/fill_writeup.py --metrics data/kaggle_results/metrics.json`.
+"""
+
+CONFIG = '''# CONFIG - the only cell you may need to edit
+REPO_URL = "%s"
+BRANCH = "main"
+MODEL_ID = None          # None = HFBackend default (TL-1). Override with a Hugging Face model id if needed.
+LOAD_IN_4BIT = True      # False = load in half precision (needs more GPU memory)
+LANGS = ("gu", "hi")
+TODAY = None             # None = today's date. Set "YYYY-MM-DD" to re-run with the same date rules as an earlier run.
+REF_VOICE_DIR = None     # e.g. "/kaggle/input/padhke-voices" containing ref_gu.wav / ref_hi.wav (see instructions)
+DEMO_DOC_IDS = None      # None = auto: one clean doc per type + two destroyed docs. Or a list of doc_ids.
+RUN_TTS = True
+RESUME_ZIP = None        # path to an earlier padhke_results.zip (uploaded as a Kaggle dataset) to resume from
+
+import os, sys, time, json, datetime
+TODAY_DATE = datetime.date.fromisoformat(TODAY) if TODAY else datetime.date.today()
+WORK = "/kaggle/working" if os.path.isdir("/kaggle/working") else os.path.abspath("kaggle_working")
+REPO_DIR = os.path.join(WORK, "padhke-sunao")
+OUT_DIR = os.path.join(WORK, "padhke_results")
+ZIP_PATH = os.path.join(WORK, "padhke_results.zip")
+os.makedirs(OUT_DIR, exist_ok=True)
+TIMINGS = {}
+T_START = time.time()
+print("work dir:", WORK)
+''' % DEFAULT_REPO_URL
+
+CLONE = STEPS["clone"] + '''
+import subprocess
+t0 = time.time()
+if os.path.isdir(os.path.join(REPO_DIR, ".git")):
+    subprocess.run(["git", "-C", REPO_DIR, "pull", "--ff-only"], check=False)
+else:
+    subprocess.run(["git", "clone", "--depth", "1", "-b", BRANCH, REPO_URL, REPO_DIR], check=True)
+os.chdir(REPO_DIR)
+sys.path.insert(0, REPO_DIR)
+COMMIT = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+print("repo at", REPO_DIR, "commit", COMMIT)
+if RESUME_ZIP and os.path.exists(RESUME_ZIP) and not os.path.exists(os.path.join(OUT_DIR, "results.jsonl")):
+    import zipfile
+    zipfile.ZipFile(RESUME_ZIP).extractall(OUT_DIR)
+    print("resumed from", RESUME_ZIP)
+TIMINGS["clone_s"] = time.time() - t0
+'''
+
+DATA = '''# Test set: use the committed one, or regenerate it deterministically (TL-2 generator, seed 7)
+t0 = time.time()
+GT_PATH = "data/testset/ground_truth.jsonl"
+if not os.path.exists(GT_PATH):
+    subprocess.run([sys.executable, "-m", "datagen.generate", "--out", "data/testset", "--seed", "7"], check=True)
+from app import batch
+GTS = batch.load_ground_truth(GT_PATH)
+print(len(GTS), "test documents;", len(batch.done_ids(OUT_DIR)), "already done")
+TIMINGS["data_s"] = time.time() - t0
+'''
+
+LOAD = STEPS["load"] + '''
+t0 = time.time()
+try:
+    from kaggle_secrets import UserSecretsClient
+    os.environ.setdefault("HF_TOKEN", UserSecretsClient().get_secret("HF_TOKEN"))
+except Exception:
+    pass  # no secret configured -> public models only
+import torch
+print("CUDA:", torch.cuda.is_available(), [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())])
+from padhke_sunao.patram_client import PatramClient, HFBackend
+_kw = {"load_in_4bit": LOAD_IN_4BIT}
+if MODEL_ID:
+    _kw["model_id"] = MODEL_ID
+backend = HFBackend(**_kw)
+client = PatramClient(backend)
+TIMINGS["model_load_s"] = time.time() - t0
+print(f"Patram loaded in {TIMINGS['model_load_s']:.0f}s (4-bit={LOAD_IN_4BIT})")
+'''
+
+BATCH = STEPS["batch"] + '''
+from tqdm.auto import tqdm
+from padhke_sunao.pipeline import run_document
+
+def _on_error(doc_id, e):
+    print(f"  ! {doc_id}: {type(e).__name__}: {e}")
+    if "out of memory" in str(e).lower():
+        torch.cuda.empty_cache()
+
+stats = batch.run_batch(GTS, client, OUT_DIR, run_fn=run_document, repo_root=REPO_DIR, langs=LANGS,
+                        today=TODAY_DATE, progress=lambda xs: tqdm(xs, desc="Patram"), on_error=_on_error)
+TIMINGS["batch_s"] = TIMINGS.get("batch_s", 0) + stats["seconds"]
+TIMINGS["docs_run_this_session"] = stats["ran"]
+print(stats["ran"], "run,", stats["skipped"], "skipped (already done),", len(stats["errors"]), "errors")
+if stats["errors"]:
+    print("Re-run THIS cell once to retry the failed documents; whatever still fails is recorded as all-UNCLEAR.")
+'''
+
+FINALIZE = '''# Make the results folder complete: failed docs -> all-UNCLEAR (never a silent value), summaries.json, images
+fin = batch.finalize(GTS, OUT_DIR, repo_root=REPO_DIR)
+print("filled with abstain:", fin["filled_with_abstain"] or "none", "| summaries:", fin["n_summaries"])
+'''
+
+SCORE = STEPS["score"] + '''
+t0 = time.time()
+r = subprocess.run([sys.executable, "-m", "evaluation.score", "--results", os.path.join(OUT_DIR, "results.jsonl"),
+                    "--gt", GT_PATH, "--out", OUT_DIR], capture_output=True, text=True)
+print(r.stdout[-3000:], r.stderr[-3000:])
+TIMINGS["score_s"] = time.time() - t0
+from IPython.display import Markdown, display
+if os.path.exists(os.path.join(OUT_DIR, "report.md")):
+    display(Markdown(open(os.path.join(OUT_DIR, "report.md"), encoding="utf-8").read()))
+'''
+
+FREE = STEPS["free"] + '''
+import gc
+for _name in ("client", "backend"):
+    if _name in globals():
+        del globals()[_name]
+gc.collect()
+torch.cuda.empty_cache()
+print("GPU memory allocated after cleanup: %.2f GB" % (torch.cuda.memory_allocated() / 1e9))
+'''
+
+TTS = STEPS["tts"] + '''
+t0 = time.time()
+from padhke_sunao.schema import DocResult
+results = {d["doc_id"]: DocResult.from_dict(d) for d in batch.read_jsonl(os.path.join(OUT_DIR, "results.jsonl"))}
+demo_ids = list(DEMO_DOC_IDS) if DEMO_DOC_IDS else batch.pick_demo_subset(GTS, results)
+print("demo subset:", demo_ids)
+synth = None
+if REF_VOICE_DIR:  # tts.py reads these env vars at import time
+    for _lang in LANGS:
+        _p = os.path.join(REF_VOICE_DIR, f"ref_{_lang}.wav")
+        if os.path.exists(_p):
+            os.environ[f"PADHKE_REF_AUDIO_{_lang.upper()}"] = _p
+        else:
+            print("no reference voice for", _lang, "->", _p)
+if RUN_TTS:
+    try:
+        from padhke_sunao.tts import synthesize as synth
+    except Exception as e:
+        print("TTS unavailable, skipping audio:", e)
+tts = batch.synthesize_demo(demo_ids, OUT_DIR, synth, langs=LANGS)
+print("audio made:", len(tts["made"]), "| skipped:", len(tts["skipped"]))
+for s in tts["skipped"]:
+    print("  -", s)
+TIMINGS["tts_s"] = time.time() - t0
+'''
+
+ZIP = STEPS["zip"] + '''
+batch.write_run_info(OUT_DIR, {
+    "sample": False, "repo_url": REPO_URL, "commit": COMMIT, "model_id": MODEL_ID or "HFBackend default",
+    "load_in_4bit": LOAD_IN_4BIT, "langs": list(LANGS), "today": str(TODAY_DATE), "demo_subset": demo_ids,
+    "gpu": [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())],
+    "timings_s": {k: round(v, 1) for k, v in TIMINGS.items()},
+    "finished_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+})
+names = batch.make_zip(OUT_DIR, ZIP_PATH)
+print(f"{ZIP_PATH}: {len(names)} files, {os.path.getsize(ZIP_PATH)/1e6:.1f} MB")
+for must in ("results.jsonl", "summaries.json", "metrics.json", "report.md", "per_field.csv", "run_info.json"):
+    print(("  ok      " if must in names else "  MISSING ") + must)
+'''
+
+TIMING = STEPS["timing"] + '''
+TIMINGS["total_s"] = time.time() - T_START
+n = len(batch.done_ids(OUT_DIR))
+print("=" * 44)
+for k, v in TIMINGS.items():
+    print(f"{k:>24}: {v:8.1f}" if isinstance(v, float) else f"{k:>24}: {v}")
+if TIMINGS.get("docs_run_this_session"):
+    print(f"{'sec per document':>24}: {TIMINGS['batch_s'] / TIMINGS['docs_run_this_session']:8.1f}")
+print(f"{'documents in results':>24}: {n}")
+print("=" * 44)
+print("Download padhke_results.zip from the Output panel.")
+'''
+
+
+def install_cell() -> str:
+    reqs = []
+    for line in (REPO / "requirements-gpu.txt").read_text(encoding="utf-8").splitlines():
+        line = line.split("#", 1)[0].strip()
+        if line and not line.startswith("-"):
+            reqs.append(line)
+    quoted = " ".join(f'"{r}"' for r in reqs)
+    return (
+        STEPS["install"] + "\n"
+        "# Built from requirements-gpu.txt by notebooks/build_notebook.py. torch is preinstalled on Kaggle.\n"
+        f"!pip install -q {quoted}\n"
+    )
+
+
+def _md(src: str) -> dict:
+    return {"cell_type": "markdown", "metadata": {}, "source": src.splitlines(keepends=True)}
+
+
+def _code(src: str) -> dict:
+    return {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [],
+            "source": src.strip("\n").splitlines(keepends=True)}
+
+
+def build() -> dict:
+    cells = [
+        _md(INTRO),
+        _code(CONFIG),
+        _md("## a) Install dependencies"), _code(install_cell()),
+        _md("## b) Clone the repository and load the test set"), _code(CLONE), _code(DATA),
+        _md("## c) Load Patram 1.5 (once)"), _code(LOAD),
+        _md("## d) Read all test documents\nEach finished document is saved immediately. Re-running skips finished ones."),
+        _code(BATCH), _code(FINALIZE),
+        _md("## e) Score"), _code(SCORE),
+        _md("## Free the GPU for speech synthesis"), _code(FREE),
+        _md("## f) Speak the demo subset with Sooktam-2"), _code(TTS),
+        _md("## g) Package results"), _code(ZIP),
+        _md("## h) Timing summary"), _code(TIMING),
+    ]
+    return {
+        "cells": cells,
+        "metadata": {
+            "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
+            "language_info": {"name": "python"},
+            "kaggle": {"accelerator": "nvidiaTeslaT4", "isInternetEnabled": True, "isGpuEnabled": True},
+        },
+        "nbformat": 4,
+        "nbformat_minor": 5,
+    }
+
+
+def main() -> None:
+    nb = build()
+    for i, c in enumerate(nb["cells"]):
+        c["id"] = f"cell-{i:02d}"
+    OUT.write_text(json.dumps(nb, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"wrote {OUT} ({len(nb['cells'])} cells)")
+
+
+if __name__ == "__main__":
+    main()
