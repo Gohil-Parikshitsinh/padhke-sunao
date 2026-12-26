@@ -3,8 +3,8 @@ Kaggle results exist. Everything here is synthetic and produced WITHOUT Patram:
 
 - 6 simple synthetic document images drawn with PIL (fictional names, no real people/accounts);
 - "model outputs" come from MockBackend with canned JSON;
-- if TL-1's padhke_sunao.pipeline is importable, it is used (MockBackend -> run_document), otherwise a
-  small local stand-in turns the canned JSON into DocResults and template summaries;
+- those outputs go through the REAL pipeline (padhke_sunao.pipeline.run_document: parser, safety rules,
+  Gujarati/Hindi templates), with a fixed "today" so the cache is reproducible;
 - audio clips are short placeholder tones (not speech), only to exercise the audio player.
 
     python -m app.build_sample --out data/kaggle_results_sample
@@ -12,6 +12,7 @@ Kaggle results exist. Everything here is synthetic and produced WITHOUT Patram:
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
 import math
 import shutil
@@ -20,9 +21,11 @@ import wave
 from pathlib import Path
 
 from padhke_sunao.patram_client import MockBackend, PatramClient
-from padhke_sunao.schema import FIELD_NAMES, DocResult, ExtractedField, FieldStatus, GroundTruth
+from padhke_sunao.schema import FIELD_NAMES, DocResult, FieldStatus, GroundTruth
 
 from app import batch
+
+SAMPLE_TODAY = datetime.date(2026, 12, 28)
 
 SAMPLE_DOCS = [
     {
@@ -75,19 +78,23 @@ SAMPLE_DOCS = [
     },
 ]
 
-# What the mock "model" says for each sample (JSON; null = model abstained on that field).
-MOCK_OUTPUTS = {
-    "sample_elec_blur": {"doc_type": "electricity_bill", "issuer": "Sample Vij Company Ltd (fictional)",
-                         "amount": None, "due_date": None, "action": "Pay the bill", "penalty": "Late fee of Rs 50"},
-    "sample_bank_crop": {"doc_type": "bank_letter", "issuer": "Sample Gramin Bank (fictional)", "amount": None,
-                         "due_date": "2027-01-25", "action": "Visit the branch with KYC documents", "penalty": None},
-}
-UNCLEAR_REASONS = {"sample_elec_blur": "blurred", "sample_bank_crop": "cut off at the page edge"}
+# What the mock "model" returns, in TL-1's prompt format ({"field": {"value", "status", "reason"}}),
+# copied "as printed" (the pipeline's parser normalizes amounts/dates). Destroyed fields come back "unclear".
+UNCLEAR_REASONS = {"sample_elec_blur": "digits are blurred", "sample_bank_crop": "cut off at the page edge"}
+AS_PRINTED = {"amount": lambda v: f"Rs. {v}", "due_date": lambda v: "-".join(reversed(v.split("-")))}
 
-DT_GU = {"electricity_bill": "વીજળીનું બિલ", "bank_letter": "બેંકનો પત્ર", "scheme_notice": "સરકારી યોજનાની સૂચના",
-         "legal_notice": "કાનૂની નોટિસ"}
-DT_HI = {"electricity_bill": "बिजली का बिल", "bank_letter": "बैंक का पत्र", "scheme_notice": "सरकारी योजना की सूचना",
-         "legal_notice": "कानूनी नोटिस"}
+
+def mock_output(doc: dict) -> str:
+    out = {}
+    for name in FIELD_NAMES:
+        v = doc["values"].get(name)
+        if name in doc["unreadable"]:
+            out[name] = {"value": None, "status": "unclear", "reason": UNCLEAR_REASONS.get(doc["doc_id"], "unclear")}
+        elif v is None:
+            out[name] = {"value": None, "status": "absent", "reason": "not in this document"}
+        else:
+            out[name] = {"value": AS_PRINTED.get(name, str)(v), "status": "read", "reason": None}
+    return json.dumps(out, ensure_ascii=False)
 
 
 def draw_image(doc: dict, path: Path) -> None:
@@ -112,47 +119,6 @@ def draw_image(doc: dict, path: Path) -> None:
     if doc.get("crop_last"):
         img = img.crop((0, 0, W, y - 75))
     img.save(path, "JPEG", quality=85)
-
-
-def _stand_in_run(image_path, client, langs=("gu", "hi"), today=None, doc_id=None):
-    """Local stand-in for padhke_sunao.pipeline.run_document (used only if TL-1's pipeline is absent)."""
-    from types import SimpleNamespace
-
-    raw = client.generate(image_path, "SAMPLE")
-    data = json.loads(raw)
-    fields = {}
-    for n in FIELD_NAMES:
-        if n not in data:
-            continue
-        v = data[n]
-        if v is None and n in data.get("_unclear", []):
-            fields[n] = ExtractedField(n, None, FieldStatus.UNCLEAR, data.get("_reason"))
-        elif v is None:
-            fields[n] = ExtractedField(n, None, FieldStatus.ABSENT)
-        else:
-            fields[n] = ExtractedField(n, v, FieldStatus.READ)
-    res = DocResult(doc_id, fields, raw_model_output=raw, latency_s=0.0)
-
-    def say(lang):
-        dt = data.get("doc_type")
-        g = lang == "gu"
-        parts = [(DT_GU if g else DT_HI).get(dt, "")]
-        f = res.get("issuer")
-        if f.status is FieldStatus.READ:
-            parts.append(("મોકલનાર: " if g else "भेजने वाला: ") + f.value)
-        for n, lg, lh, ug, uh in (
-            ("amount", "રકમ: રૂપિયા ", "राशि: रुपये ", "રકમ વાંચી શકાઈ નથી", "राशि पढ़ी नहीं जा सकी"),
-            ("due_date", "છેલ્લી તારીખ: ", "अंतिम तारीख: ", "છેલ્લી તારીખ વાંચી શકાઈ નથી", "अंतिम तारीख पढ़ी नहीं जा सकी"),
-        ):
-            f = res.get(n)
-            if f.status is FieldStatus.READ:
-                parts.append((lg if g else lh) + f.value)
-            elif f.status is FieldStatus.UNCLEAR:
-                parts.append((ug + ", કૃપા કરી કોઈ પાસે તપાસ કરાવો") if g else (uh + ", कृपया किसी से जाँच करवाएँ"))
-        sep = ". " if g else "। "
-        return sep.join(p for p in parts if p) + sep.strip()
-
-    return SimpleNamespace(result=res, summaries={l: say(l) for l in langs})
 
 
 def _tone_wav(path: Path, freq: float, seconds: float = 1.0, rate: int = 16000) -> str:
@@ -180,16 +146,12 @@ def build(out_dir: str) -> dict:
         draw_image(doc, p)
         gts.append(GroundTruth(doc["doc_id"], doc["values"], doc["unreadable"], doc["degradation"],
                                image_path=str(p.relative_to(out))))
-        mock = dict(MOCK_OUTPUTS.get(doc["doc_id"], doc["values"]))
-        if doc["doc_id"] in UNCLEAR_REASONS:
-            mock["_unclear"] = doc["unreadable"]
-            mock["_reason"] = UNCLEAR_REASONS[doc["doc_id"]]
-        responses[str(out / gts[-1].image_path)] = json.dumps(mock, ensure_ascii=False)
+        responses[str(out / gts[-1].image_path)] = mock_output(doc)
+
+    from padhke_sunao.pipeline import run_document
 
     client = PatramClient(MockBackend(responses))
-    # The canned JSON above is in OUR sample format, not TL-1's prompt format, so we always use the
-    # stand-in runner here; the real pipeline is exercised by TL-1's tests and the Kaggle run.
-    stats = batch.run_batch(gts, client, out, run_fn=_stand_in_run, repo_root=out)
+    stats = batch.run_batch(gts, client, out, run_fn=run_document, repo_root=out, today=SAMPLE_TODAY)
     batch.finalize(gts, out, repo_root=out)
     shutil.rmtree(src)
 
@@ -225,7 +187,7 @@ def build(out_dir: str) -> dict:
         "# SAMPLE results cache (not real)\n\nBuilt by `python -m app.build_sample` with MockBackend and "
         "synthetic images. Audio files are placeholder tones, not speech. Replace with the real Kaggle "
         "results in data/kaggle_results/.\n", encoding="utf-8")
-    batch.write_run_info(out, {"sample": True, "model": "MockBackend (no Patram)", "demo_subset": demo,
+    batch.write_run_info(out, {"sample": True, "model": "MockBackend (no Patram) + real pipeline", "today": str(SAMPLE_TODAY), "demo_subset": demo,
                                "batch": {k: v for k, v in stats.items() if k != "seconds"}})
     return metrics
 

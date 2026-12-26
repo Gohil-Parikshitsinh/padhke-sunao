@@ -91,7 +91,7 @@ def _make_gt(clone: Path):
     (d / "ground_truth.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
 
 
-def _install_stubs(monkeypatch, fail_once: set):
+def _install_stubs(monkeypatch, fail_once: set, real_pipeline: bool = False):
     from padhke_sunao import patram_client
     from padhke_sunao.schema import DocResult, ExtractedField, FieldStatus
 
@@ -119,6 +119,9 @@ def _install_stubs(monkeypatch, fail_once: set):
         r = DocResult(doc_id, {"amount": ExtractedField("amount", "10.00" if st is FieldStatus.READ else None, st)})
         return types.SimpleNamespace(result=r, summaries={l: f"{l} text {doc_id}" for l in langs})
 
+    if real_pipeline:  # TL-1's real run_document + real tts (no reference voice -> returns None)
+        _install_ipython(monkeypatch)
+        return
     pipe = types.ModuleType("padhke_sunao.pipeline")
     pipe.run_document = run_document
     pipe.PipelineOutput = types.SimpleNamespace
@@ -134,6 +137,10 @@ def _install_stubs(monkeypatch, fail_once: set):
     tts.synthesize = synthesize
     monkeypatch.setitem(sys.modules, "padhke_sunao.tts", tts)
 
+    _install_ipython(monkeypatch)
+
+
+def _install_ipython(monkeypatch):
     ipy = types.ModuleType("IPython")
     disp = types.ModuleType("IPython.display")
     disp.Markdown = str
@@ -151,10 +158,7 @@ def _run_cells(ns: dict):
         exec(compile(src, "<nb>", "exec"), ns)
 
 
-@pytest.mark.skipif(subprocess.run(["git", "--version"], capture_output=True).returncode != 0, reason="no git")
-def test_notebook_runs_end_to_end_on_stubs(tmp_path, monkeypatch, capsys):
-    import zipfile
-
+def _setup_clone(tmp_path):
     work = tmp_path / "kaggle_working"
     work.mkdir()
     clone = work / "padhke-sunao"
@@ -168,7 +172,15 @@ def test_notebook_runs_end_to_end_on_stubs(tmp_path, monkeypatch, capsys):
     subprocess.run(["git", "-C", str(clone), "-c", "user.email=t@t", "-c", "user.name=t", "add", "-A"], check=True)
     subprocess.run(["git", "-C", str(clone), "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "x"],
                    check=True)
+    return work
 
+
+@pytest.mark.skipif(subprocess.run(["git", "--version"], capture_output=True).returncode != 0, reason="no git")
+def test_notebook_runs_end_to_end_on_stubs(tmp_path, monkeypatch, capsys):
+    import zipfile
+
+    work = _setup_clone(tmp_path)
+    clone = work / "padhke-sunao"
     fail_once = {"doc03"}
     _install_stubs(monkeypatch, fail_once)
     monkeypatch.chdir(tmp_path)
@@ -201,3 +213,23 @@ def test_notebook_runs_end_to_end_on_stubs(tmp_path, monkeypatch, capsys):
     again = [json.loads(l)["doc_id"] for l in (out / "results.jsonl").read_text().splitlines()]
     assert again == ids  # resume-safe: nothing re-run or duplicated
     assert "documents in results" in capsys.readouterr().out
+
+
+@pytest.mark.skipif(subprocess.run(["git", "--version"], capture_output=True).returncode != 0, reason="no git")
+def test_notebook_runs_with_real_tl1_pipeline(tmp_path, monkeypatch):
+    """Same dry run, but through TL-1's real run_document/tts (only HFBackend and torch are faked)."""
+    import zipfile
+
+    work = _setup_clone(tmp_path)
+    _install_stubs(monkeypatch, set(), real_pipeline=True)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sys, "path", list(sys.path))
+    _run_cells({"__name__": "__main__"})
+    z = zipfile.ZipFile(work / "padhke_results.zip")
+    rows = [json.loads(l) for l in z.read("results.jsonl").decode().splitlines()]
+    assert len(rows) == 8
+    # FakeHF returns "{}" -> the real parser must abstain, never invent values
+    assert all(f["value"] is None for r in rows for f in r["fields"].values() if f["status"] != "absent")
+    summaries = json.loads(z.read("summaries.json"))
+    assert set(summaries["doc00"]) == {"gu", "hi"} and summaries["doc00"]["gu"]
+    assert json.loads(z.read("run_info.json"))["today"]

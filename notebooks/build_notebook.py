@@ -38,9 +38,16 @@ This notebook does the **only** real-model run for the submission. It reads all 
 ## Before you press Run
 1. **Settings -> Accelerator -> GPU T4 x2.** (Any CUDA GPU with >= 15 GB works; 4-bit loading needs about 6 GB.)
 2. **Settings -> Internet -> On** (needed to clone the repo and download the models).
-3. If the models are gated on Hugging Face, add a Kaggle secret named `HF_TOKEN` (Add-ons -> Secrets).
-4. Check `REPO_URL` in the config cell below.
-5. **Run -> Run all.** Expect roughly 30-60 minutes; the timing summary at the end tells you exactly.
+3. **Patram 1.5 is gated on Hugging Face.** Log in to huggingface.co, open
+   https://huggingface.co/bharatgenai/Patram1.5-7B and https://huggingface.co/bharatgenai/sooktam2 and accept the
+   conditions. Create a *read* token (Settings -> Access Tokens) and add it in Kaggle as a secret named **`HF_TOKEN`**
+   (Add-ons -> Secrets -> Add, then tick it for this notebook).
+4. **Voice (optional, for audio):** Sooktam-2 clones a reference voice. Record yourself (3-10 s, clean, mono WAV)
+   reading the sentences in `padhke_sunao/tts.py` (`SOOKTAM_REF_TEXT`), name the files `ref_gu.wav` / `ref_hi.wav`,
+   upload them as a Kaggle dataset and set `REF_VOICE_DIR` below. Without them the run still completes; only the audio
+   clips are skipped. Never use a third party's voice.
+5. Check `REPO_URL` in the config cell below.
+6. **Run -> Run all.** Expect roughly 30-60 minutes; the timing summary at the end tells you exactly.
 
 ## If something stops
 * The run is **resume-safe**: every finished document is written to `results.jsonl` immediately.
@@ -61,12 +68,14 @@ BRANCH = "main"
 MODEL_ID = None          # None = HFBackend default (TL-1). Override with a Hugging Face model id if needed.
 LOAD_IN_4BIT = True      # False = load in half precision (needs more GPU memory)
 LANGS = ("gu", "hi")
-TODAY = None             # None = pipeline default. Set "YYYY-MM-DD" to freeze date rules for reproducibility.
+TODAY = None             # None = today's date. Set "YYYY-MM-DD" to re-run with the same date rules as an earlier run.
+REF_VOICE_DIR = None     # e.g. "/kaggle/input/padhke-voices" containing ref_gu.wav / ref_hi.wav (see instructions)
 DEMO_DOC_IDS = None      # None = auto: one clean doc per type + two destroyed docs. Or a list of doc_ids.
 RUN_TTS = True
 RESUME_ZIP = None        # path to an earlier padhke_results.zip (uploaded as a Kaggle dataset) to resume from
 
-import os, sys, time, json
+import os, sys, time, json, datetime
+TODAY_DATE = datetime.date.fromisoformat(TODAY) if TODAY else datetime.date.today()
 WORK = "/kaggle/working" if os.path.isdir("/kaggle/working") else os.path.abspath("kaggle_working")
 REPO_DIR = os.path.join(WORK, "padhke-sunao")
 OUT_DIR = os.path.join(WORK, "padhke_results")
@@ -135,7 +144,7 @@ def _on_error(doc_id, e):
         torch.cuda.empty_cache()
 
 stats = batch.run_batch(GTS, client, OUT_DIR, run_fn=run_document, repo_root=REPO_DIR, langs=LANGS,
-                        today=TODAY, progress=lambda xs: tqdm(xs, desc="Patram"), on_error=_on_error)
+                        today=TODAY_DATE, progress=lambda xs: tqdm(xs, desc="Patram"), on_error=_on_error)
 TIMINGS["batch_s"] = TIMINGS.get("batch_s", 0) + stats["seconds"]
 TIMINGS["docs_run_this_session"] = stats["ran"]
 print(stats["ran"], "run,", stats["skipped"], "skipped (already done),", len(stats["errors"]), "errors")
@@ -176,6 +185,13 @@ results = {d["doc_id"]: DocResult.from_dict(d) for d in batch.read_jsonl(os.path
 demo_ids = list(DEMO_DOC_IDS) if DEMO_DOC_IDS else batch.pick_demo_subset(GTS, results)
 print("demo subset:", demo_ids)
 synth = None
+if REF_VOICE_DIR:  # tts.py reads these env vars at import time
+    for _lang in LANGS:
+        _p = os.path.join(REF_VOICE_DIR, f"ref_{_lang}.wav")
+        if os.path.exists(_p):
+            os.environ[f"PADHKE_REF_AUDIO_{_lang.upper()}"] = _p
+        else:
+            print("no reference voice for", _lang, "->", _p)
 if RUN_TTS:
     try:
         from padhke_sunao.tts import synthesize as synth
@@ -191,7 +207,7 @@ TIMINGS["tts_s"] = time.time() - t0
 ZIP = STEPS["zip"] + '''
 batch.write_run_info(OUT_DIR, {
     "sample": False, "repo_url": REPO_URL, "commit": COMMIT, "model_id": MODEL_ID or "HFBackend default",
-    "load_in_4bit": LOAD_IN_4BIT, "langs": list(LANGS), "today": TODAY, "demo_subset": demo_ids,
+    "load_in_4bit": LOAD_IN_4BIT, "langs": list(LANGS), "today": str(TODAY_DATE), "demo_subset": demo_ids,
     "gpu": [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())],
     "timings_s": {k: round(v, 1) for k, v in TIMINGS.items()},
     "finished_at": time.strftime("%Y-%m-%d %H:%M:%S"),

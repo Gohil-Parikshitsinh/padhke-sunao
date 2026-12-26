@@ -1,6 +1,7 @@
 {
   "sample": true,
-  "model": "MockBackend (no Patram)",
+  "model": "MockBackend (no Patram) + real pipeline",
+  "today": "2026-12-28",
   "demo_subset": [
     "sample_elec_01",
     "sample_bank_01",
