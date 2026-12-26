@@ -151,3 +151,23 @@ def test_synthesize_demo_never_raises(tmp_path):
     r = batch.synthesize_demo(["a", "missing"], tmp_path, synth, log=lambda m: None)
     assert r["made"] == ["a_gu.wav"] and len(r["skipped"]) == 3
     assert batch.synthesize_demo(["a"], tmp_path, None)["made"] == []
+
+
+def test_slices_table_for_tl2_metrics(tmp_path):
+    import shutil
+
+    from app.render import slices_html
+
+    d = tmp_path / "res"
+    shutil.copytree(SAMPLE, d)
+    (d / "metrics.json").write_text(json.dumps({
+        "overall": {"coverage": 0.8, "silent_error_rate": 0.01},
+        "by_degradation": {"mild": {"coverage": 0.7, "silent_error_rate": 0.0, "n_silent_errors": 0},
+                           "clean": {"coverage": 0.9, "silent_error_rate": 0.02, "n_silent_errors": 1}},
+    }))
+    (d / "run_info.json").write_text(json.dumps({"sample": False}))
+    cache = load_cache(d)
+    html = slices_html(cache)
+    assert html.index("clean") < html.index("mild") and "90.0%" in html and "Silent errors" in html
+    assert "overall.coverage" in metrics_html(cache)
+    assert slices_html(load_cache(SAMPLE)) == ""

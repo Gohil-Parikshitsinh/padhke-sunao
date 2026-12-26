@@ -15,7 +15,7 @@ import tempfile
 from pathlib import Path
 
 from app.cache import LANG_NAMES, Cache, DemoDoc, load_cache
-from app.render import CSS, fields_html, metrics_html, sample_banner, summary_html
+from app.render import CSS, fields_html, metrics_html, sample_banner, slices_html, summary_html
 
 TITLE = "Padhke Sunao - read it, say it, never guess"
 
@@ -112,6 +112,10 @@ def build_ui(cache: Cache, live_runner=None):
         with gr.Tab("Evaluation"):
             gr.HTML(sample_banner(cache))
             gr.Markdown("## Metrics on the synthetic test set")
+            if slices_html(cache):
+                gr.Markdown("### By image quality")
+                gr.HTML(slices_html(cache))
+                gr.Markdown("### All metrics")
             gr.HTML(metrics_html(cache))
             if cache.report_md:
                 with gr.Accordion("Full report (report.md)", open=False):

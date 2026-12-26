@@ -12,9 +12,17 @@ import fill_writeup  # noqa: E402
 
 FAKE_METRICS = {
     "n_docs": 40, "n_fields": 200, "coverage": 0.82, "accuracy_when_read": 0.995, "silent_error_rate": 0.005,
-    "abstention_rate": 0.18, "unreadable_recall": 0.93, "latency_s_mean": 11.24,
+    "abstention_rate": 0.18, "unreadable_recall": 0.93, "latency_mean_s": 11.24,
     "by_split": {s: {"coverage": 0.8, "silent_error_rate": 0.01} for s in ("clean", "mild", "destructive")},
     "baseline": {"silent_error_rate": 0.12},
+}
+# Same layout as TL-2's evaluation.score metrics.json
+FAKE_TL2_METRICS = {
+    "overall": {"n_docs": 40, "n_slots": 240, "silent_error_rate": 0.004, "coverage": 0.81, "abstention_recall": 0.95,
+                "n_silent_errors": 1, "unnecessary_abstention_rate": 0.1, "latency_mean_s": 9.87},
+    "by_degradation": {b: {"coverage": 0.7, "silent_error_rate": 0.0} for b in ("clean", "mild", "destructive")},
+    "no_rules": {"overall": {"silent_error_rate": 0.09}},
+    "missing_docs": [], "silent_errors": [],
 }
 FAKE_RUN = {"gpu": ["Tesla T4", "Tesla T4"], "model_id": "bharatgen/patram-fake", "load_in_4bit": True, "commit": "abc"}
 
@@ -75,3 +83,9 @@ def test_video_script_and_submission_and_readme():
     for s in ("python -m app.demo --results data/kaggle_results", "kaggle_batch_run.ipynb", "GPU T4 x2",
               "Data policy", "License", "TBD"):
         assert s in readme
+
+
+def test_fill_with_tl2_layout():
+    text, missing = fill_writeup.fill((DOCS / "writeup.md").read_text(), FAKE_TL2_METRICS, FAKE_RUN)
+    assert missing == [], missing
+    assert "**0.4%**" in text and "99.6%" in text and "95.0%" in text and "9.9" in text and "9.0%" in text

@@ -24,25 +24,25 @@ PLACEHOLDER = re.compile(r"\{\{\s*([A-Za-z0-9_.]+)\s*(?:\|\s*([a-z0-9]+)\s*)?\}\
 
 # Candidate key paths per placeholder. Paths starting with "run." are read from run_info.json.
 ALIASES: dict[str, list[str]] = {
-    "N_DOCS": ["n_docs", "num_docs", "overall.n_docs", "counts.docs"],
-    "N_FIELDS": ["n_fields", "num_fields", "overall.n_fields", "counts.fields"],
-    "COVERAGE": ["coverage", "overall.coverage", "answered_rate"],
-    "ACCURACY_WHEN_READ": ["accuracy_when_read", "selective_accuracy", "precision", "overall.accuracy_when_read",
-                           "overall.selective_accuracy"],
-    "SILENT_ERROR_RATE": ["silent_error_rate", "overall.silent_error_rate"],
-    "SILENT_ERRORS": ["silent_errors", "n_silent_errors", "overall.silent_errors"],
-    "ABSTENTION_RATE": ["abstention_rate", "unclear_rate", "overall.abstention_rate"],
-    "UNREADABLE_CAUGHT": ["unreadable_recall", "abstention_recall", "destroyed_flagged_rate",
-                          "overall.unreadable_recall"],
-    "CLEAN_COVERAGE": ["by_split.clean.coverage", "clean.coverage"],
-    "CLEAN_SILENT_ERROR_RATE": ["by_split.clean.silent_error_rate", "clean.silent_error_rate"],
-    "MILD_COVERAGE": ["by_split.mild.coverage", "mild.coverage"],
-    "MILD_SILENT_ERROR_RATE": ["by_split.mild.silent_error_rate", "mild.silent_error_rate"],
-    "DESTRUCTIVE_COVERAGE": ["by_split.destructive.coverage", "destructive.coverage"],
-    "DESTRUCTIVE_SILENT_ERROR_RATE": ["by_split.destructive.silent_error_rate", "destructive.silent_error_rate"],
-    "BASELINE_SILENT_ERROR_RATE": ["baseline.silent_error_rate", "no_abstention.silent_error_rate",
-                                   "baseline_silent_error_rate"],
-    "SEC_PER_DOC": ["latency_s_mean", "mean_latency_s", "latency.mean_s", "sec_per_doc"],
+    # First entries = TL-2's evaluation.score layout ({"overall": {...}, "by_degradation": {...}, ...}).
+    "N_DOCS": ["overall.n_docs", "n_docs"],
+    "N_FIELDS": ["overall.n_slots", "n_fields", "overall.n_fields"],
+    "COVERAGE": ["overall.coverage", "coverage"],
+    "ACCURACY_WHEN_READ": ["1-overall.silent_error_rate", "accuracy_when_read", "1-silent_error_rate"],
+    "SILENT_ERROR_RATE": ["overall.silent_error_rate", "silent_error_rate"],
+    "SILENT_ERRORS": ["overall.n_silent_errors", "silent_errors_count"],
+    "ABSTENTION_RATE": ["overall.unnecessary_abstention_rate", "abstention_rate"],
+    "UNREADABLE_CAUGHT": ["overall.abstention_recall", "unreadable_recall"],
+    "CLEAN_COVERAGE": ["by_degradation.clean.coverage", "by_split.clean.coverage"],
+    "CLEAN_SILENT_ERROR_RATE": ["by_degradation.clean.silent_error_rate", "by_split.clean.silent_error_rate"],
+    "MILD_COVERAGE": ["by_degradation.mild.coverage", "by_split.mild.coverage"],
+    "MILD_SILENT_ERROR_RATE": ["by_degradation.mild.silent_error_rate", "by_split.mild.silent_error_rate"],
+    "DESTRUCTIVE_COVERAGE": ["by_degradation.destructive.coverage", "by_split.destructive.coverage"],
+    "DESTRUCTIVE_SILENT_ERROR_RATE": ["by_degradation.destructive.silent_error_rate",
+                                      "by_split.destructive.silent_error_rate"],
+    # Not produced by evaluation.score yet: needs an ablation run (e.g. raw Patram output without our rules).
+    "BASELINE_SILENT_ERROR_RATE": ["baseline.silent_error_rate", "no_rules.overall.silent_error_rate"],
+    "SEC_PER_DOC": ["overall.latency_mean_s", "latency_mean_s"],
     "GPU": ["run.gpu"],
     "MODEL_ID": ["run.model_id"],
     "QUANT": ["run.load_in_4bit"],
@@ -83,10 +83,12 @@ def _leaf_matches(d: Any, leaf: str, prefix: str = "") -> list[tuple[str, Any]]:
 
 def lookup(name: str, metrics: dict, run_info: dict) -> Any:
     for path in ALIASES.get(name, []):
+        complement = path.startswith("1-")  # "1-a.b" = 1 minus that metric
+        path = path[2:] if complement else path
         src, p = (run_info, path[4:]) if path.startswith("run.") else (metrics, path)
         v = _get(src, p)
         if v is not _MISSING:
-            return v
+            return 1 - float(v) if complement and isinstance(v, (int, float)) else v
     v = _get(metrics, name.lower())
     if v is not _MISSING and not isinstance(v, (dict, list)):
         return v
