@@ -91,7 +91,17 @@ def _make_gt(clone: Path):
     (d / "ground_truth.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
 
 
-def _install_stubs(monkeypatch, fail_once: set, real_pipeline: bool = False):
+GOOD_RAW = json.dumps({
+    "doc_type": {"value": "electricity_bill", "status": "read", "reason": None},
+    "issuer": {"value": "Fake Power Ltd", "status": "read", "reason": None},
+    "amount": {"value": "Rs. 10.00", "status": "read", "reason": None},
+    "due_date": {"value": "15-01-2027", "status": "read", "reason": None},
+    "action": {"value": "Pay the bill", "status": "read", "reason": None},
+    "penalty": {"value": None, "status": "absent", "reason": None},
+})
+
+
+def _install_stubs(monkeypatch, fail_once: set, real_pipeline: bool = False, raw: str = GOOD_RAW):
     from padhke_sunao import patram_client
     from padhke_sunao.schema import DocResult, ExtractedField, FieldStatus
 
@@ -102,12 +112,15 @@ def _install_stubs(monkeypatch, fail_once: set, real_pipeline: bool = False):
     monkeypatch.setitem(sys.modules, "torch", torch)
 
     class FakeHF:
+        response = GOOD_RAW
+
         def __init__(self, model_id="default", load_in_4bit=True):
             self.load_in_4bit = load_in_4bit
 
         def generate(self, image_path, prompt):
-            return "{}"
+            return FakeHF.response
 
+    FakeHF.response = raw
     monkeypatch.setattr(patram_client, "HFBackend", FakeHF, raising=False)
 
     def run_document(image_path, client, langs=("gu", "hi"), today=None, doc_id=None):
@@ -116,7 +129,8 @@ def _install_stubs(monkeypatch, fail_once: set, real_pipeline: bool = False):
             fail_once.discard(doc_id)
             raise RuntimeError("CUDA out of memory (fake)")
         st = FieldStatus.UNCLEAR if doc_id in ("doc06", "doc07") else FieldStatus.READ
-        r = DocResult(doc_id, {"amount": ExtractedField("amount", "10.00" if st is FieldStatus.READ else None, st)})
+        r = DocResult(doc_id, {"amount": ExtractedField("amount", "10.00" if st is FieldStatus.READ else None, st)},
+                      raw_model_output='{"amount": "10.00"}')
         return types.SimpleNamespace(result=r, summaries={l: f"{l} text {doc_id}" for l in langs})
 
     if real_pipeline:  # TL-1's real run_document + real tts (no reference voice -> returns None)
@@ -215,7 +229,7 @@ def test_notebook_runs_end_to_end_on_stubs(tmp_path, monkeypatch, capsys):
 
 
 @pytest.mark.skipif(subprocess.run(["git", "--version"], capture_output=True).returncode != 0, reason="no git")
-def test_notebook_runs_with_real_tl1_pipeline(tmp_path, monkeypatch):
+def test_notebook_runs_with_real_tl1_pipeline(tmp_path, monkeypatch, capsys):
     """Same dry run, but through TL-1's real run_document/tts (only HFBackend and torch are faked)."""
     import zipfile
 
@@ -224,11 +238,46 @@ def test_notebook_runs_with_real_tl1_pipeline(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(sys, "path", list(sys.path))
     _run_cells({"__name__": "__main__"})
+    out = capsys.readouterr().out
+    assert "SMOKE TEST PASSED" in out and "estimate for 8 remaining docs" in out and "Fake Power Ltd" in out
     z = zipfile.ZipFile(work / "padhke_results.zip")
     rows = [json.loads(l) for l in z.read("results.jsonl").decode().splitlines()]
     assert len(rows) == 8
-    # FakeHF returns "{}" -> the real parser must abstain, never invent values
-    assert all(f["value"] is None for r in rows for f in r["fields"].values() if f["status"] != "absent")
+    assert rows[0]["fields"]["amount"] == {"name": "amount", "value": "10.00", "status": "read", "reason": None}
     summaries = json.loads(z.read("summaries.json"))
     assert set(summaries["doc00"]) == {"gu", "hi"} and summaries["doc00"]["gu"]
-    assert json.loads(z.read("run_info.json"))["today"]
+    info = json.loads(z.read("run_info.json"))
+    assert info["today"] and info["timings_s"]["smoke_doc_s"] >= 0
+
+
+@pytest.mark.skipif(subprocess.run(["git", "--version"], capture_output=True).returncode != 0, reason="no git")
+@pytest.mark.parametrize("raw", ["{}", "", "I cannot see any document."])
+def test_notebook_smoke_test_stops_on_broken_model_output(tmp_path, monkeypatch, capsys, raw):
+    work = _setup_clone(tmp_path)
+    _install_stubs(monkeypatch, set(), real_pipeline=True, raw=raw)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sys, "path", list(sys.path))
+    with pytest.raises(RuntimeError, match="SMOKE TEST FAILED"):
+        _run_cells({"__name__": "__main__"})
+    out = capsys.readouterr().out
+    assert "SMOKE TEST FAILED" in out and "LOAD_IN_4BIT = False" in out and "patram_client.py" in out
+    assert "doc00" in out  # the smoke doc = first clean electricity bill
+    assert not (work / "padhke_results" / "results.jsonl").exists()  # no batch run happened
+
+
+def test_smoke_check_and_pick():
+    from app import batch
+    from padhke_sunao.schema import DocResult, ExtractedField, FieldStatus, GroundTruth
+
+    gts = [GroundTruth("a", {"doc_type": "electricity_bill"}, ["amount"], "blur:6"),
+           GroundTruth("b", {"doc_type": "bank_letter"}),
+           GroundTruth("c", {"doc_type": "electricity_bill"})]
+    assert batch.pick_smoke_doc(gts).doc_id == "c"
+    assert batch.pick_smoke_doc(gts[:2]).doc_id == "b"
+    ok = DocResult("c", {"amount": ExtractedField("amount", "1.00", FieldStatus.READ)}, raw_model_output='{"a":1}')
+    assert batch.smoke_check(ok) == []
+    bad = batch.abstain_result("c", "unparseable model output")
+    bad.raw_model_output = "{}"
+    probs = batch.smoke_check(bad)
+    assert any("unparseable" in p for p in probs) and any("every field" in p for p in probs)
+    assert batch.smoke_check(DocResult("c", raw_model_output=None))
