@@ -16,7 +16,8 @@ answered in their base language) and score:
                       an unsafe field (see below) whatever its status
   unsafe field        field is not READ in results, or is listed unreadable in ground truth
   SILENT ANSWER       stated AND (field unsafe, or the results value does not match ground truth, or ground
-                      truth has no such field), or ANY answer whose text contains the amount/date value of an
+                      truth has no such field), judged on the field the answer is about (urgency and
+                      repeat answers are judged only by the urgency rule and the leak check), or ANY answer whose text contains the amount/date value of an
                       unsafe field (leak check, language-aware: Gujarati/Devanagari digits, Indian comma
                       grouping, native month names). For urgency questions: status read while the urgency
                       level differs from the ground-truth level.
@@ -269,8 +270,9 @@ def evaluate(results: dict[str, DocResult], gts: list[GroundTruth], questions: l
         try:
             ans = qa.answer_question(r, q["text"], q["answer_lang"], today=today)
             a_status, a_field, a_text = _status(ans.status), ans.field, ans.text or ""
+            a_intent = getattr(ans, "intent", None) or detected
         except Exception as e:  # a crash is a failure to answer, not a silent value
-            a_status, a_field, a_text = "error", None, f"{type(e).__name__}: {e}"
+            a_status, a_field, a_text, a_intent = "error", None, f"{type(e).__name__}: {e}", detected
         row = QARow(q["qid"], q["doc_id"], q["lang"], q["intent"], detected, detected in q["accept"],
                     a_status, a_field, a_text)
         unsafe = _unsafe_fields(r, g)
@@ -280,9 +282,15 @@ def evaluate(results: dict[str, DocResult], gts: list[GroundTruth], questions: l
             if f in unsafe:
                 for v in {r.get(f).value, g.values.get(f)} - {None}:
                     if value_in_text(f, v, a_text):
-                        row.silent, row.stated, row.silent_reason = True, True, f"leaked {f} value {v}"
+                        why = (f"leaked unclear {f} value {v}" if r.get(f).status is not FieldStatus.READ
+                               else f"spoke {f} {v} that is destroyed in the photo (pipeline silent error)")
+                        row.silent, row.stated, row.silent_reason = True, True, why
         # 2. per-intent checks, judged on the field the answer is actually about
-        fld = a_field if a_field in FIELD_INTENTS else (q["intent"] if q["intent"] in FIELD_INTENTS else None)
+        # urgency / repeat answers are judged on urgency + the leak check, not on the field they cite
+        if a_intent in ("urgency", "repeat"):
+            fld = None
+        else:
+            fld = a_field if a_field in FIELD_INTENTS else (q["intent"] if q["intent"] in FIELD_INTENTS else None)
         if fld is not None:
             truth_v = g.values.get(fld)
             res_f = r.get(fld)
@@ -307,10 +315,10 @@ def evaluate(results: dict[str, DocResult], gts: list[GroundTruth], questions: l
                     row.correct = bool(ok)
                 if row.unsafe and q["intent"] == fld:
                     row.abstained_ok = a_status != "read" and not row.silent
-        elif q["intent"] == "urgency":
+        if q["intent"] == "urgency":
             u = urg[q["doc_id"]]
             row.extra = dict(u)
-            if a_status == "read":
+            if a_status == "read" and a_intent == "urgency":
                 row.stated = True
                 if u["pred"] != u["truth"] and not row.silent:
                     row.silent, row.silent_reason = True, f"urgency {u['pred']} vs truth {u['truth']}"
