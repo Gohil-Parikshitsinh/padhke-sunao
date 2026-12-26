@@ -32,6 +32,9 @@ from typing import Any, Optional
 log = logging.getLogger(__name__)
 
 SOOKTAM_MODEL_ID = "bharatgenai/sooktam2"
+# Pinned commit: trust_remote_code runs the repo's Python, so never load whatever is at HEAD. Same revision as
+# refvoice.SOOKTAM_HI_REF (head on 2026-12-26: hf_auto.py, weights and src/f5_tts all present).
+SOOKTAM_REVISION = "6e5dd62f1672bea7911bdedda01c8aa6ac85b6cc"
 SOOKTAM_TOKENIZER = "cls"
 SOOKTAM_LANGUAGE = {"hi": "hindi", "gu": "gujarati", "en": "english"}
 
@@ -64,7 +67,8 @@ def _load_model():
         try:
             from transformers import AutoModel  # lazy: heavy deps only when speaking
 
-            _model = AutoModel.from_pretrained(SOOKTAM_MODEL_ID, trust_remote_code=True, device_map="auto")
+            _model = AutoModel.from_pretrained(SOOKTAM_MODEL_ID, trust_remote_code=True, device_map="auto",
+                                               revision=SOOKTAM_REVISION)
             log.info("loaded %s", SOOKTAM_MODEL_ID)
             return _model
         except Exception as e:
