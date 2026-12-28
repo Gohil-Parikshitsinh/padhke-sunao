@@ -14,15 +14,15 @@ from pathlib import Path
 
 os.environ.setdefault("GRADIO_SERVER_NAME", "0.0.0.0")
 
-import gradio as gr
-
 try:
-    import spaces  # Hugging Face ZeroGPU
+    import spaces  # Hugging Face ZeroGPU: import before anything touches torch/CUDA
 except ImportError:  # local run: the decorator becomes a no-op
     class spaces:  # noqa: N801
         @staticmethod
         def GPU(*a, **k):
             return (lambda f: f) if not (a and callable(a[0])) else a[0]
+
+import gradio as gr
 
 from app import docview, mcp_tools, screens
 from app.cache import DemoDoc, load_cache
@@ -31,12 +31,18 @@ from padhke_sunao.patram_client import MockBackend, PatramClient
 from padhke_sunao.pipeline import run_document
 
 # --- model: loaded once at module level, on "cuda" (ZeroGPU emulates CUDA outside @spaces.GPU) ---
+CLIENT, LOAD_ERROR = None, None
 if os.environ.get("PADHKE_NO_MODEL"):
     CLIENT = PatramClient(MockBackend(default='{"doc_type":{"value":"electricity_bill","status":"read"}}'))
 else:
-    from padhke_sunao.patram_client import HFBackend
+    try:
+        from padhke_sunao.patram_client import HFBackend
 
-    CLIENT = PatramClient(HFBackend(load_in_4bit=False, dtype="bfloat16", device_map=None))
+        CLIENT = PatramClient(HFBackend(load_in_4bit=False, dtype="bfloat16", device_map=None))
+        print("[space] Patram 1.5 loaded", file=sys.stderr)
+    except Exception as e:  # noqa: BLE001 - keep the app up; the evaluation tab still works
+        LOAD_ERROR = f"{type(e).__name__}: {e}"
+        print(f"[space] Patram 1.5 failed to load: {LOAD_ERROR}", file=sys.stderr)
 
 
 @spaces.GPU(duration=120)
@@ -46,6 +52,8 @@ def read_on_gpu(image_path: str):
 
 
 def live_runner(image_path: str) -> DemoDoc:
+    if CLIENT is None:
+        raise RuntimeError(f"model not loaded ({LOAD_ERROR})")
     po = read_on_gpu(image_path)
     return DemoDoc("live", po.result, dict(po.summaries), {}, image_path)
 
@@ -76,6 +84,9 @@ with gr.Blocks(title="Padhke Sunao: reads it, never guesses") as demo:
         def on_read(path, lang_code):
             if not path:
                 return "<b>Please add a photo first.</b>", ""
+            if CLIENT is None:
+                return ("<b>The live model is not available on this Space right now. "
+                        "The '40 test papers' tab shows real Patram 1.5 results.</b>"), ""
             try:
                 v = docview.build(live_runner(path), lang_code, datetime.date.today())
             except Exception as e:  # noqa: BLE001 - show a clear message instead of a stack trace
