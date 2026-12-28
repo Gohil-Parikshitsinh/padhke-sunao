@@ -71,7 +71,7 @@ class HFBackend:
     """Runs Patram 1.5 with transformers. Model + processor load once, in __init__."""
 
     def __init__(self, model_id: str = PATRAM_MODEL_ID, load_in_4bit: bool = True, max_new_tokens: int = 512,
-                 dtype: str | None = None, revision: str | None = PATRAM_REVISION):
+                 dtype: str | None = None, revision: str | None = PATRAM_REVISION, device_map: str | None = "auto"):
         import torch  # lazy: heavy deps only on the GPU path
         from transformers import AutoModelForImageTextToText, AutoProcessor
 
@@ -80,7 +80,9 @@ class HFBackend:
         self.max_new_tokens = max_new_tokens
         compute_dtype = getattr(torch, dtype) if dtype else _pick_compute_dtype(torch)
         self.processor = AutoProcessor.from_pretrained(model_id, trust_remote_code=True, revision=revision)
-        kwargs = dict(trust_remote_code=True, device_map="auto", revision=revision, torch_dtype=compute_dtype)
+        kwargs = dict(trust_remote_code=True, revision=revision, torch_dtype=compute_dtype)
+        if device_map:  # None: load on CPU, then move to "cuda" below (Hugging Face ZeroGPU needs a module-level .to("cuda"))
+            kwargs["device_map"] = device_map
         if load_in_4bit:
             from transformers import BitsAndBytesConfig
 
@@ -89,6 +91,8 @@ class HFBackend:
                 bnb_4bit_compute_dtype=compute_dtype, llm_int8_skip_modules=BNB_SKIP_MODULES,
             )
         self.model = AutoModelForImageTextToText.from_pretrained(model_id, **kwargs)
+        if not device_map and not load_in_4bit:
+            self.model.to("cuda")
         self.model.eval()
         self.compute_dtype = compute_dtype
         self._strategy: str | None = None  # which input-building path worked ("chat" or "text+images")
