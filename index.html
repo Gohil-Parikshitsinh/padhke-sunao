@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padhke Sunao: reads it, never guesses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Gujarati:wght@600&display=swap">
+<style>
+:root{--bg:#F4F6FA;--ink:#0E1A3D;--muted:#4B5675;--blue:#1D4ED8;--line:#DDE3EE}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:56px 24px 72px}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin:0 0 16px}
+h1{font-size:clamp(40px,7vw,72px);line-height:1.05;letter-spacing:-2px;margin:0}
+h1 span{color:var(--blue)}
+.lead{font-size:20px;color:var(--muted);max-width:720px;margin:20px 0 8px}
+.gu{font-family:'Noto Sans Gujarati',Inter,sans-serif;color:var(--blue);font-size:22px;margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:32px 0}
+a.card{display:block;background:#fff;border:2px solid var(--line);border-radius:20px;padding:24px;text-decoration:none;color:var(--ink);transition:border-color .15s}
+a.card:hover,a.card:focus{border-color:var(--blue)}
+.card .k{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted)}
+.card .t{font-size:22px;font-weight:700;margin:6px 0 4px}
+.card .d{font-size:15px;color:var(--muted)}
+.panel{background:linear-gradient(135deg,#0F1F5C,#1B3A9A);color:#F4F6FA;border-radius:24px;padding:32px;margin-top:40px}
+.panel h2{margin:0 0 12px;font-size:26px;letter-spacing:-.5px}
+.panel p{margin:6px 0;color:#C9D6F5;font-size:16px}
+.panel a{color:#fff}
+code{font-family:'JetBrains Mono',monospace;font-size:14px;background:rgba(255,255,255,.12);padding:2px 6px;border-radius:6px}
+.note{font-size:14px;color:var(--muted);margin-top:32px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<p class="eyebrow">Patram Innovision Hackathon by BharatGen · Track 3 · Zero silent errors</p>
+<h1>Padhke Sunao<br><span>never guesses.</span></h1>
+<p class="lead">A person who can’t read takes a photo of an official paper and hears what it says in Gujarati or Hindi. Patram 1.5 reads it; anything it isn’t sure of is marked <b>unclear</b> and the app says so, instead of guessing.</p>
+<p class="gu">પઢકે સુનાઓ · पढ़के सुनाओ</p>
+
+<p class="eyebrow">Open the demo</p>
+<div class="grid">
+<a class="card" href="demo-gu.html"><div class="k">01 / ગુજરાતી</div><div class="t">Gujarati demo</div><div class="d">Result and show-to-someone screens for 10 test papers.</div></a>
+<a class="card" href="demo-hi.html"><div class="k">02 / हिन्दी</div><div class="t">Hindi demo</div><div class="d">The same papers with Hindi summaries.</div></a>
+<a class="card" href="demo-en.html"><div class="k">03 / English</div><div class="t">English demo</div><div class="d">For reviewers: the same papers in English.</div></a>
+</div>
+
+<div class="panel">
+<h2>Run it yourself</h2>
+<p>Code, data generator, evaluation and raw results: <a href="https://github.com/Gohil-Parikshitsinh/padhke-sunao">github.com/Gohil-Parikshitsinh/padhke-sunao</a></p>
+<p>Interactive app with chat and questions: <code>pip install -r requirements.txt</code> then <code>python -m app.demo</code></p>
+<p>Agent access (MCP): <code>python -m app.demo --mcp</code></p>
+<p>Reproduce the results: <code>notebooks/kaggle_batch_run.ipynb</code> on a free Kaggle T4, Run all.</p>
+</div>
+<p class="note">All documents are synthetic, with fictional organisations and no real personal data. This page replays saved results from one Kaggle run of Patram 1.5; no model runs in your browser.</p>
+</main>
+</body>
+</html>
