@@ -100,5 +100,18 @@ with gr.Blocks(title="Padhke Sunao: reads it, never guesses") as demo:
     with gr.Tab("🧪 40 test papers (evaluation run)"):
         build_ui(CACHE, None, TODAY).render()
 
+# The phone screens are designed for a light page: in dark mode Gradio's theme recolours their text and it
+# becomes unreadable, so always show the app in light mode.
+FORCE_LIGHT_HEAD = """<script>
+(function () {
+  var url = new URL(window.location.href);
+  if (url.searchParams.get('__theme') !== 'light') {
+    url.searchParams.set('__theme', 'light');
+    window.location.replace(url.href);
+  }
+})();
+</script>"""
+
 demo.queue(default_concurrency_limit=2)
-demo.launch(css=APP_CSS, mcp_server=True, max_file_size=MAX_UPLOAD, allowed_paths=media_dirs(CACHE))
+demo.launch(css=APP_CSS, head=FORCE_LIGHT_HEAD, mcp_server=True, max_file_size=MAX_UPLOAD,
+            allowed_paths=media_dirs(CACHE))
