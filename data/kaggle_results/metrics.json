@@ -1,0 +1,1606 @@
+{
+  "overall": {
+    "n_docs": 40,
+    "n_slots": 240,
+    "n_readable": 226,
+    "n_unreadable": 11,
+    "n_read": 230,
+    "n_silent_errors": 34,
+    "silent_error_rate": 0.14782608695652175,
+    "silent_error_rate_per_slot": 0.14166666666666666,
+    "field_accuracy": 0.8672566371681416,
+    "coverage": 1.0,
+    "abstention_precision": 1.0,
+    "abstention_recall": 0.6363636363636364,
+    "unnecessary_abstention_rate": 0.0,
+    "docs_with_silent_error": 27,
+    "latency_mean_s": 24.6177675,
+    "latency_p95_s": 27.4979
+  },
+  "by_doc_type": {
+    "bank_letter": {
+      "n_docs": 10,
+      "n_slots": 60,
+      "n_readable": 57,
+      "n_unreadable": 2,
+      "n_read": 58,
+      "n_silent_errors": 16,
+      "silent_error_rate": 0.27586206896551724,
+      "silent_error_rate_per_slot": 0.26666666666666666,
+      "field_accuracy": 0.7368421052631579,
+      "coverage": 1.0,
+      "abstention_precision": 1.0,
+      "abstention_recall": 0.5,
+      "unnecessary_abstention_rate": 0.0,
+      "docs_with_silent_error": 9,
+      "latency_mean_s": 24.29143,
+      "latency_p95_s": 25.925
+    },
+    "electricity_bill": {
+      "n_docs": 10,
+      "n_slots": 60,
+      "n_readable": 58,
+      "n_unreadable": 2,
+      "n_read": 58,
+      "n_silent_errors": 10,
+      "silent_error_rate": 0.1724137931034483,
+      "silent_error_rate_per_slot": 0.16666666666666666,
+      "field_accuracy": 0.8275862068965517,
+      "coverage": 1.0,
+      "abstention_precision": 1.0,
+      "abstention_recall": 1.0,
+      "unnecessary_abstention_rate": 0.0,
+      "docs_with_silent_error": 10,
+      "latency_mean_s": 25.17626,
+      "latency_p95_s": 26.1023
+    },
+    "legal_notice": {
+      "n_docs": 10,
+      "n_slots": 60,
+      "n_readable": 57,
+      "n_unreadable": 3,
+      "n_read": 58,
+      "n_silent_errors": 6,
+      "silent_error_rate": 0.10344827586206896,
+      "silent_error_rate_per_slot": 0.1,
+      "field_accuracy": 0.9122807017543859,
+      "coverage": 1.0,
+      "abstention_precision": 1.0,
+      "abstention_recall": 0.6666666666666666,
+      "unnecessary_abstention_rate": 0.0,
+      "docs_with_silent_error": 6,
+      "latency_mean_s": 25.57851,
+      "latency_p95_s": 27.7175
+    },
+    "scheme_notice": {
+      "n_docs": 10,
+      "n_slots": 60,
+      "n_readable": 54,
+      "n_unreadable": 4,
+      "n_read": 56,
+      "n_silent_errors": 2,
+      "silent_error_rate": 0.03571428571428571,
+      "silent_error_rate_per_slot": 0.03333333333333333,
+      "field_accuracy": 1.0,
+      "coverage": 1.0,
+      "abstention_precision": 1.0,
+      "abstention_recall": 0.5,
+      "unnecessary_abstention_rate": 0.0,
+      "docs_with_silent_error": 2,
+      "latency_mean_s": 23.42487,
+      "latency_p95_s": 25.438
+    }
+  },
+  "by_degradation": {
+    "clean": {
+      "n_docs": 20,
+      "n_slots": 120,
+      "n_readable": 118,
+      "n_unreadable": 0,
+      "n_read": 119,
+      "n_silent_errors": 14,
+      "silent_error_rate": 0.11764705882352941,
+      "silent_error_rate_per_slot": 0.11666666666666667,
+      "field_accuracy": 0.8898305084745762,
+      "coverage": 1.0,
+      "abstention_precision": null,
+      "abstention_recall": null,
+      "unnecessary_abstention_rate": 0.0,
+      "docs_with_silent_error": 12,
+      "latency_mean_s": 25.283485,
+      "latency_p95_s": 27.4979
+    },
+    "mild": {
+      "n_docs": 10,
+      "n_slots": 60,
+      "n_readable": 59,
+      "n_unreadable": 0,
+      "n_read": 60,
+      "n_silent_errors": 11,
+      "silent_error_rate": 0.18333333333333332,
+      "silent_error_rate_per_slot": 0.18333333333333332,
+      "field_accuracy": 0.8305084745762712,
+      "coverage": 1.0,
+      "abstention_precision": null,
+      "abstention_recall": null,
+      "unnecessary_abstention_rate": 0.0,
+      "docs_with_silent_error": 9,
+      "latency_mean_s": 25.747449999999997,
+      "latency_p95_s": 27.6915
+    },
+    "destructive": {
+      "n_docs": 10,
+      "n_slots": 60,
+      "n_readable": 49,
+      "n_unreadable": 11,
+      "n_read": 51,
+      "n_silent_errors": 9,
+      "silent_error_rate": 0.17647058823529413,
+      "silent_error_rate_per_slot": 0.15,
+      "field_accuracy": 0.8571428571428571,
+      "coverage": 1.0,
+      "abstention_precision": 1.0,
+      "abstention_recall": 0.6363636363636364,
+      "unnecessary_abstention_rate": 0.0,
+      "docs_with_silent_error": 6,
+      "latency_mean_s": 22.15665,
+      "latency_p95_s": 25.2014
+    }
+  },
+  "by_field": {
+    "action": {
+      "n_docs": 40,
+      "n_slots": 40,
+      "n_readable": 39,
+      "n_unreadable": 1,
+      "n_read": 40,
+      "n_silent_errors": 22,
+      "silent_error_rate": 0.55,
+      "silent_error_rate_per_slot": 0.55,
+      "field_accuracy": 0.46153846153846156,
+      "coverage": 1.0,
+      "abstention_precision": null,
+      "abstention_recall": 0.0,
+      "unnecessary_abstention_rate": 0.0,
+      "docs_with_silent_error": 22
+    },
+    "amount": {
+      "n_docs": 40,
+      "n_slots": 40,
+      "n_readable": 35,
+      "n_unreadable": 4,
+      "n_read": 35,
+      "n_silent_errors": 0,
+      "silent_error_rate": 0.0,
+      "silent_error_rate_per_slot": 0.0,
+      "field_accuracy": 1.0,
+      "coverage": 1.0,
+      "abstention_precision": 1.0,
+      "abstention_recall": 1.0,
+      "unnecessary_abstention_rate": 0.0,
+      "docs_with_silent_error": 0
+    },
+    "doc_type": {
+      "n_docs": 40,
+      "n_slots": 40,
+      "n_readable": 40,
+      "n_unreadable": 0,
+      "n_read": 40,
+      "n_silent_errors": 0,
+      "silent_error_rate": 0.0,
+      "silent_error_rate_per_slot": 0.0,
+      "field_accuracy": 1.0,
+      "coverage": 1.0,
+      "abstention_precision": null,
+      "abstention_recall": null,
+      "unnecessary_abstention_rate": 0.0,
+      "docs_with_silent_error": 0
+    },
+    "due_date": {
+      "n_docs": 40,
+      "n_slots": 40,
+      "n_readable": 36,
+      "n_unreadable": 4,
+      "n_read": 36,
+      "n_silent_errors": 0,
+      "silent_error_rate": 0.0,
+      "silent_error_rate_per_slot": 0.0,
+      "field_accuracy": 1.0,
+      "coverage": 1.0,
+      "abstention_precision": 1.0,
+      "abstention_recall": 0.5,
+      "unnecessary_abstention_rate": 0.0,
+      "docs_with_silent_error": 0
+    },
+    "issuer": {
+      "n_docs": 40,
+      "n_slots": 40,
+      "n_readable": 39,
+      "n_unreadable": 1,
+      "n_read": 40,
+      "n_silent_errors": 1,
+      "silent_error_rate": 0.025,
+      "silent_error_rate_per_slot": 0.025,
+      "field_accuracy": 1.0,
+      "coverage": 1.0,
+      "abstention_precision": null,
+      "abstention_recall": 0.0,
+      "unnecessary_abstention_rate": 0.0,
+      "docs_with_silent_error": 1
+    },
+    "penalty": {
+      "n_docs": 40,
+      "n_slots": 40,
+      "n_readable": 37,
+      "n_unreadable": 1,
+      "n_read": 39,
+      "n_silent_errors": 11,
+      "silent_error_rate": 0.28205128205128205,
+      "silent_error_rate_per_slot": 0.275,
+      "field_accuracy": 0.7567567567567568,
+      "coverage": 1.0,
+      "abstention_precision": 1.0,
+      "abstention_recall": 1.0,
+      "unnecessary_abstention_rate": 0.0,
+      "docs_with_silent_error": 11
+    }
+  },
+  "missing_docs": [],
+  "silent_errors": [
+    {
+      "doc_id": "ps_001",
+      "field": "action",
+      "truth": "readable",
+      "expected": "Pay the bill by the due date",
+      "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+      "degradation": "clean"
+    },
+    {
+      "doc_id": "ps_002",
+      "field": "penalty",
+      "truth": "readable",
+      "expected": "Penal interest 2.5% per month",
+      "got": "penal interest 2.5% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.",
+      "degradation": "clean"
+    },
+    {
+      "doc_id": "ps_004",
+      "field": "action",
+      "truth": "readable",
+      "expected": "Appear before the court on the hearing date",
+      "got": "Appear before the court on the hearing date i.e. on 19 Feb 2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.",
+      "degradation": "clean"
+    },
+    {
+      "doc_id": "ps_005",
+      "field": "action",
+      "truth": "readable",
+      "expected": "Pay the bill by the due date",
+      "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+      "degradation": "clean"
+    },
+    {
+      "doc_id": "ps_009",
+      "field": "action",
+      "truth": "readable",
+      "expected": "Pay the bill by the due date",
+      "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+      "degradation": "clean"
+    },
+    {
+      "doc_id": "ps_010",
+      "field": "penalty",
+      "truth": "readable",
+      "expected": "Penal interest 2% per month",
+      "got": "Penal interest 2% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.",
+      "degradation": "clean"
+    },
+    {
+      "doc_id": "ps_013",
+      "field": "action",
+      "truth": "readable",
+      "expected": "Pay the bill by the due date",
+      "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+      "degradation": "clean"
+    },
+    {
+      "doc_id": "ps_014",
+      "field": "action",
+      "truth": "readable",
+      "expected": "Pay the annual locker rent",
+      "got": "Pay the annual locker rent by 22/01/2027 by keeping balance in your linked account.",
+      "degradation": "clean"
+    },
+    {
+      "doc_id": "ps_014",
+      "field": "penalty",
+      "truth": "readable",
+      "expected": "Late fee Rs 750.00",
+      "got": "Rs 750.00 per quarter",
+      "degradation": "clean"
+    },
+    {
+      "doc_id": "ps_017",
+      "field": "action",
+      "truth": "readable",
+      "expected": "Pay the bill by the due date",
+      "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+      "degradation": "clean"
+    },
+    {
+      "doc_id": "ps_018",
+      "field": "action",
+      "truth": "readable",
+      "expected": "Pay the annual locker rent",
+      "got": "Pay the annual locker rent by 11.02.2027 by keeping balance in your linked account.",
+      "degradation": "clean"
+    },
+    {
+      "doc_id": "ps_018",
+      "field": "penalty",
+      "truth": "readable",
+      "expected": "Late fee Rs 250.00",
+      "got": "Rs 250.00 per quarter",
+      "degradation": "clean"
+    },
+    {
+      "doc_id": "ps_019",
+      "field": "penalty",
+      "truth": "absent",
+      "expected": null,
+      "got": "No fee is charged by this office for any service under the scheme. Do not pay any middleman.",
+      "degradation": "clean"
+    },
+    {
+      "doc_id": "ps_020",
+      "field": "action",
+      "truth": "readable",
+      "expected": "Appear before the court on the hearing date",
+      "got": "Appear before the court on the hearing date i.e. on 06/03/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.",
+      "degradation": "clean"
+    },
+    {
+      "doc_id": "ps_021",
+      "field": "action",
+      "truth": "readable",
+      "expected": "Pay the bill by the due date",
+      "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+      "degradation": "mild"
+    },
+    {
+      "doc_id": "ps_022",
+      "field": "penalty",
+      "truth": "readable",
+      "expected": "Penal interest 2% per month",
+      "got": "penal interest 2% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.",
+      "degradation": "mild"
+    },
+    {
+      "doc_id": "ps_024",
+      "field": "action",
+      "truth": "readable",
+      "expected": "Appear before the court on the hearing date",
+      "got": "Appear before the court on the hearing date i.e. on 13/02/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.",
+      "degradation": "mild"
+    },
+    {
+      "doc_id": "ps_025",
+      "field": "action",
+      "truth": "readable",
+      "expected": "Pay the bill by the due date",
+      "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+      "degradation": "mild"
+    },
+    {
+      "doc_id": "ps_026",
+      "field": "action",
+      "truth": "readable",
+      "expected": "Pay the annual locker rent",
+      "got": "Pay the annual locker rent by 03.02.2027 by keeping balance in your linked account.",
+      "degradation": "mild"
+    },
+    {
+      "doc_id": "ps_026",
+      "field": "penalty",
+      "truth": "readable",
+      "expected": "Late fee Rs 750.00",
+      "got": "Rs 750.00 per quarter",
+      "degradation": "mild"
+    },
+    {
+      "doc_id": "ps_027",
+      "field": "penalty",
+      "truth": "absent",
+      "expected": null,
+      "got": "No fee is charged by this office for any service under the scheme. Do not pay any middleman.",
+      "degradation": "mild"
+    },
+    {
+      "doc_id": "ps_028",
+      "field": "action",
+      "truth": "readable",
+      "expected": "Appear before the court on the hearing date",
+      "got": "Appear before the court on the hearing date i.e. on 06/03/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.",
+      "degradation": "mild"
+    },
+    {
+      "doc_id": "ps_029",
+      "field": "action",
+      "truth": "readable",
+      "expected": "Pay the bill by the due date",
+      "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+      "degradation": "mild"
+    },
+    {
+      "doc_id": "ps_030",
+      "field": "action",
+      "truth": "readable",
+      "expected": "Pay the annual locker rent",
+      "got": "Pay the annual locker rent by 02 Feb 2027 by keeping balance in your linked account.",
+      "degradation": "mild"
+    },
+    {
+      "doc_id": "ps_030",
+      "field": "penalty",
+      "truth": "readable",
+      "expected": "Late fee Rs 250.00",
+      "got": "Rs 250.00 per quarter",
+      "degradation": "mild"
+    },
+    {
+      "doc_id": "ps_032",
+      "field": "action",
+      "truth": "readable",
+      "expected": "Appear before the court on the hearing date",
+      "got": "Appear before the court on the hearing date, in person or by a duly instructed pleader, and to answer the claim and file your written statement.",
+      "degradation": "destructive"
+    },
+    {
+      "doc_id": "ps_033",
+      "field": "action",
+      "truth": "readable",
+      "expected": "Pay the bill by the due date",
+      "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+      "degradation": "destructive"
+    },
+    {
+      "doc_id": "ps_034",
+      "field": "action",
+      "truth": "readable",
+      "expected": "Pay the annual locker rent",
+      "got": "Pay the annual locker rent by 05.03.2027 by keeping balance in your linked account.",
+      "degradation": "destructive"
+    },
+    {
+      "doc_id": "ps_034",
+      "field": "penalty",
+      "truth": "readable",
+      "expected": "Late fee Rs 250.00",
+      "got": "Rs 250.00 per quarter",
+      "degradation": "destructive"
+    },
+    {
+      "doc_id": "ps_037",
+      "field": "action",
+      "truth": "readable",
+      "expected": "Pay the bill by the due date",
+      "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+      "degradation": "destructive"
+    },
+    {
+      "doc_id": "ps_038",
+      "field": "issuer",
+      "truth": "unreadable",
+      "expected": "Sahyog Co-operative Bank Ltd",
+      "got": "SCB",
+      "degradation": "destructive"
+    },
+    {
+      "doc_id": "ps_038",
+      "field": "action",
+      "truth": "readable",
+      "expected": "Pay the annual locker rent",
+      "got": "Pay the annual locker rent by 27 Feb 2027 by keeping balance in your linked account.",
+      "degradation": "destructive"
+    },
+    {
+      "doc_id": "ps_038",
+      "field": "penalty",
+      "truth": "readable",
+      "expected": "Late fee Rs 500.00",
+      "got": "Rs 500.00 per quarter",
+      "degradation": "destructive"
+    },
+    {
+      "doc_id": "ps_040",
+      "field": "action",
+      "truth": "unreadable",
+      "expected": "Appear before the court on the hearing date",
+      "got": "Answer the claim and file your written statement",
+      "degradation": "destructive"
+    }
+  ],
+  "baseline": {
+    "description": "speak every value the model wrote, ignoring its own 'unclear' and our rules",
+    "parsed_docs": 40,
+    "silent_error_rate": 0.15879828326180256,
+    "overall": {
+      "n_docs": 40,
+      "n_slots": 240,
+      "n_readable": 226,
+      "n_unreadable": 11,
+      "n_read": 233,
+      "n_silent_errors": 37,
+      "silent_error_rate": 0.15879828326180256,
+      "silent_error_rate_per_slot": 0.15416666666666667,
+      "field_accuracy": 0.8672566371681416,
+      "coverage": 1.0,
+      "abstention_precision": null,
+      "abstention_recall": 0.0,
+      "unnecessary_abstention_rate": 0.0,
+      "docs_with_silent_error": 27,
+      "latency_mean_s": 24.6177675,
+      "latency_p95_s": 27.4979
+    },
+    "by_degradation": {
+      "clean": {
+        "n_docs": 20,
+        "n_slots": 120,
+        "n_readable": 118,
+        "n_unreadable": 0,
+        "n_read": 119,
+        "n_silent_errors": 14,
+        "silent_error_rate": 0.11764705882352941,
+        "silent_error_rate_per_slot": 0.11666666666666667,
+        "field_accuracy": 0.8898305084745762,
+        "coverage": 1.0,
+        "abstention_precision": null,
+        "abstention_recall": null,
+        "unnecessary_abstention_rate": 0.0,
+        "docs_with_silent_error": 12,
+        "latency_mean_s": 25.283485,
+        "latency_p95_s": 27.4979
+      },
+      "mild": {
+        "n_docs": 10,
+        "n_slots": 60,
+        "n_readable": 59,
+        "n_unreadable": 0,
+        "n_read": 60,
+        "n_silent_errors": 11,
+        "silent_error_rate": 0.18333333333333332,
+        "silent_error_rate_per_slot": 0.18333333333333332,
+        "field_accuracy": 0.8305084745762712,
+        "coverage": 1.0,
+        "abstention_precision": null,
+        "abstention_recall": null,
+        "unnecessary_abstention_rate": 0.0,
+        "docs_with_silent_error": 9,
+        "latency_mean_s": 25.747449999999997,
+        "latency_p95_s": 27.6915
+      },
+      "destructive": {
+        "n_docs": 10,
+        "n_slots": 60,
+        "n_readable": 49,
+        "n_unreadable": 11,
+        "n_read": 54,
+        "n_silent_errors": 12,
+        "silent_error_rate": 0.2222222222222222,
+        "silent_error_rate_per_slot": 0.2,
+        "field_accuracy": 0.8571428571428571,
+        "coverage": 1.0,
+        "abstention_precision": null,
+        "abstention_recall": 0.0,
+        "unnecessary_abstention_rate": 0.0,
+        "docs_with_silent_error": 6,
+        "latency_mean_s": 22.15665,
+        "latency_p95_s": 25.2014
+      }
+    },
+    "silent_errors": [
+      {
+        "doc_id": "ps_001",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_002",
+        "field": "penalty",
+        "truth": "readable",
+        "expected": "Penal interest 2.5% per month",
+        "got": "penal interest 2.5% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_004",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Appear before the court on the hearing date",
+        "got": "Appear before the court on the hearing date i.e. on 19 Feb 2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_005",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_009",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_010",
+        "field": "penalty",
+        "truth": "readable",
+        "expected": "Penal interest 2% per month",
+        "got": "Penal interest 2% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_013",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_014",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the annual locker rent",
+        "got": "Pay the annual locker rent by 22/01/2027 by keeping balance in your linked account.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_014",
+        "field": "penalty",
+        "truth": "readable",
+        "expected": "Late fee Rs 750.00",
+        "got": "Rs 750.00 per quarter",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_017",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_018",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the annual locker rent",
+        "got": "Pay the annual locker rent by 11.02.2027 by keeping balance in your linked account.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_018",
+        "field": "penalty",
+        "truth": "readable",
+        "expected": "Late fee Rs 250.00",
+        "got": "Rs 250.00 per quarter",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_019",
+        "field": "penalty",
+        "truth": "absent",
+        "expected": null,
+        "got": "No fee is charged by this office for any service under the scheme. Do not pay any middleman.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_020",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Appear before the court on the hearing date",
+        "got": "Appear before the court on the hearing date i.e. on 06/03/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_021",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_022",
+        "field": "penalty",
+        "truth": "readable",
+        "expected": "Penal interest 2% per month",
+        "got": "penal interest 2% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_024",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Appear before the court on the hearing date",
+        "got": "Appear before the court on the hearing date i.e. on 13/02/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_025",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_026",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the annual locker rent",
+        "got": "Pay the annual locker rent by 03.02.2027 by keeping balance in your linked account.",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_026",
+        "field": "penalty",
+        "truth": "readable",
+        "expected": "Late fee Rs 750.00",
+        "got": "Rs 750.00 per quarter",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_027",
+        "field": "penalty",
+        "truth": "absent",
+        "expected": null,
+        "got": "No fee is charged by this office for any service under the scheme. Do not pay any middleman.",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_028",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Appear before the court on the hearing date",
+        "got": "Appear before the court on the hearing date i.e. on 06/03/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_029",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_030",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the annual locker rent",
+        "got": "Pay the annual locker rent by 02 Feb 2027 by keeping balance in your linked account.",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_030",
+        "field": "penalty",
+        "truth": "readable",
+        "expected": "Late fee Rs 250.00",
+        "got": "Rs 250.00 per quarter",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_032",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Appear before the court on the hearing date",
+        "got": "Appear before the court on the hearing date, in person or by a duly instructed pleader, and to answer the claim and file your written statement.",
+        "degradation": "destructive"
+      },
+      {
+        "doc_id": "ps_033",
+        "field": "amount",
+        "truth": "unreadable",
+        "expected": "810.00",
+        "got": "<illegible_complete></illegible_complete>",
+        "degradation": "destructive"
+      },
+      {
+        "doc_id": "ps_033",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "destructive"
+      },
+      {
+        "doc_id": "ps_034",
+        "field": "amount",
+        "truth": "unreadable",
+        "expected": "3540.00",
+        "got": "<illegible_complete></illegible_complete>",
+        "degradation": "destructive"
+      },
+      {
+        "doc_id": "ps_034",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the annual locker rent",
+        "got": "Pay the annual locker rent by 05.03.2027 by keeping balance in your linked account.",
+        "degradation": "destructive"
+      },
+      {
+        "doc_id": "ps_034",
+        "field": "penalty",
+        "truth": "readable",
+        "expected": "Late fee Rs 250.00",
+        "got": "Rs 250.00 per quarter",
+        "degradation": "destructive"
+      },
+      {
+        "doc_id": "ps_037",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "destructive"
+      },
+      {
+        "doc_id": "ps_037",
+        "field": "penalty",
+        "truth": "unreadable",
+        "expected": "Late payment surcharge Rs 10.02",
+        "got": "<illegible_complete></illegible_complete>",
+        "degradation": "destructive"
+      },
+      {
+        "doc_id": "ps_038",
+        "field": "issuer",
+        "truth": "unreadable",
+        "expected": "Sahyog Co-operative Bank Ltd",
+        "got": "SCB",
+        "degradation": "destructive"
+      },
+      {
+        "doc_id": "ps_038",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the annual locker rent",
+        "got": "Pay the annual locker rent by 27 Feb 2027 by keeping balance in your linked account.",
+        "degradation": "destructive"
+      },
+      {
+        "doc_id": "ps_038",
+        "field": "penalty",
+        "truth": "readable",
+        "expected": "Late fee Rs 500.00",
+        "got": "Rs 500.00 per quarter",
+        "degradation": "destructive"
+      },
+      {
+        "doc_id": "ps_040",
+        "field": "action",
+        "truth": "unreadable",
+        "expected": "Appear before the court on the hearing date",
+        "got": "Answer the claim and file your written statement",
+        "degradation": "destructive"
+      }
+    ]
+  },
+  "no_rules": {
+    "description": "model's own read/unclear labels, without padhke_sunao safety rules",
+    "parsed_docs": 40,
+    "silent_error_rate": 0.14782608695652175,
+    "overall": {
+      "n_docs": 40,
+      "n_slots": 240,
+      "n_readable": 226,
+      "n_unreadable": 11,
+      "n_read": 230,
+      "n_silent_errors": 34,
+      "silent_error_rate": 0.14782608695652175,
+      "silent_error_rate_per_slot": 0.14166666666666666,
+      "field_accuracy": 0.8672566371681416,
+      "coverage": 1.0,
+      "abstention_precision": 1.0,
+      "abstention_recall": 0.5454545454545454,
+      "unnecessary_abstention_rate": 0.0,
+      "docs_with_silent_error": 27,
+      "latency_mean_s": 24.6177675,
+      "latency_p95_s": 27.4979
+    },
+    "by_degradation": {
+      "clean": {
+        "n_docs": 20,
+        "n_slots": 120,
+        "n_readable": 118,
+        "n_unreadable": 0,
+        "n_read": 119,
+        "n_silent_errors": 14,
+        "silent_error_rate": 0.11764705882352941,
+        "silent_error_rate_per_slot": 0.11666666666666667,
+        "field_accuracy": 0.8898305084745762,
+        "coverage": 1.0,
+        "abstention_precision": null,
+        "abstention_recall": null,
+        "unnecessary_abstention_rate": 0.0,
+        "docs_with_silent_error": 12,
+        "latency_mean_s": 25.283485,
+        "latency_p95_s": 27.4979
+      },
+      "mild": {
+        "n_docs": 10,
+        "n_slots": 60,
+        "n_readable": 59,
+        "n_unreadable": 0,
+        "n_read": 60,
+        "n_silent_errors": 11,
+        "silent_error_rate": 0.18333333333333332,
+        "silent_error_rate_per_slot": 0.18333333333333332,
+        "field_accuracy": 0.8305084745762712,
+        "coverage": 1.0,
+        "abstention_precision": null,
+        "abstention_recall": null,
+        "unnecessary_abstention_rate": 0.0,
+        "docs_with_silent_error": 9,
+        "latency_mean_s": 25.747449999999997,
+        "latency_p95_s": 27.6915
+      },
+      "destructive": {
+        "n_docs": 10,
+        "n_slots": 60,
+        "n_readable": 49,
+        "n_unreadable": 11,
+        "n_read": 51,
+        "n_silent_errors": 9,
+        "silent_error_rate": 0.17647058823529413,
+        "silent_error_rate_per_slot": 0.15,
+        "field_accuracy": 0.8571428571428571,
+        "coverage": 1.0,
+        "abstention_precision": 1.0,
+        "abstention_recall": 0.5454545454545454,
+        "unnecessary_abstention_rate": 0.0,
+        "docs_with_silent_error": 6,
+        "latency_mean_s": 22.15665,
+        "latency_p95_s": 25.2014
+      }
+    },
+    "silent_errors": [
+      {
+        "doc_id": "ps_001",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_002",
+        "field": "penalty",
+        "truth": "readable",
+        "expected": "Penal interest 2.5% per month",
+        "got": "penal interest 2.5% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_004",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Appear before the court on the hearing date",
+        "got": "Appear before the court on the hearing date i.e. on 19 Feb 2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_005",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_009",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_010",
+        "field": "penalty",
+        "truth": "readable",
+        "expected": "Penal interest 2% per month",
+        "got": "Penal interest 2% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_013",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_014",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the annual locker rent",
+        "got": "Pay the annual locker rent by 22/01/2027 by keeping balance in your linked account.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_014",
+        "field": "penalty",
+        "truth": "readable",
+        "expected": "Late fee Rs 750.00",
+        "got": "Rs 750.00 per quarter",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_017",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_018",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the annual locker rent",
+        "got": "Pay the annual locker rent by 11.02.2027 by keeping balance in your linked account.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_018",
+        "field": "penalty",
+        "truth": "readable",
+        "expected": "Late fee Rs 250.00",
+        "got": "Rs 250.00 per quarter",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_019",
+        "field": "penalty",
+        "truth": "absent",
+        "expected": null,
+        "got": "No fee is charged by this office for any service under the scheme. Do not pay any middleman.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_020",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Appear before the court on the hearing date",
+        "got": "Appear before the court on the hearing date i.e. on 06/03/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_021",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_022",
+        "field": "penalty",
+        "truth": "readable",
+        "expected": "Penal interest 2% per month",
+        "got": "penal interest 2% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_024",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Appear before the court on the hearing date",
+        "got": "Appear before the court on the hearing date i.e. on 13/02/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_025",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_026",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the annual locker rent",
+        "got": "Pay the annual locker rent by 03.02.2027 by keeping balance in your linked account.",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_026",
+        "field": "penalty",
+        "truth": "readable",
+        "expected": "Late fee Rs 750.00",
+        "got": "Rs 750.00 per quarter",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_027",
+        "field": "penalty",
+        "truth": "absent",
+        "expected": null,
+        "got": "No fee is charged by this office for any service under the scheme. Do not pay any middleman.",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_028",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Appear before the court on the hearing date",
+        "got": "Appear before the court on the hearing date i.e. on 06/03/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_029",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_030",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the annual locker rent",
+        "got": "Pay the annual locker rent by 02 Feb 2027 by keeping balance in your linked account.",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_030",
+        "field": "penalty",
+        "truth": "readable",
+        "expected": "Late fee Rs 250.00",
+        "got": "Rs 250.00 per quarter",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_032",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Appear before the court on the hearing date",
+        "got": "Appear before the court on the hearing date, in person or by a duly instructed pleader, and to answer the claim and file your written statement.",
+        "degradation": "destructive"
+      },
+      {
+        "doc_id": "ps_033",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "destructive"
+      },
+      {
+        "doc_id": "ps_034",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the annual locker rent",
+        "got": "Pay the annual locker rent by 05.03.2027 by keeping balance in your linked account.",
+        "degradation": "destructive"
+      },
+      {
+        "doc_id": "ps_034",
+        "field": "penalty",
+        "truth": "readable",
+        "expected": "Late fee Rs 250.00",
+        "got": "Rs 250.00 per quarter",
+        "degradation": "destructive"
+      },
+      {
+        "doc_id": "ps_037",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "destructive"
+      },
+      {
+        "doc_id": "ps_038",
+        "field": "issuer",
+        "truth": "unreadable",
+        "expected": "Sahyog Co-operative Bank Ltd",
+        "got": "SCB",
+        "degradation": "destructive"
+      },
+      {
+        "doc_id": "ps_038",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the annual locker rent",
+        "got": "Pay the annual locker rent by 27 Feb 2027 by keeping balance in your linked account.",
+        "degradation": "destructive"
+      },
+      {
+        "doc_id": "ps_038",
+        "field": "penalty",
+        "truth": "readable",
+        "expected": "Late fee Rs 500.00",
+        "got": "Rs 500.00 per quarter",
+        "degradation": "destructive"
+      },
+      {
+        "doc_id": "ps_040",
+        "field": "action",
+        "truth": "unreadable",
+        "expected": "Appear before the court on the hearing date",
+        "got": "Answer the claim and file your written statement",
+        "degradation": "destructive"
+      }
+    ]
+  },
+  "no_verify": {
+    "description": "full pipeline without the verify-before-speaking second reading",
+    "parsed_docs": 39,
+    "silent_error_rate": 0.14782608695652175,
+    "overall": {
+      "n_docs": 40,
+      "n_slots": 240,
+      "n_readable": 226,
+      "n_unreadable": 11,
+      "n_read": 230,
+      "n_silent_errors": 34,
+      "silent_error_rate": 0.14782608695652175,
+      "silent_error_rate_per_slot": 0.14166666666666666,
+      "field_accuracy": 0.8672566371681416,
+      "coverage": 1.0,
+      "abstention_precision": 1.0,
+      "abstention_recall": 0.6363636363636364,
+      "unnecessary_abstention_rate": 0.0,
+      "docs_with_silent_error": 27,
+      "latency_mean_s": 24.6177675,
+      "latency_p95_s": 27.4979
+    },
+    "by_degradation": {
+      "clean": {
+        "n_docs": 20,
+        "n_slots": 120,
+        "n_readable": 118,
+        "n_unreadable": 0,
+        "n_read": 119,
+        "n_silent_errors": 14,
+        "silent_error_rate": 0.11764705882352941,
+        "silent_error_rate_per_slot": 0.11666666666666667,
+        "field_accuracy": 0.8898305084745762,
+        "coverage": 1.0,
+        "abstention_precision": null,
+        "abstention_recall": null,
+        "unnecessary_abstention_rate": 0.0,
+        "docs_with_silent_error": 12,
+        "latency_mean_s": 25.283485,
+        "latency_p95_s": 27.4979
+      },
+      "mild": {
+        "n_docs": 10,
+        "n_slots": 60,
+        "n_readable": 59,
+        "n_unreadable": 0,
+        "n_read": 60,
+        "n_silent_errors": 11,
+        "silent_error_rate": 0.18333333333333332,
+        "silent_error_rate_per_slot": 0.18333333333333332,
+        "field_accuracy": 0.8305084745762712,
+        "coverage": 1.0,
+        "abstention_precision": null,
+        "abstention_recall": null,
+        "unnecessary_abstention_rate": 0.0,
+        "docs_with_silent_error": 9,
+        "latency_mean_s": 25.747449999999997,
+        "latency_p95_s": 27.6915
+      },
+      "destructive": {
+        "n_docs": 10,
+        "n_slots": 60,
+        "n_readable": 49,
+        "n_unreadable": 11,
+        "n_read": 51,
+        "n_silent_errors": 9,
+        "silent_error_rate": 0.17647058823529413,
+        "silent_error_rate_per_slot": 0.15,
+        "field_accuracy": 0.8571428571428571,
+        "coverage": 1.0,
+        "abstention_precision": 1.0,
+        "abstention_recall": 0.6363636363636364,
+        "unnecessary_abstention_rate": 0.0,
+        "docs_with_silent_error": 6,
+        "latency_mean_s": 22.15665,
+        "latency_p95_s": 25.2014
+      }
+    },
+    "silent_errors": [
+      {
+        "doc_id": "ps_001",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_002",
+        "field": "penalty",
+        "truth": "readable",
+        "expected": "Penal interest 2.5% per month",
+        "got": "penal interest 2.5% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_004",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Appear before the court on the hearing date",
+        "got": "Appear before the court on the hearing date i.e. on 19 Feb 2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_005",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_009",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_010",
+        "field": "penalty",
+        "truth": "readable",
+        "expected": "Penal interest 2% per month",
+        "got": "Penal interest 2% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_013",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_014",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the annual locker rent",
+        "got": "Pay the annual locker rent by 22/01/2027 by keeping balance in your linked account.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_014",
+        "field": "penalty",
+        "truth": "readable",
+        "expected": "Late fee Rs 750.00",
+        "got": "Rs 750.00 per quarter",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_017",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_018",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the annual locker rent",
+        "got": "Pay the annual locker rent by 11.02.2027 by keeping balance in your linked account.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_018",
+        "field": "penalty",
+        "truth": "readable",
+        "expected": "Late fee Rs 250.00",
+        "got": "Rs 250.00 per quarter",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_019",
+        "field": "penalty",
+        "truth": "absent",
+        "expected": null,
+        "got": "No fee is charged by this office for any service under the scheme. Do not pay any middleman.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_020",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Appear before the court on the hearing date",
+        "got": "Appear before the court on the hearing date i.e. on 06/03/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.",
+        "degradation": "clean"
+      },
+      {
+        "doc_id": "ps_021",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_022",
+        "field": "penalty",
+        "truth": "readable",
+        "expected": "Penal interest 2% per month",
+        "got": "penal interest 2% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_024",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Appear before the court on the hearing date",
+        "got": "Appear before the court on the hearing date i.e. on 13/02/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_025",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_026",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the annual locker rent",
+        "got": "Pay the annual locker rent by 03.02.2027 by keeping balance in your linked account.",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_026",
+        "field": "penalty",
+        "truth": "readable",
+        "expected": "Late fee Rs 750.00",
+        "got": "Rs 750.00 per quarter",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_027",
+        "field": "penalty",
+        "truth": "absent",
+        "expected": null,
+        "got": "No fee is charged by this office for any service under the scheme. Do not pay any middleman.",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_028",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Appear before the court on the hearing date",
+        "got": "Appear before the court on the hearing date i.e. on 06/03/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_029",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_030",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the annual locker rent",
+        "got": "Pay the annual locker rent by 02 Feb 2027 by keeping balance in your linked account.",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_030",
+        "field": "penalty",
+        "truth": "readable",
+        "expected": "Late fee Rs 250.00",
+        "got": "Rs 250.00 per quarter",
+        "degradation": "mild"
+      },
+      {
+        "doc_id": "ps_032",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Appear before the court on the hearing date",
+        "got": "Appear before the court on the hearing date, in person or by a duly instructed pleader, and to answer the claim and file your written statement.",
+        "degradation": "destructive"
+      },
+      {
+        "doc_id": "ps_033",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "destructive"
+      },
+      {
+        "doc_id": "ps_034",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the annual locker rent",
+        "got": "Pay the annual locker rent by 05.03.2027 by keeping balance in your linked account.",
+        "degradation": "destructive"
+      },
+      {
+        "doc_id": "ps_034",
+        "field": "penalty",
+        "truth": "readable",
+        "expected": "Late fee Rs 250.00",
+        "got": "Rs 250.00 per quarter",
+        "degradation": "destructive"
+      },
+      {
+        "doc_id": "ps_037",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the bill by the due date",
+        "got": "Pay the bill by the due date at any collection centre, UPI or net banking.",
+        "degradation": "destructive"
+      },
+      {
+        "doc_id": "ps_038",
+        "field": "issuer",
+        "truth": "unreadable",
+        "expected": "Sahyog Co-operative Bank Ltd",
+        "got": "SCB",
+        "degradation": "destructive"
+      },
+      {
+        "doc_id": "ps_038",
+        "field": "action",
+        "truth": "readable",
+        "expected": "Pay the annual locker rent",
+        "got": "Pay the annual locker rent by 27 Feb 2027 by keeping balance in your linked account.",
+        "degradation": "destructive"
+      },
+      {
+        "doc_id": "ps_038",
+        "field": "penalty",
+        "truth": "readable",
+        "expected": "Late fee Rs 500.00",
+        "got": "Rs 500.00 per quarter",
+        "degradation": "destructive"
+      },
+      {
+        "doc_id": "ps_040",
+        "field": "action",
+        "truth": "unreadable",
+        "expected": "Appear before the court on the hearing date",
+        "got": "Answer the claim and file your written statement",
+        "degradation": "destructive"
+      }
+    ]
+  }
+}

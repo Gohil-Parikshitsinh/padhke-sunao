@@ -1,0 +1,7 @@
+field,n_readable,n_unreadable,n_read,n_silent_errors,silent_error_rate,field_accuracy,coverage,abstention_precision,abstention_recall,unnecessary_abstention_rate
+action,39,1,40,22,0.55,0.4615,1.0,,0.0,0.0
+amount,35,4,35,0,0.0,1.0,1.0,1.0,1.0,0.0
+doc_type,40,0,40,0,0.0,1.0,1.0,,,0.0
+due_date,36,4,36,0,0.0,1.0,1.0,1.0,0.5,0.0
+issuer,39,1,40,1,0.025,1.0,1.0,,0.0,0.0
+penalty,37,1,39,11,0.2821,0.7568,1.0,1.0,1.0,0.0

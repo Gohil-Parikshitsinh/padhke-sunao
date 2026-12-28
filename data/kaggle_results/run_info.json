@@ -1,0 +1,40 @@
+{
+  "sample": false,
+  "repo_url": "https://github.com/Gohil-Parikshitsinh/padhke-sunao",
+  "commit": "5f26a09ebf17de493bd65434b036bc197c9352e2",
+  "model_id": "HFBackend default",
+  "load_in_4bit": true,
+  "langs": [
+    "gu",
+    "hi"
+  ],
+  "today": "2026-12-28",
+  "demo_subset": [
+    "ps_001",
+    "ps_002",
+    "ps_003",
+    "ps_004",
+    "ps_031",
+    "ps_032"
+  ],
+  "ref_voices": {
+    "gu": "/kaggle/working/ref_voices/slr78_guf_02898_00398133886.wav",
+    "hi": "/kaggle/working/ref_voices/sooktam2_ref.wav"
+  },
+  "gpu": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "timings_s": {
+    "clone_s": 0.8,
+    "data_s": 0.0,
+    "model_load_s": 149.4,
+    "smoke_doc_s": 28.1,
+    "batch_s": 985.1,
+    "docs_run_this_session": 40,
+    "score_s": 0.8,
+    "tts_env_s": 0.2,
+    "tts_s": 0.0
+  },
+  "finished_at": "2026-12-28 07:39:02"
+}

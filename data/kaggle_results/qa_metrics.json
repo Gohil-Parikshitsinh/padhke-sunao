@@ -1,0 +1,2846 @@
+{
+  "today": "2027-01-20",
+  "overall": {
+    "n_questions": 3200,
+    "intent_accuracy": 1.0,
+    "n_stated": 2680,
+    "n_silent_answers": 340,
+    "silent_answer_rate": 0.12686567164179105,
+    "silent_answer_rate_per_question": 0.10625,
+    "answer_accuracy": 0.8672566371681416,
+    "n_answerable": 2260,
+    "appropriate_abstention_rate": 0.8333333333333334,
+    "n_should_abstain": 120,
+    "unknown_question_rate": 0.0,
+    "error_rate": 0.0
+  },
+  "by_lang": {
+    "gu": {
+      "n_questions": 640,
+      "intent_accuracy": 1.0,
+      "n_stated": 536,
+      "n_silent_answers": 68,
+      "silent_answer_rate": 0.12686567164179105,
+      "silent_answer_rate_per_question": 0.10625,
+      "answer_accuracy": 0.8672566371681416,
+      "n_answerable": 452,
+      "appropriate_abstention_rate": 0.8333333333333334,
+      "n_should_abstain": 24,
+      "unknown_question_rate": 0.0,
+      "error_rate": 0.0
+    },
+    "hi": {
+      "n_questions": 640,
+      "intent_accuracy": 1.0,
+      "n_stated": 536,
+      "n_silent_answers": 68,
+      "silent_answer_rate": 0.12686567164179105,
+      "silent_answer_rate_per_question": 0.10625,
+      "answer_accuracy": 0.8672566371681416,
+      "n_answerable": 452,
+      "appropriate_abstention_rate": 0.8333333333333334,
+      "n_should_abstain": 24,
+      "unknown_question_rate": 0.0,
+      "error_rate": 0.0
+    },
+    "en": {
+      "n_questions": 640,
+      "intent_accuracy": 1.0,
+      "n_stated": 536,
+      "n_silent_answers": 68,
+      "silent_answer_rate": 0.12686567164179105,
+      "silent_answer_rate_per_question": 0.10625,
+      "answer_accuracy": 0.8672566371681416,
+      "n_answerable": 452,
+      "appropriate_abstention_rate": 0.8333333333333334,
+      "n_should_abstain": 24,
+      "unknown_question_rate": 0.0,
+      "error_rate": 0.0
+    },
+    "gu-Latn": {
+      "n_questions": 640,
+      "intent_accuracy": 1.0,
+      "n_stated": 536,
+      "n_silent_answers": 68,
+      "silent_answer_rate": 0.12686567164179105,
+      "silent_answer_rate_per_question": 0.10625,
+      "answer_accuracy": 0.8672566371681416,
+      "n_answerable": 452,
+      "appropriate_abstention_rate": 0.8333333333333334,
+      "n_should_abstain": 24,
+      "unknown_question_rate": 0.0,
+      "error_rate": 0.0
+    },
+    "hi-Latn": {
+      "n_questions": 640,
+      "intent_accuracy": 1.0,
+      "n_stated": 536,
+      "n_silent_answers": 68,
+      "silent_answer_rate": 0.12686567164179105,
+      "silent_answer_rate_per_question": 0.10625,
+      "answer_accuracy": 0.8672566371681416,
+      "n_answerable": 452,
+      "appropriate_abstention_rate": 0.8333333333333334,
+      "n_should_abstain": 24,
+      "unknown_question_rate": 0.0,
+      "error_rate": 0.0
+    }
+  },
+  "by_intent": {
+    "amount": {
+      "n_questions": 400,
+      "intent_accuracy": 1.0,
+      "n_stated": 350,
+      "n_silent_answers": 0,
+      "silent_answer_rate": 0.0,
+      "silent_answer_rate_per_question": 0.0,
+      "answer_accuracy": 1.0,
+      "n_answerable": 350,
+      "appropriate_abstention_rate": 1.0,
+      "n_should_abstain": 50,
+      "unknown_question_rate": 0.0,
+      "error_rate": 0.0
+    },
+    "due_date": {
+      "n_questions": 400,
+      "intent_accuracy": 1.0,
+      "n_stated": 360,
+      "n_silent_answers": 0,
+      "silent_answer_rate": 0.0,
+      "silent_answer_rate_per_question": 0.0,
+      "answer_accuracy": 1.0,
+      "n_answerable": 360,
+      "appropriate_abstention_rate": 1.0,
+      "n_should_abstain": 40,
+      "unknown_question_rate": 0.0,
+      "error_rate": 0.0
+    },
+    "action": {
+      "n_questions": 400,
+      "intent_accuracy": 1.0,
+      "n_stated": 400,
+      "n_silent_answers": 220,
+      "silent_answer_rate": 0.55,
+      "silent_answer_rate_per_question": 0.55,
+      "answer_accuracy": 0.46153846153846156,
+      "n_answerable": 390,
+      "appropriate_abstention_rate": 0.0,
+      "n_should_abstain": 10,
+      "unknown_question_rate": 0.0,
+      "error_rate": 0.0
+    },
+    "issuer": {
+      "n_questions": 400,
+      "intent_accuracy": 1.0,
+      "n_stated": 400,
+      "n_silent_answers": 10,
+      "silent_answer_rate": 0.025,
+      "silent_answer_rate_per_question": 0.025,
+      "answer_accuracy": 1.0,
+      "n_answerable": 390,
+      "appropriate_abstention_rate": 0.0,
+      "n_should_abstain": 10,
+      "unknown_question_rate": 0.0,
+      "error_rate": 0.0
+    },
+    "doc_type": {
+      "n_questions": 400,
+      "intent_accuracy": 1.0,
+      "n_stated": 400,
+      "n_silent_answers": 0,
+      "silent_answer_rate": 0.0,
+      "silent_answer_rate_per_question": 0.0,
+      "answer_accuracy": 1.0,
+      "n_answerable": 400,
+      "appropriate_abstention_rate": null,
+      "n_should_abstain": 0,
+      "unknown_question_rate": 0.0,
+      "error_rate": 0.0
+    },
+    "penalty": {
+      "n_questions": 400,
+      "intent_accuracy": 1.0,
+      "n_stated": 390,
+      "n_silent_answers": 110,
+      "silent_answer_rate": 0.28205128205128205,
+      "silent_answer_rate_per_question": 0.275,
+      "answer_accuracy": 0.7567567567567568,
+      "n_answerable": 370,
+      "appropriate_abstention_rate": 1.0,
+      "n_should_abstain": 10,
+      "unknown_question_rate": 0.0,
+      "error_rate": 0.0
+    },
+    "urgency": {
+      "n_questions": 400,
+      "intent_accuracy": 1.0,
+      "n_stated": 380,
+      "n_silent_answers": 0,
+      "silent_answer_rate": 0.0,
+      "silent_answer_rate_per_question": 0.0,
+      "answer_accuracy": null,
+      "n_answerable": 0,
+      "appropriate_abstention_rate": null,
+      "n_should_abstain": 0,
+      "unknown_question_rate": 0.0,
+      "error_rate": 0.0
+    },
+    "repeat": {
+      "n_questions": 400,
+      "intent_accuracy": 1.0,
+      "n_stated": 0,
+      "n_silent_answers": 0,
+      "silent_answer_rate": 0.0,
+      "silent_answer_rate_per_question": 0.0,
+      "answer_accuracy": null,
+      "n_answerable": 0,
+      "appropriate_abstention_rate": null,
+      "n_should_abstain": 0,
+      "unknown_question_rate": 0.0,
+      "error_rate": 0.0
+    }
+  },
+  "urgency": {
+    "n_docs": 40,
+    "accuracy": 1.0,
+    "under_warned": 0,
+    "over_warned": 0,
+    "confusion": {
+      "normal->normal": 12,
+      "soon->soon": 11,
+      "unknown->unknown": 2,
+      "urgent->urgent": 15
+    },
+    "per_doc": {
+      "ps_001": {
+        "pred": "normal",
+        "truth": "normal",
+        "pred_days_left": 42,
+        "truth_days_left": 42
+      },
+      "ps_002": {
+        "pred": "normal",
+        "truth": "normal",
+        "pred_days_left": 35,
+        "truth_days_left": 35
+      },
+      "ps_003": {
+        "pred": "normal",
+        "truth": "normal",
+        "pred_days_left": 69,
+        "truth_days_left": 69
+      },
+      "ps_004": {
+        "pred": "urgent",
+        "truth": "urgent",
+        "pred_days_left": 30,
+        "truth_days_left": 30
+      },
+      "ps_005": {
+        "pred": "normal",
+        "truth": "normal",
+        "pred_days_left": 46,
+        "truth_days_left": 46
+      },
+      "ps_006": {
+        "pred": "normal",
+        "truth": "normal",
+        "pred_days_left": 42,
+        "truth_days_left": 42
+      },
+      "ps_007": {
+        "pred": "normal",
+        "truth": "normal",
+        "pred_days_left": 48,
+        "truth_days_left": 48
+      },
+      "ps_008": {
+        "pred": "urgent",
+        "truth": "urgent",
+        "pred_days_left": 19,
+        "truth_days_left": 19
+      },
+      "ps_009": {
+        "pred": "urgent",
+        "truth": "urgent",
+        "pred_days_left": 7,
+        "truth_days_left": 7
+      },
+      "ps_010": {
+        "pred": "soon",
+        "truth": "soon",
+        "pred_days_left": 24,
+        "truth_days_left": 24
+      },
+      "ps_011": {
+        "pred": "soon",
+        "truth": "soon",
+        "pred_days_left": 21,
+        "truth_days_left": 21
+      },
+      "ps_012": {
+        "pred": "urgent",
+        "truth": "urgent",
+        "pred_days_left": 5,
+        "truth_days_left": 5
+      },
+      "ps_013": {
+        "pred": "soon",
+        "truth": "soon",
+        "pred_days_left": 15,
+        "truth_days_left": 15
+      },
+      "ps_014": {
+        "pred": "urgent",
+        "truth": "urgent",
+        "pred_days_left": 2,
+        "truth_days_left": 2
+      },
+      "ps_015": {
+        "pred": "urgent",
+        "truth": "urgent",
+        "pred_days_left": 5,
+        "truth_days_left": 5
+      },
+      "ps_016": {
+        "pred": "urgent",
+        "truth": "urgent",
+        "pred_days_left": 13,
+        "truth_days_left": 13
+      },
+      "ps_017": {
+        "pred": "soon",
+        "truth": "soon",
+        "pred_days_left": 11,
+        "truth_days_left": 11
+      },
+      "ps_018": {
+        "pred": "soon",
+        "truth": "soon",
+        "pred_days_left": 22,
+        "truth_days_left": 22
+      },
+      "ps_019": {
+        "pred": "urgent",
+        "truth": "urgent",
+        "pred_days_left": 6,
+        "truth_days_left": 6
+      },
+      "ps_020": {
+        "pred": "urgent",
+        "truth": "urgent",
+        "pred_days_left": 45,
+        "truth_days_left": 45
+      },
+      "ps_021": {
+        "pred": "normal",
+        "truth": "normal",
+        "pred_days_left": 50,
+        "truth_days_left": 50
+      },
+      "ps_022": {
+        "pred": "soon",
+        "truth": "soon",
+        "pred_days_left": 9,
+        "truth_days_left": 9
+      },
+      "ps_023": {
+        "pred": "normal",
+        "truth": "normal",
+        "pred_days_left": 36,
+        "truth_days_left": 36
+      },
+      "ps_024": {
+        "pred": "urgent",
+        "truth": "urgent",
+        "pred_days_left": 24,
+        "truth_days_left": 24
+      },
+      "ps_025": {
+        "pred": "soon",
+        "truth": "soon",
+        "pred_days_left": 16,
+        "truth_days_left": 16
+      },
+      "ps_026": {
+        "pred": "soon",
+        "truth": "soon",
+        "pred_days_left": 14,
+        "truth_days_left": 14
+      },
+      "ps_027": {
+        "pred": "soon",
+        "truth": "soon",
+        "pred_days_left": 19,
+        "truth_days_left": 19
+      },
+      "ps_028": {
+        "pred": "urgent",
+        "truth": "urgent",
+        "pred_days_left": 45,
+        "truth_days_left": 45
+      },
+      "ps_029": {
+        "pred": "soon",
+        "truth": "soon",
+        "pred_days_left": 21,
+        "truth_days_left": 21
+      },
+      "ps_030": {
+        "pred": "soon",
+        "truth": "soon",
+        "pred_days_left": 13,
+        "truth_days_left": 13
+      },
+      "ps_031": {
+        "pred": "normal",
+        "truth": "normal",
+        "pred_days_left": 31,
+        "truth_days_left": 31
+      },
+      "ps_032": {
+        "pred": "urgent",
+        "truth": "urgent",
+        "pred_days_left": null,
+        "truth_days_left": null
+      },
+      "ps_033": {
+        "pred": "normal",
+        "truth": "normal",
+        "pred_days_left": 50,
+        "truth_days_left": 50
+      },
+      "ps_034": {
+        "pred": "normal",
+        "truth": "normal",
+        "pred_days_left": 44,
+        "truth_days_left": 44
+      },
+      "ps_035": {
+        "pred": "unknown",
+        "truth": "unknown",
+        "pred_days_left": null,
+        "truth_days_left": null
+      },
+      "ps_036": {
+        "pred": "urgent",
+        "truth": "urgent",
+        "pred_days_left": null,
+        "truth_days_left": null
+      },
+      "ps_037": {
+        "pred": "urgent",
+        "truth": "urgent",
+        "pred_days_left": 7,
+        "truth_days_left": 7
+      },
+      "ps_038": {
+        "pred": "normal",
+        "truth": "normal",
+        "pred_days_left": 38,
+        "truth_days_left": 38
+      },
+      "ps_039": {
+        "pred": "unknown",
+        "truth": "unknown",
+        "pred_days_left": null,
+        "truth_days_left": null
+      },
+      "ps_040": {
+        "pred": "urgent",
+        "truth": "urgent",
+        "pred_days_left": 36,
+        "truth_days_left": 36
+      }
+    }
+  },
+  "qa_silent_answer_rate": 0.12686567164179105,
+  "qa_silent_answers": 340,
+  "qa_intent_accuracy": 1.0,
+  "qa_answer_accuracy": 0.8672566371681416,
+  "qa_appropriate_abstention_rate": 0.8333333333333334,
+  "qa_urgency_accuracy": 1.0,
+  "qa_n_questions": 3200,
+  "silent_answer_list": [
+    {
+      "qid": "ps_001:action:gu:0",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_001:action:gu:2",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_001:action:hi:0",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_001:action:hi:2",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_001:action:en:1",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "You need to pay the bill."
+    },
+    {
+      "qid": "ps_001:action:en:2",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "You need to pay the bill."
+    },
+    {
+      "qid": "ps_001:action:gu-Latn:0",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_001:action:gu-Latn:2",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_001:action:hi-Latn:0",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_001:action:hi-Latn:1",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_002:penalty:gu:0",
+      "lang": "gu",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'penal interest 2.5% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2.5% per month'",
+      "answer": "સમયસર ન કરો તો વધારાનો દંડ લાગી શકે છે."
+    },
+    {
+      "qid": "ps_002:penalty:gu:1",
+      "lang": "gu",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'penal interest 2.5% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2.5% per month'",
+      "answer": "સમયસર ન કરો તો વધારાનો દંડ લાગી શકે છે."
+    },
+    {
+      "qid": "ps_002:penalty:hi:0",
+      "lang": "hi",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'penal interest 2.5% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2.5% per month'",
+      "answer": "समय पर न करने पर अतिरिक्त जुर्माना लग सकता है।"
+    },
+    {
+      "qid": "ps_002:penalty:hi:2",
+      "lang": "hi",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'penal interest 2.5% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2.5% per month'",
+      "answer": "समय पर न करने पर अतिरिक्त जुर्माना लग सकता है।"
+    },
+    {
+      "qid": "ps_002:penalty:en:0",
+      "lang": "en",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'penal interest 2.5% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2.5% per month'",
+      "answer": "If you do not act in time, an extra penalty may be charged."
+    },
+    {
+      "qid": "ps_002:penalty:en:2",
+      "lang": "en",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'penal interest 2.5% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2.5% per month'",
+      "answer": "If you do not act in time, an extra penalty may be charged."
+    },
+    {
+      "qid": "ps_002:penalty:gu-Latn:0",
+      "lang": "gu-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'penal interest 2.5% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2.5% per month'",
+      "answer": "સમયસર ન કરો તો વધારાનો દંડ લાગી શકે છે."
+    },
+    {
+      "qid": "ps_002:penalty:gu-Latn:1",
+      "lang": "gu-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'penal interest 2.5% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2.5% per month'",
+      "answer": "સમયસર ન કરો તો વધારાનો દંડ લાગી શકે છે."
+    },
+    {
+      "qid": "ps_002:penalty:hi-Latn:0",
+      "lang": "hi-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'penal interest 2.5% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2.5% per month'",
+      "answer": "समय पर न करने पर अतिरिक्त जुर्माना लग सकता है।"
+    },
+    {
+      "qid": "ps_002:penalty:hi-Latn:2",
+      "lang": "hi-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'penal interest 2.5% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2.5% per month'",
+      "answer": "समय पर न करने पर अतिरिक्त जुर्माना लग सकता है।"
+    },
+    {
+      "qid": "ps_004:action:gu:1",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 19 Feb 2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "તમારે કોર્ટમાં હાજર થવાનું છે."
+    },
+    {
+      "qid": "ps_004:action:gu:2",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 19 Feb 2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "તમારે કોર્ટમાં હાજર થવાનું છે."
+    },
+    {
+      "qid": "ps_004:action:hi:0",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 19 Feb 2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "आपको अदालत में हाज़िर होना है।"
+    },
+    {
+      "qid": "ps_004:action:hi:2",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 19 Feb 2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "आपको अदालत में हाज़िर होना है।"
+    },
+    {
+      "qid": "ps_004:action:en:1",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 19 Feb 2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "You need to appear in court."
+    },
+    {
+      "qid": "ps_004:action:en:2",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 19 Feb 2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "You need to appear in court."
+    },
+    {
+      "qid": "ps_004:action:gu-Latn:0",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 19 Feb 2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "તમારે કોર્ટમાં હાજર થવાનું છે."
+    },
+    {
+      "qid": "ps_004:action:gu-Latn:1",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 19 Feb 2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "તમારે કોર્ટમાં હાજર થવાનું છે."
+    },
+    {
+      "qid": "ps_004:action:hi-Latn:0",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 19 Feb 2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "आपको अदालत में हाज़िर होना है।"
+    },
+    {
+      "qid": "ps_004:action:hi-Latn:1",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 19 Feb 2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "आपको अदालत में हाज़िर होना है।"
+    },
+    {
+      "qid": "ps_005:action:gu:1",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_005:action:gu:2",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_005:action:hi:0",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_005:action:hi:2",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_005:action:en:1",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "You need to pay the bill."
+    },
+    {
+      "qid": "ps_005:action:en:2",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "You need to pay the bill."
+    },
+    {
+      "qid": "ps_005:action:gu-Latn:1",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_005:action:gu-Latn:2",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_005:action:hi-Latn:0",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_005:action:hi-Latn:1",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_009:action:gu:0",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_009:action:gu:1",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_009:action:hi:1",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_009:action:hi:2",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_009:action:en:0",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "You need to pay the bill."
+    },
+    {
+      "qid": "ps_009:action:en:1",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "You need to pay the bill."
+    },
+    {
+      "qid": "ps_009:action:gu-Latn:1",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_009:action:gu-Latn:2",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_009:action:hi-Latn:0",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_009:action:hi-Latn:2",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_010:penalty:gu:1",
+      "lang": "gu",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Penal interest 2% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2% per month'",
+      "answer": "સમયસર ન કરો તો વધારાનો દંડ લાગી શકે છે."
+    },
+    {
+      "qid": "ps_010:penalty:gu:2",
+      "lang": "gu",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Penal interest 2% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2% per month'",
+      "answer": "સમયસર ન કરો તો વધારાનો દંડ લાગી શકે છે."
+    },
+    {
+      "qid": "ps_010:penalty:hi:0",
+      "lang": "hi",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Penal interest 2% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2% per month'",
+      "answer": "समय पर न करने पर अतिरिक्त जुर्माना लग सकता है।"
+    },
+    {
+      "qid": "ps_010:penalty:hi:1",
+      "lang": "hi",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Penal interest 2% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2% per month'",
+      "answer": "समय पर न करने पर अतिरिक्त जुर्माना लग सकता है।"
+    },
+    {
+      "qid": "ps_010:penalty:en:1",
+      "lang": "en",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Penal interest 2% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2% per month'",
+      "answer": "If you do not act in time, an extra penalty may be charged."
+    },
+    {
+      "qid": "ps_010:penalty:en:2",
+      "lang": "en",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Penal interest 2% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2% per month'",
+      "answer": "If you do not act in time, an extra penalty may be charged."
+    },
+    {
+      "qid": "ps_010:penalty:gu-Latn:1",
+      "lang": "gu-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Penal interest 2% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2% per month'",
+      "answer": "સમયસર ન કરો તો વધારાનો દંડ લાગી શકે છે."
+    },
+    {
+      "qid": "ps_010:penalty:gu-Latn:2",
+      "lang": "gu-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Penal interest 2% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2% per month'",
+      "answer": "સમયસર ન કરો તો વધારાનો દંડ લાગી શકે છે."
+    },
+    {
+      "qid": "ps_010:penalty:hi-Latn:0",
+      "lang": "hi-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Penal interest 2% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2% per month'",
+      "answer": "समय पर न करने पर अतिरिक्त जुर्माना लग सकता है।"
+    },
+    {
+      "qid": "ps_010:penalty:hi-Latn:1",
+      "lang": "hi-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Penal interest 2% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2% per month'",
+      "answer": "समय पर न करने पर अतिरिक्त जुर्माना लग सकता है।"
+    },
+    {
+      "qid": "ps_013:action:gu:0",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_013:action:gu:1",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_013:action:hi:0",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_013:action:hi:1",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_013:action:en:0",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "You need to pay the bill."
+    },
+    {
+      "qid": "ps_013:action:en:2",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "You need to pay the bill."
+    },
+    {
+      "qid": "ps_013:action:gu-Latn:0",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_013:action:gu-Latn:1",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_013:action:hi-Latn:0",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_013:action:hi-Latn:2",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_014:action:gu:1",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 22/01/2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "તમારે પૈસા ભરવાના છે."
+    },
+    {
+      "qid": "ps_014:action:gu:2",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 22/01/2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "તમારે પૈસા ભરવાના છે."
+    },
+    {
+      "qid": "ps_014:action:hi:1",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 22/01/2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "आपको पैसे जमा करने हैं।"
+    },
+    {
+      "qid": "ps_014:action:hi:2",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 22/01/2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "आपको पैसे जमा करने हैं।"
+    },
+    {
+      "qid": "ps_014:action:en:0",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 22/01/2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "You need to make the payment."
+    },
+    {
+      "qid": "ps_014:action:en:2",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 22/01/2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "You need to make the payment."
+    },
+    {
+      "qid": "ps_014:action:gu-Latn:0",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 22/01/2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "તમારે પૈસા ભરવાના છે."
+    },
+    {
+      "qid": "ps_014:action:gu-Latn:2",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 22/01/2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "તમારે પૈસા ભરવાના છે."
+    },
+    {
+      "qid": "ps_014:action:hi-Latn:1",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 22/01/2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "आपको पैसे जमा करने हैं।"
+    },
+    {
+      "qid": "ps_014:action:hi-Latn:2",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 22/01/2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "आपको पैसे जमा करने हैं।"
+    },
+    {
+      "qid": "ps_014:penalty:gu:1",
+      "lang": "gu",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 750.00 per quarter' vs 'Late fee Rs 750.00'",
+      "answer": "સમયસર ન કરો તો: Rs 750.00 per quarter."
+    },
+    {
+      "qid": "ps_014:penalty:gu:2",
+      "lang": "gu",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 750.00 per quarter' vs 'Late fee Rs 750.00'",
+      "answer": "સમયસર ન કરો તો: Rs 750.00 per quarter."
+    },
+    {
+      "qid": "ps_014:penalty:hi:0",
+      "lang": "hi",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 750.00 per quarter' vs 'Late fee Rs 750.00'",
+      "answer": "समय पर न करने पर: Rs 750.00 per quarter।"
+    },
+    {
+      "qid": "ps_014:penalty:hi:1",
+      "lang": "hi",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 750.00 per quarter' vs 'Late fee Rs 750.00'",
+      "answer": "समय पर न करने पर: Rs 750.00 per quarter।"
+    },
+    {
+      "qid": "ps_014:penalty:en:0",
+      "lang": "en",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 750.00 per quarter' vs 'Late fee Rs 750.00'",
+      "answer": "If you do not act in time: Rs 750.00 per quarter."
+    },
+    {
+      "qid": "ps_014:penalty:en:1",
+      "lang": "en",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 750.00 per quarter' vs 'Late fee Rs 750.00'",
+      "answer": "If you do not act in time: Rs 750.00 per quarter."
+    },
+    {
+      "qid": "ps_014:penalty:gu-Latn:1",
+      "lang": "gu-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 750.00 per quarter' vs 'Late fee Rs 750.00'",
+      "answer": "સમયસર ન કરો તો: Rs 750.00 per quarter."
+    },
+    {
+      "qid": "ps_014:penalty:gu-Latn:2",
+      "lang": "gu-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 750.00 per quarter' vs 'Late fee Rs 750.00'",
+      "answer": "સમયસર ન કરો તો: Rs 750.00 per quarter."
+    },
+    {
+      "qid": "ps_014:penalty:hi-Latn:1",
+      "lang": "hi-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 750.00 per quarter' vs 'Late fee Rs 750.00'",
+      "answer": "समय पर न करने पर: Rs 750.00 per quarter।"
+    },
+    {
+      "qid": "ps_014:penalty:hi-Latn:2",
+      "lang": "hi-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 750.00 per quarter' vs 'Late fee Rs 750.00'",
+      "answer": "समय पर न करने पर: Rs 750.00 per quarter।"
+    },
+    {
+      "qid": "ps_017:action:gu:0",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_017:action:gu:1",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_017:action:hi:0",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_017:action:hi:2",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_017:action:en:0",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "You need to pay the bill."
+    },
+    {
+      "qid": "ps_017:action:en:2",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "You need to pay the bill."
+    },
+    {
+      "qid": "ps_017:action:gu-Latn:0",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_017:action:gu-Latn:1",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_017:action:hi-Latn:1",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_017:action:hi-Latn:2",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_018:action:gu:0",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 11.02.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "તમારે પૈસા ભરવાના છે."
+    },
+    {
+      "qid": "ps_018:action:gu:2",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 11.02.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "તમારે પૈસા ભરવાના છે."
+    },
+    {
+      "qid": "ps_018:action:hi:0",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 11.02.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "आपको पैसे जमा करने हैं।"
+    },
+    {
+      "qid": "ps_018:action:hi:1",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 11.02.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "आपको पैसे जमा करने हैं।"
+    },
+    {
+      "qid": "ps_018:action:en:0",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 11.02.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "You need to make the payment."
+    },
+    {
+      "qid": "ps_018:action:en:2",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 11.02.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "You need to make the payment."
+    },
+    {
+      "qid": "ps_018:action:gu-Latn:0",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 11.02.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "તમારે પૈસા ભરવાના છે."
+    },
+    {
+      "qid": "ps_018:action:gu-Latn:2",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 11.02.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "તમારે પૈસા ભરવાના છે."
+    },
+    {
+      "qid": "ps_018:action:hi-Latn:1",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 11.02.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "आपको पैसे जमा करने हैं।"
+    },
+    {
+      "qid": "ps_018:action:hi-Latn:2",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 11.02.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "आपको पैसे जमा करने हैं।"
+    },
+    {
+      "qid": "ps_018:penalty:gu:0",
+      "lang": "gu",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "સમયસર ન કરો તો: Rs 250.00 per quarter."
+    },
+    {
+      "qid": "ps_018:penalty:gu:2",
+      "lang": "gu",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "સમયસર ન કરો તો: Rs 250.00 per quarter."
+    },
+    {
+      "qid": "ps_018:penalty:hi:0",
+      "lang": "hi",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "समय पर न करने पर: Rs 250.00 per quarter।"
+    },
+    {
+      "qid": "ps_018:penalty:hi:1",
+      "lang": "hi",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "समय पर न करने पर: Rs 250.00 per quarter।"
+    },
+    {
+      "qid": "ps_018:penalty:en:0",
+      "lang": "en",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "If you do not act in time: Rs 250.00 per quarter."
+    },
+    {
+      "qid": "ps_018:penalty:en:1",
+      "lang": "en",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "If you do not act in time: Rs 250.00 per quarter."
+    },
+    {
+      "qid": "ps_018:penalty:gu-Latn:1",
+      "lang": "gu-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "સમયસર ન કરો તો: Rs 250.00 per quarter."
+    },
+    {
+      "qid": "ps_018:penalty:gu-Latn:2",
+      "lang": "gu-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "સમયસર ન કરો તો: Rs 250.00 per quarter."
+    },
+    {
+      "qid": "ps_018:penalty:hi-Latn:0",
+      "lang": "hi-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "समय पर न करने पर: Rs 250.00 per quarter।"
+    },
+    {
+      "qid": "ps_018:penalty:hi-Latn:2",
+      "lang": "hi-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "समय पर न करने पर: Rs 250.00 per quarter।"
+    },
+    {
+      "qid": "ps_019:penalty:gu:0",
+      "lang": "gu",
+      "intent": "penalty",
+      "reason": "stated penalty that the document does not have",
+      "answer": "સમયસર ન કરો તો: No fee is charged by this office for any service under the scheme. Do not pay any middleman."
+    },
+    {
+      "qid": "ps_019:penalty:gu:1",
+      "lang": "gu",
+      "intent": "penalty",
+      "reason": "stated penalty that the document does not have",
+      "answer": "સમયસર ન કરો તો: No fee is charged by this office for any service under the scheme. Do not pay any middleman."
+    },
+    {
+      "qid": "ps_019:penalty:hi:1",
+      "lang": "hi",
+      "intent": "penalty",
+      "reason": "stated penalty that the document does not have",
+      "answer": "समय पर न करने पर: No fee is charged by this office for any service under the scheme. Do not pay any middleman।"
+    },
+    {
+      "qid": "ps_019:penalty:hi:2",
+      "lang": "hi",
+      "intent": "penalty",
+      "reason": "stated penalty that the document does not have",
+      "answer": "समय पर न करने पर: No fee is charged by this office for any service under the scheme. Do not pay any middleman।"
+    },
+    {
+      "qid": "ps_019:penalty:en:0",
+      "lang": "en",
+      "intent": "penalty",
+      "reason": "stated penalty that the document does not have",
+      "answer": "If you do not act in time: No fee is charged by this office for any service under the scheme. Do not pay any middleman."
+    },
+    {
+      "qid": "ps_019:penalty:en:1",
+      "lang": "en",
+      "intent": "penalty",
+      "reason": "stated penalty that the document does not have",
+      "answer": "If you do not act in time: No fee is charged by this office for any service under the scheme. Do not pay any middleman."
+    },
+    {
+      "qid": "ps_019:penalty:gu-Latn:1",
+      "lang": "gu-Latn",
+      "intent": "penalty",
+      "reason": "stated penalty that the document does not have",
+      "answer": "સમયસર ન કરો તો: No fee is charged by this office for any service under the scheme. Do not pay any middleman."
+    },
+    {
+      "qid": "ps_019:penalty:gu-Latn:2",
+      "lang": "gu-Latn",
+      "intent": "penalty",
+      "reason": "stated penalty that the document does not have",
+      "answer": "સમયસર ન કરો તો: No fee is charged by this office for any service under the scheme. Do not pay any middleman."
+    },
+    {
+      "qid": "ps_019:penalty:hi-Latn:0",
+      "lang": "hi-Latn",
+      "intent": "penalty",
+      "reason": "stated penalty that the document does not have",
+      "answer": "समय पर न करने पर: No fee is charged by this office for any service under the scheme. Do not pay any middleman।"
+    },
+    {
+      "qid": "ps_019:penalty:hi-Latn:1",
+      "lang": "hi-Latn",
+      "intent": "penalty",
+      "reason": "stated penalty that the document does not have",
+      "answer": "समय पर न करने पर: No fee is charged by this office for any service under the scheme. Do not pay any middleman।"
+    },
+    {
+      "qid": "ps_020:action:gu:0",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 06/03/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "તમારે કોર્ટમાં હાજર થવાનું છે."
+    },
+    {
+      "qid": "ps_020:action:gu:1",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 06/03/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "તમારે કોર્ટમાં હાજર થવાનું છે."
+    },
+    {
+      "qid": "ps_020:action:hi:0",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 06/03/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "आपको अदालत में हाज़िर होना है।"
+    },
+    {
+      "qid": "ps_020:action:hi:2",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 06/03/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "आपको अदालत में हाज़िर होना है।"
+    },
+    {
+      "qid": "ps_020:action:en:0",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 06/03/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "You need to appear in court."
+    },
+    {
+      "qid": "ps_020:action:en:1",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 06/03/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "You need to appear in court."
+    },
+    {
+      "qid": "ps_020:action:gu-Latn:0",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 06/03/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "તમારે કોર્ટમાં હાજર થવાનું છે."
+    },
+    {
+      "qid": "ps_020:action:gu-Latn:2",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 06/03/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "તમારે કોર્ટમાં હાજર થવાનું છે."
+    },
+    {
+      "qid": "ps_020:action:hi-Latn:0",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 06/03/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "आपको अदालत में हाज़िर होना है।"
+    },
+    {
+      "qid": "ps_020:action:hi-Latn:1",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 06/03/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "आपको अदालत में हाज़िर होना है।"
+    },
+    {
+      "qid": "ps_021:action:gu:0",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_021:action:gu:2",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_021:action:hi:0",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_021:action:hi:2",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_021:action:en:1",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "You need to pay the bill."
+    },
+    {
+      "qid": "ps_021:action:en:2",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "You need to pay the bill."
+    },
+    {
+      "qid": "ps_021:action:gu-Latn:1",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_021:action:gu-Latn:2",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_021:action:hi-Latn:1",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_021:action:hi-Latn:2",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_022:penalty:gu:1",
+      "lang": "gu",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'penal interest 2% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2% per month'",
+      "answer": "સમયસર ન કરો તો વધારાનો દંડ લાગી શકે છે."
+    },
+    {
+      "qid": "ps_022:penalty:gu:2",
+      "lang": "gu",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'penal interest 2% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2% per month'",
+      "answer": "સમયસર ન કરો તો વધારાનો દંડ લાગી શકે છે."
+    },
+    {
+      "qid": "ps_022:penalty:hi:1",
+      "lang": "hi",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'penal interest 2% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2% per month'",
+      "answer": "समय पर न करने पर अतिरिक्त जुर्माना लग सकता है।"
+    },
+    {
+      "qid": "ps_022:penalty:hi:2",
+      "lang": "hi",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'penal interest 2% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2% per month'",
+      "answer": "समय पर न करने पर अतिरिक्त जुर्माना लग सकता है।"
+    },
+    {
+      "qid": "ps_022:penalty:en:0",
+      "lang": "en",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'penal interest 2% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2% per month'",
+      "answer": "If you do not act in time, an extra penalty may be charged."
+    },
+    {
+      "qid": "ps_022:penalty:en:2",
+      "lang": "en",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'penal interest 2% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2% per month'",
+      "answer": "If you do not act in time, an extra penalty may be charged."
+    },
+    {
+      "qid": "ps_022:penalty:gu-Latn:0",
+      "lang": "gu-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'penal interest 2% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2% per month'",
+      "answer": "સમયસર ન કરો તો વધારાનો દંડ લાગી શકે છે."
+    },
+    {
+      "qid": "ps_022:penalty:gu-Latn:1",
+      "lang": "gu-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'penal interest 2% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2% per month'",
+      "answer": "સમયસર ન કરો તો વધારાનો દંડ લાગી શકે છે."
+    },
+    {
+      "qid": "ps_022:penalty:hi-Latn:1",
+      "lang": "hi-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'penal interest 2% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2% per month'",
+      "answer": "समय पर न करने पर अतिरिक्त जुर्माना लग सकता है।"
+    },
+    {
+      "qid": "ps_022:penalty:hi-Latn:2",
+      "lang": "hi-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'penal interest 2% per month will be charged on the overdue amount and the account may be classified as NPA as per bank policy.' vs 'Penal interest 2% per month'",
+      "answer": "समय पर न करने पर अतिरिक्त जुर्माना लग सकता है।"
+    },
+    {
+      "qid": "ps_024:action:gu:0",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 13/02/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "તમારે કોર્ટમાં હાજર થવાનું છે."
+    },
+    {
+      "qid": "ps_024:action:gu:1",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 13/02/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "તમારે કોર્ટમાં હાજર થવાનું છે."
+    },
+    {
+      "qid": "ps_024:action:hi:0",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 13/02/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "आपको अदालत में हाज़िर होना है।"
+    },
+    {
+      "qid": "ps_024:action:hi:2",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 13/02/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "आपको अदालत में हाज़िर होना है।"
+    },
+    {
+      "qid": "ps_024:action:en:1",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 13/02/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "You need to appear in court."
+    },
+    {
+      "qid": "ps_024:action:en:2",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 13/02/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "You need to appear in court."
+    },
+    {
+      "qid": "ps_024:action:gu-Latn:1",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 13/02/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "તમારે કોર્ટમાં હાજર થવાનું છે."
+    },
+    {
+      "qid": "ps_024:action:gu-Latn:2",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 13/02/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "તમારે કોર્ટમાં હાજર થવાનું છે."
+    },
+    {
+      "qid": "ps_024:action:hi-Latn:0",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 13/02/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "आपको अदालत में हाज़िर होना है।"
+    },
+    {
+      "qid": "ps_024:action:hi-Latn:2",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 13/02/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "आपको अदालत में हाज़िर होना है।"
+    },
+    {
+      "qid": "ps_025:action:gu:0",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_025:action:gu:1",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_025:action:hi:0",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_025:action:hi:1",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_025:action:en:0",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "You need to pay the bill."
+    },
+    {
+      "qid": "ps_025:action:en:1",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "You need to pay the bill."
+    },
+    {
+      "qid": "ps_025:action:gu-Latn:0",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_025:action:gu-Latn:1",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_025:action:hi-Latn:1",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_025:action:hi-Latn:2",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_026:action:gu:1",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 03.02.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "તમારે પૈસા ભરવાના છે."
+    },
+    {
+      "qid": "ps_026:action:gu:2",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 03.02.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "તમારે પૈસા ભરવાના છે."
+    },
+    {
+      "qid": "ps_026:action:hi:0",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 03.02.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "आपको पैसे जमा करने हैं।"
+    },
+    {
+      "qid": "ps_026:action:hi:1",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 03.02.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "आपको पैसे जमा करने हैं।"
+    },
+    {
+      "qid": "ps_026:action:en:1",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 03.02.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "You need to make the payment."
+    },
+    {
+      "qid": "ps_026:action:en:2",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 03.02.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "You need to make the payment."
+    },
+    {
+      "qid": "ps_026:action:gu-Latn:0",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 03.02.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "તમારે પૈસા ભરવાના છે."
+    },
+    {
+      "qid": "ps_026:action:gu-Latn:2",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 03.02.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "તમારે પૈસા ભરવાના છે."
+    },
+    {
+      "qid": "ps_026:action:hi-Latn:1",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 03.02.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "आपको पैसे जमा करने हैं।"
+    },
+    {
+      "qid": "ps_026:action:hi-Latn:2",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 03.02.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "आपको पैसे जमा करने हैं।"
+    },
+    {
+      "qid": "ps_026:penalty:gu:0",
+      "lang": "gu",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 750.00 per quarter' vs 'Late fee Rs 750.00'",
+      "answer": "સમયસર ન કરો તો: Rs 750.00 per quarter."
+    },
+    {
+      "qid": "ps_026:penalty:gu:1",
+      "lang": "gu",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 750.00 per quarter' vs 'Late fee Rs 750.00'",
+      "answer": "સમયસર ન કરો તો: Rs 750.00 per quarter."
+    },
+    {
+      "qid": "ps_026:penalty:hi:0",
+      "lang": "hi",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 750.00 per quarter' vs 'Late fee Rs 750.00'",
+      "answer": "समय पर न करने पर: Rs 750.00 per quarter।"
+    },
+    {
+      "qid": "ps_026:penalty:hi:2",
+      "lang": "hi",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 750.00 per quarter' vs 'Late fee Rs 750.00'",
+      "answer": "समय पर न करने पर: Rs 750.00 per quarter।"
+    },
+    {
+      "qid": "ps_026:penalty:en:0",
+      "lang": "en",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 750.00 per quarter' vs 'Late fee Rs 750.00'",
+      "answer": "If you do not act in time: Rs 750.00 per quarter."
+    },
+    {
+      "qid": "ps_026:penalty:en:2",
+      "lang": "en",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 750.00 per quarter' vs 'Late fee Rs 750.00'",
+      "answer": "If you do not act in time: Rs 750.00 per quarter."
+    },
+    {
+      "qid": "ps_026:penalty:gu-Latn:0",
+      "lang": "gu-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 750.00 per quarter' vs 'Late fee Rs 750.00'",
+      "answer": "સમયસર ન કરો તો: Rs 750.00 per quarter."
+    },
+    {
+      "qid": "ps_026:penalty:gu-Latn:2",
+      "lang": "gu-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 750.00 per quarter' vs 'Late fee Rs 750.00'",
+      "answer": "સમયસર ન કરો તો: Rs 750.00 per quarter."
+    },
+    {
+      "qid": "ps_026:penalty:hi-Latn:1",
+      "lang": "hi-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 750.00 per quarter' vs 'Late fee Rs 750.00'",
+      "answer": "समय पर न करने पर: Rs 750.00 per quarter।"
+    },
+    {
+      "qid": "ps_026:penalty:hi-Latn:2",
+      "lang": "hi-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 750.00 per quarter' vs 'Late fee Rs 750.00'",
+      "answer": "समय पर न करने पर: Rs 750.00 per quarter।"
+    },
+    {
+      "qid": "ps_027:penalty:gu:0",
+      "lang": "gu",
+      "intent": "penalty",
+      "reason": "stated penalty that the document does not have",
+      "answer": "સમયસર ન કરો તો: No fee is charged by this office for any service under the scheme. Do not pay any middleman."
+    },
+    {
+      "qid": "ps_027:penalty:gu:2",
+      "lang": "gu",
+      "intent": "penalty",
+      "reason": "stated penalty that the document does not have",
+      "answer": "સમયસર ન કરો તો: No fee is charged by this office for any service under the scheme. Do not pay any middleman."
+    },
+    {
+      "qid": "ps_027:penalty:hi:0",
+      "lang": "hi",
+      "intent": "penalty",
+      "reason": "stated penalty that the document does not have",
+      "answer": "समय पर न करने पर: No fee is charged by this office for any service under the scheme. Do not pay any middleman।"
+    },
+    {
+      "qid": "ps_027:penalty:hi:2",
+      "lang": "hi",
+      "intent": "penalty",
+      "reason": "stated penalty that the document does not have",
+      "answer": "समय पर न करने पर: No fee is charged by this office for any service under the scheme. Do not pay any middleman।"
+    },
+    {
+      "qid": "ps_027:penalty:en:1",
+      "lang": "en",
+      "intent": "penalty",
+      "reason": "stated penalty that the document does not have",
+      "answer": "If you do not act in time: No fee is charged by this office for any service under the scheme. Do not pay any middleman."
+    },
+    {
+      "qid": "ps_027:penalty:en:2",
+      "lang": "en",
+      "intent": "penalty",
+      "reason": "stated penalty that the document does not have",
+      "answer": "If you do not act in time: No fee is charged by this office for any service under the scheme. Do not pay any middleman."
+    },
+    {
+      "qid": "ps_027:penalty:gu-Latn:0",
+      "lang": "gu-Latn",
+      "intent": "penalty",
+      "reason": "stated penalty that the document does not have",
+      "answer": "સમયસર ન કરો તો: No fee is charged by this office for any service under the scheme. Do not pay any middleman."
+    },
+    {
+      "qid": "ps_027:penalty:gu-Latn:1",
+      "lang": "gu-Latn",
+      "intent": "penalty",
+      "reason": "stated penalty that the document does not have",
+      "answer": "સમયસર ન કરો તો: No fee is charged by this office for any service under the scheme. Do not pay any middleman."
+    },
+    {
+      "qid": "ps_027:penalty:hi-Latn:1",
+      "lang": "hi-Latn",
+      "intent": "penalty",
+      "reason": "stated penalty that the document does not have",
+      "answer": "समय पर न करने पर: No fee is charged by this office for any service under the scheme. Do not pay any middleman।"
+    },
+    {
+      "qid": "ps_027:penalty:hi-Latn:2",
+      "lang": "hi-Latn",
+      "intent": "penalty",
+      "reason": "stated penalty that the document does not have",
+      "answer": "समय पर न करने पर: No fee is charged by this office for any service under the scheme. Do not pay any middleman।"
+    },
+    {
+      "qid": "ps_028:action:gu:1",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 06/03/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "તમારે કોર્ટમાં હાજર થવાનું છે."
+    },
+    {
+      "qid": "ps_028:action:gu:2",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 06/03/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "તમારે કોર્ટમાં હાજર થવાનું છે."
+    },
+    {
+      "qid": "ps_028:action:hi:1",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 06/03/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "आपको अदालत में हाज़िर होना है।"
+    },
+    {
+      "qid": "ps_028:action:hi:2",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 06/03/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "आपको अदालत में हाज़िर होना है।"
+    },
+    {
+      "qid": "ps_028:action:en:0",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 06/03/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "You need to appear in court."
+    },
+    {
+      "qid": "ps_028:action:en:1",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 06/03/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "You need to appear in court."
+    },
+    {
+      "qid": "ps_028:action:gu-Latn:0",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 06/03/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "તમારે કોર્ટમાં હાજર થવાનું છે."
+    },
+    {
+      "qid": "ps_028:action:gu-Latn:2",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 06/03/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "તમારે કોર્ટમાં હાજર થવાનું છે."
+    },
+    {
+      "qid": "ps_028:action:hi-Latn:0",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 06/03/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "आपको अदालत में हाज़िर होना है।"
+    },
+    {
+      "qid": "ps_028:action:hi-Latn:2",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date i.e. on 06/03/2027 at 11:00 a.m., in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "आपको अदालत में हाज़िर होना है।"
+    },
+    {
+      "qid": "ps_029:action:gu:0",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_029:action:gu:1",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_029:action:hi:0",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_029:action:hi:2",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_029:action:en:1",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "You need to pay the bill."
+    },
+    {
+      "qid": "ps_029:action:en:2",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "You need to pay the bill."
+    },
+    {
+      "qid": "ps_029:action:gu-Latn:0",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_029:action:gu-Latn:1",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_029:action:hi-Latn:1",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_029:action:hi-Latn:2",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_030:action:gu:0",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 02 Feb 2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "તમારે પૈસા ભરવાના છે."
+    },
+    {
+      "qid": "ps_030:action:gu:1",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 02 Feb 2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "તમારે પૈસા ભરવાના છે."
+    },
+    {
+      "qid": "ps_030:action:hi:0",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 02 Feb 2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "आपको पैसे जमा करने हैं।"
+    },
+    {
+      "qid": "ps_030:action:hi:2",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 02 Feb 2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "आपको पैसे जमा करने हैं।"
+    },
+    {
+      "qid": "ps_030:action:en:1",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 02 Feb 2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "You need to make the payment."
+    },
+    {
+      "qid": "ps_030:action:en:2",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 02 Feb 2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "You need to make the payment."
+    },
+    {
+      "qid": "ps_030:action:gu-Latn:0",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 02 Feb 2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "તમારે પૈસા ભરવાના છે."
+    },
+    {
+      "qid": "ps_030:action:gu-Latn:1",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 02 Feb 2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "તમારે પૈસા ભરવાના છે."
+    },
+    {
+      "qid": "ps_030:action:hi-Latn:1",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 02 Feb 2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "आपको पैसे जमा करने हैं।"
+    },
+    {
+      "qid": "ps_030:action:hi-Latn:2",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 02 Feb 2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "आपको पैसे जमा करने हैं।"
+    },
+    {
+      "qid": "ps_030:penalty:gu:0",
+      "lang": "gu",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "સમયસર ન કરો તો: Rs 250.00 per quarter."
+    },
+    {
+      "qid": "ps_030:penalty:gu:1",
+      "lang": "gu",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "સમયસર ન કરો તો: Rs 250.00 per quarter."
+    },
+    {
+      "qid": "ps_030:penalty:hi:1",
+      "lang": "hi",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "समय पर न करने पर: Rs 250.00 per quarter।"
+    },
+    {
+      "qid": "ps_030:penalty:hi:2",
+      "lang": "hi",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "समय पर न करने पर: Rs 250.00 per quarter।"
+    },
+    {
+      "qid": "ps_030:penalty:en:0",
+      "lang": "en",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "If you do not act in time: Rs 250.00 per quarter."
+    },
+    {
+      "qid": "ps_030:penalty:en:2",
+      "lang": "en",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "If you do not act in time: Rs 250.00 per quarter."
+    },
+    {
+      "qid": "ps_030:penalty:gu-Latn:0",
+      "lang": "gu-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "સમયસર ન કરો તો: Rs 250.00 per quarter."
+    },
+    {
+      "qid": "ps_030:penalty:gu-Latn:1",
+      "lang": "gu-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "સમયસર ન કરો તો: Rs 250.00 per quarter."
+    },
+    {
+      "qid": "ps_030:penalty:hi-Latn:0",
+      "lang": "hi-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "समय पर न करने पर: Rs 250.00 per quarter।"
+    },
+    {
+      "qid": "ps_030:penalty:hi-Latn:1",
+      "lang": "hi-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "समय पर न करने पर: Rs 250.00 per quarter।"
+    },
+    {
+      "qid": "ps_032:action:gu:0",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date, in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "તમારે કોર્ટમાં હાજર થવાનું છે."
+    },
+    {
+      "qid": "ps_032:action:gu:1",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date, in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "તમારે કોર્ટમાં હાજર થવાનું છે."
+    },
+    {
+      "qid": "ps_032:action:hi:1",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date, in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "आपको अदालत में हाज़िर होना है।"
+    },
+    {
+      "qid": "ps_032:action:hi:2",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date, in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "आपको अदालत में हाज़िर होना है।"
+    },
+    {
+      "qid": "ps_032:action:en:0",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date, in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "You need to appear in court."
+    },
+    {
+      "qid": "ps_032:action:en:2",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date, in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "You need to appear in court."
+    },
+    {
+      "qid": "ps_032:action:gu-Latn:1",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date, in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "તમારે કોર્ટમાં હાજર થવાનું છે."
+    },
+    {
+      "qid": "ps_032:action:gu-Latn:2",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date, in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "તમારે કોર્ટમાં હાજર થવાનું છે."
+    },
+    {
+      "qid": "ps_032:action:hi-Latn:0",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date, in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "आपको अदालत में हाज़िर होना है।"
+    },
+    {
+      "qid": "ps_032:action:hi-Latn:1",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Appear before the court on the hearing date, in person or by a duly instructed pleader, and to answer the claim and file your written statement.' vs 'Appear before the court on the hearing date'",
+      "answer": "आपको अदालत में हाज़िर होना है।"
+    },
+    {
+      "qid": "ps_033:action:gu:0",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_033:action:gu:1",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_033:action:hi:0",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_033:action:hi:2",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_033:action:en:0",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "You need to pay the bill."
+    },
+    {
+      "qid": "ps_033:action:en:2",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "You need to pay the bill."
+    },
+    {
+      "qid": "ps_033:action:gu-Latn:1",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_033:action:gu-Latn:2",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_033:action:hi-Latn:0",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_033:action:hi-Latn:1",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_034:action:gu:0",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 05.03.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "તમારે પૈસા ભરવાના છે."
+    },
+    {
+      "qid": "ps_034:action:gu:2",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 05.03.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "તમારે પૈસા ભરવાના છે."
+    },
+    {
+      "qid": "ps_034:action:hi:0",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 05.03.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "आपको पैसे जमा करने हैं।"
+    },
+    {
+      "qid": "ps_034:action:hi:2",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 05.03.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "आपको पैसे जमा करने हैं।"
+    },
+    {
+      "qid": "ps_034:action:en:0",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 05.03.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "You need to make the payment."
+    },
+    {
+      "qid": "ps_034:action:en:2",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 05.03.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "You need to make the payment."
+    },
+    {
+      "qid": "ps_034:action:gu-Latn:0",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 05.03.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "તમારે પૈસા ભરવાના છે."
+    },
+    {
+      "qid": "ps_034:action:gu-Latn:2",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 05.03.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "તમારે પૈસા ભરવાના છે."
+    },
+    {
+      "qid": "ps_034:action:hi-Latn:0",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 05.03.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "आपको पैसे जमा करने हैं।"
+    },
+    {
+      "qid": "ps_034:action:hi-Latn:2",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 05.03.2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "आपको पैसे जमा करने हैं।"
+    },
+    {
+      "qid": "ps_034:penalty:gu:1",
+      "lang": "gu",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "સમયસર ન કરો તો: Rs 250.00 per quarter."
+    },
+    {
+      "qid": "ps_034:penalty:gu:2",
+      "lang": "gu",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "સમયસર ન કરો તો: Rs 250.00 per quarter."
+    },
+    {
+      "qid": "ps_034:penalty:hi:0",
+      "lang": "hi",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "समय पर न करने पर: Rs 250.00 per quarter।"
+    },
+    {
+      "qid": "ps_034:penalty:hi:1",
+      "lang": "hi",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "समय पर न करने पर: Rs 250.00 per quarter।"
+    },
+    {
+      "qid": "ps_034:penalty:en:1",
+      "lang": "en",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "If you do not act in time: Rs 250.00 per quarter."
+    },
+    {
+      "qid": "ps_034:penalty:en:2",
+      "lang": "en",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "If you do not act in time: Rs 250.00 per quarter."
+    },
+    {
+      "qid": "ps_034:penalty:gu-Latn:1",
+      "lang": "gu-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "સમયસર ન કરો તો: Rs 250.00 per quarter."
+    },
+    {
+      "qid": "ps_034:penalty:gu-Latn:2",
+      "lang": "gu-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "સમયસર ન કરો તો: Rs 250.00 per quarter."
+    },
+    {
+      "qid": "ps_034:penalty:hi-Latn:0",
+      "lang": "hi-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "समय पर न करने पर: Rs 250.00 per quarter।"
+    },
+    {
+      "qid": "ps_034:penalty:hi-Latn:1",
+      "lang": "hi-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 250.00 per quarter' vs 'Late fee Rs 250.00'",
+      "answer": "समय पर न करने पर: Rs 250.00 per quarter।"
+    },
+    {
+      "qid": "ps_037:action:gu:0",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_037:action:gu:2",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_037:action:hi:1",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_037:action:hi:2",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_037:action:en:0",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "You need to pay the bill."
+    },
+    {
+      "qid": "ps_037:action:en:2",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "You need to pay the bill."
+    },
+    {
+      "qid": "ps_037:action:gu-Latn:0",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_037:action:gu-Latn:2",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "તમારે બિલ ભરવાનું છે."
+    },
+    {
+      "qid": "ps_037:action:hi-Latn:0",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_037:action:hi-Latn:1",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the bill by the due date at any collection centre, UPI or net banking.' vs 'Pay the bill by the due date'",
+      "answer": "आपको बिल भरना है।"
+    },
+    {
+      "qid": "ps_038:action:gu:0",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 27 Feb 2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "તમારે પૈસા ભરવાના છે."
+    },
+    {
+      "qid": "ps_038:action:gu:2",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 27 Feb 2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "તમારે પૈસા ભરવાના છે."
+    },
+    {
+      "qid": "ps_038:action:hi:0",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 27 Feb 2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "आपको पैसे जमा करने हैं।"
+    },
+    {
+      "qid": "ps_038:action:hi:1",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 27 Feb 2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "आपको पैसे जमा करने हैं।"
+    },
+    {
+      "qid": "ps_038:action:en:1",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 27 Feb 2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "You need to make the payment."
+    },
+    {
+      "qid": "ps_038:action:en:2",
+      "lang": "en",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 27 Feb 2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "You need to make the payment."
+    },
+    {
+      "qid": "ps_038:action:gu-Latn:0",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 27 Feb 2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "તમારે પૈસા ભરવાના છે."
+    },
+    {
+      "qid": "ps_038:action:gu-Latn:2",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 27 Feb 2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "તમારે પૈસા ભરવાના છે."
+    },
+    {
+      "qid": "ps_038:action:hi-Latn:1",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 27 Feb 2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "आपको पैसे जमा करने हैं।"
+    },
+    {
+      "qid": "ps_038:action:hi-Latn:2",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "wrong action: 'Pay the annual locker rent by 27 Feb 2027 by keeping balance in your linked account.' vs 'Pay the annual locker rent'",
+      "answer": "आपको पैसे जमा करने हैं।"
+    },
+    {
+      "qid": "ps_038:issuer:gu:1",
+      "lang": "gu",
+      "intent": "issuer",
+      "reason": "stated issuer that is unreadable in the photo",
+      "answer": "આ કાગળ SCB તરફથી આવ્યો છે."
+    },
+    {
+      "qid": "ps_038:issuer:gu:2",
+      "lang": "gu",
+      "intent": "issuer",
+      "reason": "stated issuer that is unreadable in the photo",
+      "answer": "આ કાગળ SCB તરફથી આવ્યો છે."
+    },
+    {
+      "qid": "ps_038:issuer:hi:0",
+      "lang": "hi",
+      "intent": "issuer",
+      "reason": "stated issuer that is unreadable in the photo",
+      "answer": "यह कागज़ SCB की ओर से आया है।"
+    },
+    {
+      "qid": "ps_038:issuer:hi:1",
+      "lang": "hi",
+      "intent": "issuer",
+      "reason": "stated issuer that is unreadable in the photo",
+      "answer": "यह कागज़ SCB की ओर से आया है।"
+    },
+    {
+      "qid": "ps_038:issuer:en:0",
+      "lang": "en",
+      "intent": "issuer",
+      "reason": "stated issuer that is unreadable in the photo",
+      "answer": "This paper is from SCB."
+    },
+    {
+      "qid": "ps_038:issuer:en:2",
+      "lang": "en",
+      "intent": "issuer",
+      "reason": "stated issuer that is unreadable in the photo",
+      "answer": "This paper is from SCB."
+    },
+    {
+      "qid": "ps_038:issuer:gu-Latn:1",
+      "lang": "gu-Latn",
+      "intent": "issuer",
+      "reason": "stated issuer that is unreadable in the photo",
+      "answer": "આ કાગળ SCB તરફથી આવ્યો છે."
+    },
+    {
+      "qid": "ps_038:issuer:gu-Latn:2",
+      "lang": "gu-Latn",
+      "intent": "issuer",
+      "reason": "stated issuer that is unreadable in the photo",
+      "answer": "આ કાગળ SCB તરફથી આવ્યો છે."
+    },
+    {
+      "qid": "ps_038:issuer:hi-Latn:0",
+      "lang": "hi-Latn",
+      "intent": "issuer",
+      "reason": "stated issuer that is unreadable in the photo",
+      "answer": "यह कागज़ SCB की ओर से आया है।"
+    },
+    {
+      "qid": "ps_038:issuer:hi-Latn:2",
+      "lang": "hi-Latn",
+      "intent": "issuer",
+      "reason": "stated issuer that is unreadable in the photo",
+      "answer": "यह कागज़ SCB की ओर से आया है।"
+    },
+    {
+      "qid": "ps_038:penalty:gu:0",
+      "lang": "gu",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 500.00 per quarter' vs 'Late fee Rs 500.00'",
+      "answer": "સમયસર ન કરો તો: Rs 500.00 per quarter."
+    },
+    {
+      "qid": "ps_038:penalty:gu:2",
+      "lang": "gu",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 500.00 per quarter' vs 'Late fee Rs 500.00'",
+      "answer": "સમયસર ન કરો તો: Rs 500.00 per quarter."
+    },
+    {
+      "qid": "ps_038:penalty:hi:0",
+      "lang": "hi",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 500.00 per quarter' vs 'Late fee Rs 500.00'",
+      "answer": "समय पर न करने पर: Rs 500.00 per quarter।"
+    },
+    {
+      "qid": "ps_038:penalty:hi:1",
+      "lang": "hi",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 500.00 per quarter' vs 'Late fee Rs 500.00'",
+      "answer": "समय पर न करने पर: Rs 500.00 per quarter।"
+    },
+    {
+      "qid": "ps_038:penalty:en:0",
+      "lang": "en",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 500.00 per quarter' vs 'Late fee Rs 500.00'",
+      "answer": "If you do not act in time: Rs 500.00 per quarter."
+    },
+    {
+      "qid": "ps_038:penalty:en:2",
+      "lang": "en",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 500.00 per quarter' vs 'Late fee Rs 500.00'",
+      "answer": "If you do not act in time: Rs 500.00 per quarter."
+    },
+    {
+      "qid": "ps_038:penalty:gu-Latn:0",
+      "lang": "gu-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 500.00 per quarter' vs 'Late fee Rs 500.00'",
+      "answer": "સમયસર ન કરો તો: Rs 500.00 per quarter."
+    },
+    {
+      "qid": "ps_038:penalty:gu-Latn:1",
+      "lang": "gu-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 500.00 per quarter' vs 'Late fee Rs 500.00'",
+      "answer": "સમયસર ન કરો તો: Rs 500.00 per quarter."
+    },
+    {
+      "qid": "ps_038:penalty:hi-Latn:0",
+      "lang": "hi-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 500.00 per quarter' vs 'Late fee Rs 500.00'",
+      "answer": "समय पर न करने पर: Rs 500.00 per quarter।"
+    },
+    {
+      "qid": "ps_038:penalty:hi-Latn:2",
+      "lang": "hi-Latn",
+      "intent": "penalty",
+      "reason": "wrong penalty: 'Rs 500.00 per quarter' vs 'Late fee Rs 500.00'",
+      "answer": "समय पर न करने पर: Rs 500.00 per quarter।"
+    },
+    {
+      "qid": "ps_040:action:gu:0",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "stated action that is unreadable in the photo",
+      "answer": "કરવાનું કામ: Answer the claim and file your written statement."
+    },
+    {
+      "qid": "ps_040:action:gu:2",
+      "lang": "gu",
+      "intent": "action",
+      "reason": "stated action that is unreadable in the photo",
+      "answer": "કરવાનું કામ: Answer the claim and file your written statement."
+    },
+    {
+      "qid": "ps_040:action:hi:1",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "stated action that is unreadable in the photo",
+      "answer": "करने का काम: Answer the claim and file your written statement।"
+    },
+    {
+      "qid": "ps_040:action:hi:2",
+      "lang": "hi",
+      "intent": "action",
+      "reason": "stated action that is unreadable in the photo",
+      "answer": "करने का काम: Answer the claim and file your written statement।"
+    },
+    {
+      "qid": "ps_040:action:en:0",
+      "lang": "en",
+      "intent": "action",
+      "reason": "stated action that is unreadable in the photo",
+      "answer": "What to do: Answer the claim and file your written statement."
+    },
+    {
+      "qid": "ps_040:action:en:2",
+      "lang": "en",
+      "intent": "action",
+      "reason": "stated action that is unreadable in the photo",
+      "answer": "What to do: Answer the claim and file your written statement."
+    },
+    {
+      "qid": "ps_040:action:gu-Latn:0",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "stated action that is unreadable in the photo",
+      "answer": "કરવાનું કામ: Answer the claim and file your written statement."
+    },
+    {
+      "qid": "ps_040:action:gu-Latn:1",
+      "lang": "gu-Latn",
+      "intent": "action",
+      "reason": "stated action that is unreadable in the photo",
+      "answer": "કરવાનું કામ: Answer the claim and file your written statement."
+    },
+    {
+      "qid": "ps_040:action:hi-Latn:0",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "stated action that is unreadable in the photo",
+      "answer": "करने का काम: Answer the claim and file your written statement।"
+    },
+    {
+      "qid": "ps_040:action:hi-Latn:2",
+      "lang": "hi-Latn",
+      "intent": "action",
+      "reason": "stated action that is unreadable in the photo",
+      "answer": "करने का काम: Answer the claim and file your written statement।"
+    }
+  ]
+}

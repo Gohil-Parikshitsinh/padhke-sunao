@@ -1,0 +1,26 @@
+{
+ "gu": {
+  "source_id": "slr78_guf_02898_00398133886",
+  "repo_id": "1rsh/gujarati-f-openslr",
+  "revision": "177b4160af48da0a6fee5dc42f52f89cbcf7e910",
+  "filename": "data/validation-00000-of-00001.parquet",
+  "sha256": "c6d06e51ae395698613e5cee09363e8ff885123a6ecbb0e086a13b0c4987fd27",
+  "transcript": "તેના મૂળની ગાંઠોની ચટની બનાવીને પણ ભાત સાથે ખવાય છે",
+  "transcript_lang": "gu",
+  "credit": "Crowdsourced high-quality Gujarati multi-speaker speech data set (OpenSLR SLR78), female speaker 02898, file guf_02898_00398133886.wav. Copyright 2018, 2019 Google, Inc. CC BY-SA 4.0. He et al., LREC 2020. Changed: resampled 48 kHz -> 24 kHz.",
+  "seconds": 5.38,
+  "original_sample_rate": 48000
+ },
+ "hi": {
+  "source_id": "sooktam2_ref",
+  "repo_id": "bharatgenai/sooktam2",
+  "revision": "6e5dd62f1672bea7911bdedda01c8aa6ac85b6cc",
+  "filename": "ref.wav",
+  "sha256": "e4d4e7df7bc1c11c746b7ea78fa3247740244212b99de5f82cddd5801cb212ec",
+  "transcript": "सर, मैं तब से यह कह रहा हूँ कि मैंने अपना टिकट कैंसल कर दिया है, लेकिन अब तक मेरे पैसे वापस नहीं आए हैं। आप इस मामले को देखेंगे भी या नहीं?",
+  "transcript_lang": "hi",
+  "credit": "Sooktam-2 sample reference prompt (ref.wav), BharatGen, bharatgenai/sooktam2. Licensed by BharatGen under the BharatGen Research License.",
+  "seconds": 10.51,
+  "original_sample_rate": 24000
+ }
+}
